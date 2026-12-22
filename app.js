@@ -3,7 +3,7 @@
 
   const STORAGE_SAVED = 'biopulse_saved_items_v1';
   const STORAGE_DONE = 'biopulse_curriculum_done_v1';
-  const STORAGE_THEME = 'biopulse_theme_v3';
+  const STORAGE_THEME = 'biopulse_theme_v4';
 
   const state = {
     archive: null,
@@ -18,11 +18,17 @@
   };
 
   const els = {
+    navbar: document.getElementById('navbar'),
+    heroArtworkWrap: document.getElementById('hero-artwork-wrap'),
+    heroSearchForm: document.getElementById('hero-search-form'),
+    heroSearchInput: document.getElementById('hero-search-input'),
+    btnHeroToday: document.getElementById('btn-hero-today'),
+    btnHeroCurriculum: document.getElementById('btn-hero-curriculum'),
+    btnClosingCurriculum: document.getElementById('btn-closing-curriculum'),
     appRoot: document.getElementById('app-root'),
     datePills: document.getElementById('date-pills'),
     pulseCells: document.getElementById('pulse-cells'),
-    metricEditions: document.getElementById('metric-editions'),
-    metricItems: document.getElementById('metric-items'),
+    pulseLabel: document.getElementById('pulse-label'),
     syncStatus: document.getElementById('sync-status'),
     searchInput: document.getElementById('search-input'),
     categoryTabs: document.getElementById('category-tabs'),
@@ -31,9 +37,6 @@
     btnOpenSaved: document.getElementById('btn-open-saved'),
     btnTheme: document.getElementById('btn-theme'),
     themeIcon: document.getElementById('theme-icon'),
-    themeLabel: document.getElementById('theme-label'),
-    btnHeroCurriculum: document.getElementById('btn-hero-curriculum'),
-    btnClosingCurriculum: document.getElementById('btn-closing-curriculum'),
     backdrop: document.getElementById('backdrop'),
     modal: document.getElementById('reader-modal'),
     modalBadges: document.getElementById('modal-badges'),
@@ -50,6 +53,9 @@
     btnClearSaved: document.getElementById('btn-clear-saved'),
     toast: document.getElementById('toast'),
   };
+
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function esc(str) {
     return String(str ?? '')
@@ -124,7 +130,6 @@
     const isLight = theme === 'light';
     document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
     els.themeIcon.textContent = isLight ? '☾' : '☀';
-    els.themeLabel.textContent = isLight ? 'Oscuro' : 'Claro';
     try { localStorage.setItem(STORAGE_THEME, isLight ? 'light' : 'dark'); } catch (_) {}
   }
 
@@ -132,6 +137,89 @@
     els.savedCount.textContent = String(state.savedIds.size);
   }
 
+  /* ---------- Motion: Fade-Up, Navbar Scroll, Subtle Parallax & Word Reveal ---------- */
+  function setupFadeUp() {
+    const nodes = document.querySelectorAll('.fade-up');
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+      nodes.forEach((n) => n.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -60px 0px', threshold: 0.05 }
+    );
+    nodes.forEach((n, idx) => {
+      n.style.transitionDelay = `${Math.min(idx * 70, 280)}ms`;
+      io.observe(n);
+    });
+  }
+
+  let revealWordSpans = [];
+  function setupManifestoWords() {
+    const paragraphs = [document.getElementById('manifesto-p1'), document.getElementById('manifesto-p2')].filter(Boolean);
+    revealWordSpans = [];
+
+    paragraphs.forEach((p) => {
+      const text = p.dataset.revealText || '';
+      const keys = new Set(
+        (p.dataset.keyWords || '')
+          .split(',')
+          .map((w) => w.trim().toLowerCase())
+          .filter(Boolean)
+      );
+      const words = text.split(/\s+/).filter(Boolean);
+      p.innerHTML = words
+        .map((word) => {
+          const clean = word.replace(/[.,—–;:!?]/g, '').toLowerCase();
+          const isKey = keys.has(clean);
+          return `<span class="reveal-word ${isKey ? 'reveal-word--key' : ''}">${esc(word)}</span>`;
+        })
+        .join(' ');
+      revealWordSpans.push(...p.querySelectorAll('.reveal-word'));
+    });
+
+    if (prefersReducedMotion()) {
+      revealWordSpans.forEach((s) => { s.style.opacity = '1'; });
+    }
+  }
+
+  function updateScrollEffects() {
+    const y = window.scrollY || 0;
+    els.navbar.classList.toggle('is-scrolled', y > 24);
+
+    if (!prefersReducedMotion() && els.heroArtworkWrap && window.innerWidth >= 768) {
+      const offset = Math.min(y * 0.18, 120);
+      els.heroArtworkWrap.style.transform = `translate3d(-50%, ${offset}px, 0)`;
+    } else if (els.heroArtworkWrap) {
+      els.heroArtworkWrap.style.transform = 'translateX(-50%)';
+    }
+
+    if (!prefersReducedMotion() && revealWordSpans.length) {
+      const section = document.getElementById('filosofia');
+      if (section) {
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const start = vh * 0.85;
+        const end = vh * 0.18;
+        const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end + rect.height * 0.45)));
+        const total = revealWordSpans.length;
+        revealWordSpans.forEach((span, idx) => {
+          const threshold = idx / total;
+          const local = Math.max(0, Math.min(1, (progress - threshold * 0.85) / 0.18));
+          span.style.opacity = String((0.16 + local * 0.84).toFixed(2));
+        });
+      }
+    }
+  }
+
+  /* ---------- Data & Indexing ---------- */
   async function loadData() {
     if (window.__BIOPULSE_DATA__) return window.__BIOPULSE_DATA__;
     const resp = await fetch('./data/archive.json', { cache: 'no-cache' });
@@ -198,7 +286,8 @@
     });
   }
 
-  function renderPulseAndMetrics() {
+  /* ---------- Render UI ---------- */
+  function renderPulse() {
     const editions = state.archive?.editions || [];
     const editionSet = new Set(editions.map((e) => e.date));
     const latestStr = state.archive?.meta?.latest_date || editions[0]?.date;
@@ -206,13 +295,8 @@
 
     const totalEd = state.archive?.meta?.total_editions || editions.length;
     const totalItems = state.archive?.meta?.total_items || 0;
-    els.metricEditions.textContent = String(totalEd);
-    els.metricItems.textContent = String(totalItems);
-
-    if (state.archive?.meta?.last_updated_utc) {
-      const updated = state.archive.meta.last_updated_utc.slice(0, 10);
-      els.syncStatus.textContent = `Última edición ${updated} · Actualización diaria 11:23 UTC · Acceso abierto`;
-    }
+    els.syncStatus.textContent = `${totalEd} ediciones · ${totalItems} documentos abiertos · 11:23 UTC`;
+    els.pulseLabel.textContent = `Últimos 14 días · ${totalEd} ${totalEd === 1 ? 'edición' : 'ediciones'}`;
 
     const [y, m, d] = latestStr.split('-').map(Number);
     const anchor = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
@@ -281,13 +365,6 @@
     ].join('');
   }
 
-  function badgeClass(category) {
-    if (category === 'news') return 'cat-badge--news';
-    if (category === 'paper') return 'cat-badge--paper';
-    if (category === 'thesis') return 'cat-badge--thesis';
-    return 'cat-badge--starter';
-  }
-
   function renderSaveButton(id) {
     const isSaved = state.savedIds.has(id);
     return (
@@ -304,7 +381,7 @@
     return `
       <article class="entry-card">
         <div class="card-kicker">
-          <span class="cat-badge ${badgeClass(item.category)}">${esc(item.category_label || item.category)}</span>
+          <span class="cat-badge">${esc(item.category_label || item.category)}</span>
           <span class="card-date">${esc(dateLabel)}</span>
         </div>
         <h4 class="entry-card__title" data-open-id="${esc(item.id)}">${esc(item.title)}</h4>
@@ -329,24 +406,24 @@
     const isUnfilteredFullEdition =
       isSingleEdition && state.category === 'all' && !state.topic && !state.query.trim();
 
-    const headingHtml = isSingleEdition
-      ? `Edición del <em>${esc(formatDateLong(state.selectedDate))}</em>`
+    const headingText = isSingleEdition
+      ? `Edición del ${formatDateLong(state.selectedDate)}`
       : `Archivo completo (${(state.archive?.editions || []).length} ediciones)`;
 
     const focusMeta = currentEdition && isSingleEdition
       ? `Foco: ${currentEdition.focus_topic} · ${filtered.length} recursos`
-      : `${filtered.length} recursos encontrados`;
+      : `${filtered.length} recursos`;
 
     if (filtered.length === 0) {
       els.appRoot.innerHTML = `
-        <div class="section-heading">
-          <h2>${headingHtml}</h2>
-          <span class="section-heading__meta">${esc(focusMeta)}</span>
+        <div class="edition-bar-meta">
+          <h3>${esc(headingText)}</h3>
+          <span>${esc(focusMeta)}</span>
         </div>
         <div class="empty-state">
-          <h4>No hay resultados para este filtro</h4>
-          <p>Prueba limpiar la búsqueda o seleccionar otro tema o fecha del archivo.</p>
-          <button type="button" class="btn-secondary" id="btn-reset-filters">Restablecer filtros</button>
+          <h4>Sin resultados para este filtro</h4>
+          <p>Prueba limpiar la búsqueda o cambiar de tema o fecha.</p>
+          <button type="button" class="btn-modal-outline" id="btn-reset-filters">Restablecer filtros</button>
         </div>
       `;
       const resetBtn = document.getElementById('btn-reset-filters');
@@ -356,6 +433,7 @@
           state.query = '';
           state.category = 'all';
           els.searchInput.value = '';
+          if (els.heroSearchInput) els.heroSearchInput.value = '';
           syncNavAndTabs();
           render();
         });
@@ -364,9 +442,9 @@
     }
 
     let html = `
-      <div class="section-heading">
-        <h2>${headingHtml}</h2>
-        <span class="section-heading__meta">${esc(focusMeta)}</span>
+      <div class="edition-bar-meta">
+        <h3>${esc(headingText)}</h3>
+        <span>${esc(focusMeta)}</span>
       </div>
     `;
 
@@ -389,7 +467,7 @@
             ${mediaBlock}
             <div class="lead-card__body">
               <div class="card-kicker">
-                <span class="cat-badge ${badgeClass(lead.category)}">${esc(lead.category_label)} · Portada</span>
+                <span class="cat-badge cat-badge--emphasis">${esc(lead.category_label)} · Portada</span>
                 <span class="card-date">${esc(lead.published || lead.edition_date)}</span>
               </div>
               <h3 class="lead-card__title" data-open-id="${esc(lead.id)}">${esc(lead.title)}</h3>
@@ -408,9 +486,9 @@
 
           <div class="featured-side">
             ${thesisPick ? `
-              <article class="spotlight-card spotlight-card--thesis">
+              <article class="spotlight-card">
                 <div class="card-kicker">
-                  <span class="cat-badge cat-badge--thesis">Tesis Destacada</span>
+                  <span class="cat-badge cat-badge--emphasis">Tesis Destacada</span>
                   <span class="card-date">${esc(thesisPick.published || '')}</span>
                 </div>
                 <h3 class="spotlight-card__title" data-open-id="${esc(thesisPick.id)}">${esc(thesisPick.title)}</h3>
@@ -424,9 +502,9 @@
             ` : ''}
 
             ${starterPick ? `
-              <article class="spotlight-card spotlight-card--starter">
+              <article class="spotlight-card">
                 <div class="card-kicker">
-                  <span class="cat-badge cat-badge--starter">${esc(starterPick.category_label)}</span>
+                  <span class="cat-badge">${esc(starterPick.category_label)}</span>
                   <span class="card-date">${esc(starterPick.reading_minutes || 15)} min</span>
                 </div>
                 <h3 class="spotlight-card__title" data-open-id="${esc(starterPick.id)}">${esc(starterPick.title)}</h3>
@@ -491,7 +569,7 @@
         return `
           <article class="entry-card curriculum-card ${isDone ? 'is-completed' : ''}">
             <div class="card-kicker">
-              <span class="cat-badge cat-badge--starter">${esc(c.track)} · ${esc(c.level)}</span>
+              <span class="cat-badge">${esc(c.track)} · ${esc(c.level)}</span>
               <span class="card-date">#${String(idx + 1).padStart(2, '0')} · ${esc(c.reading_minutes || 15)} min</span>
             </div>
             <h4 class="entry-card__title" data-open-id="${esc(c.id)}">${esc(c.title)}</h4>
@@ -543,7 +621,7 @@
     const item = state.itemsById.get(id);
     if (!item) return;
 
-    els.modalBadges.innerHTML = `<span class="cat-badge ${badgeClass(item.category)}">${esc(item.category_label || item.category)}</span>`;
+    els.modalBadges.innerHTML = `<span class="cat-badge cat-badge--emphasis">${esc(item.category_label || item.category)}</span>`;
     els.modalTitle.textContent = item.title;
 
     const metaCells = [
@@ -565,10 +643,10 @@
 
     const isSaved = state.savedIds.has(item.id);
     els.modalCta.innerHTML = `
-      <a class="btn-primary" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">Abrir documento original ↗</a>
-      ${item.pdf_url ? `<a class="btn-secondary" href="${esc(safeUrl(item.pdf_url))}" target="_blank" rel="noopener noreferrer">PDF arXiv</a>` : ''}
-      <button type="button" class="btn-secondary" data-save-id="${esc(item.id)}" data-modal-save="true">${isSaved ? '★ En mi lista' : '☆ Guardar'}</button>
-      <button type="button" class="btn-secondary" id="btn-copy-citation">Copiar cita</button>
+      <a class="btn-modal-solid" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">Abrir documento original ↗</a>
+      ${item.pdf_url ? `<a class="btn-modal-outline" href="${esc(safeUrl(item.pdf_url))}" target="_blank" rel="noopener noreferrer">PDF arXiv</a>` : ''}
+      <button type="button" class="btn-modal-outline" data-save-id="${esc(item.id)}" data-modal-save="true">${isSaved ? '★ En mi lista' : '☆ Guardar'}</button>
+      <button type="button" class="btn-modal-outline" id="btn-copy-citation">Copiar cita</button>
     `;
 
     const citeBtn = document.getElementById('btn-copy-citation');
@@ -605,7 +683,7 @@
         (item) => `
           <div class="saved-item">
             <div class="card-kicker">
-              <span class="cat-badge ${badgeClass(item.category)}">${esc(item.category_label || item.category)}</span>
+              <span class="cat-badge">${esc(item.category_label || item.category)}</span>
               <button type="button" class="mini-btn" data-save-id="${esc(item.id)}">Quitar</button>
             </div>
             <h4 class="saved-item__title" data-open-id="${esc(item.id)}">${esc(item.title)}</h4>
@@ -655,7 +733,7 @@
 
   function render() {
     if (!state.archive) return;
-    renderPulseAndMetrics();
+    renderPulse();
     renderDatePills();
     const pool = getActiveItemsPool();
     renderCountsAndTopics(pool);
@@ -678,6 +756,31 @@
     els.btnCloseDrawer.addEventListener('click', closeOverlays);
     els.backdrop.addEventListener('click', closeOverlays);
 
+    if (els.heroSearchForm) {
+      els.heroSearchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = (els.heroSearchInput?.value || '').trim();
+        state.query = val;
+        if (els.searchInput) els.searchInput.value = val;
+        if (val) {
+          state.selectedDate = '__ALL__';
+          if (state.category === 'curriculum') {
+            state.category = 'all';
+            syncNavAndTabs();
+          }
+        }
+        render();
+        const target = document.getElementById('edicion');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    if (els.btnHeroToday) {
+      els.btnHeroToday.addEventListener('click', () => {
+        state.selectedDate = state.archive?.editions?.[0]?.date || '__ALL__';
+        jumpToCategory('all');
+      });
+    }
     if (els.btnHeroCurriculum) {
       els.btnHeroCurriculum.addEventListener('click', () => jumpToCategory('curriculum'));
     }
@@ -731,17 +834,39 @@
 
     els.searchInput.addEventListener('input', (e) => {
       state.query = e.target.value;
+      if (els.heroSearchInput) els.heroSearchInput.value = e.target.value;
       render();
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeOverlays();
-      } else if (e.key === '/' && document.activeElement !== els.searchInput && !e.metaKey && !e.ctrlKey) {
+      } else if (
+        e.key === '/' &&
+        document.activeElement !== els.searchInput &&
+        document.activeElement !== els.heroSearchInput &&
+        !e.metaKey &&
+        !e.ctrlKey
+      ) {
         e.preventDefault();
         els.searchInput.focus();
       }
     });
+
+    let scrollTicking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            updateScrollEffects();
+            scrollTicking = false;
+          });
+        }
+      },
+      { passive: true }
+    );
 
     document.addEventListener('click', (e) => {
       const openEl = e.target.closest('[data-open-id]');
@@ -828,7 +953,10 @@
   async function init() {
     loadStorage();
     updateSavedCounter();
+    setupManifestoWords();
+    setupFadeUp();
     bindEvents();
+    updateScrollEffects();
 
     try {
       const data = await loadData();
