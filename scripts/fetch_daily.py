@@ -580,6 +580,11 @@ def main() -> int:
         default=0,
         help="Si > 0 y no existe historial, genera N días recientes con artículos reales distintos.",
     )
+    parser.add_argument(
+        "--skip-if-exists",
+        action="store_true",
+        help="No regenera ni sobreescribe archivos si la edición de la fecha objetivo ya existe.",
+    )
     args = parser.parse_args()
 
     today_utc = dt.datetime.now(dt.timezone.utc).date()
@@ -590,6 +595,10 @@ def main() -> int:
     editions_by_date: dict[str, dict[str, Any]] = {
         ed["date"]: ed for ed in archive.get("editions", [])
     }
+
+    if args.skip_if_exists and target_date.isoformat() in editions_by_date:
+        print(f"[INFO] La edición {target_date.isoformat()} ya existe; ejecución de respaldo omitida.")
+        return 0
 
     seen_urls: set[str] = set()
     for d, ed in editions_by_date.items():

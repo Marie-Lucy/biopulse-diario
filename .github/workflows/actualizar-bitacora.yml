@@ -2,8 +2,9 @@ name: Actualizar Bitácora BioPulse
 
 on:
   schedule:
-    # Ejecución diaria a las 12:17 UTC (minuto 17 para evitar la congestión de la hora en punto en GitHub Actions)
-    - cron: '17 12 * * *'
+    # Doble ventana UTC fuera de horas pico: principal (11:23 UTC) y respaldo (14:41 UTC)
+    - cron: '23 11 * * *'
+    - cron: '41 14 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +23,12 @@ jobs:
           python-version: '3.12'
 
       - name: Recopilar noticias, papers y tesis del día
-        run: python3 scripts/fetch_daily.py
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 scripts/fetch_daily.py --skip-if-exists
+          else
+            python3 scripts/fetch_daily.py
+          fi
 
       - name: Guardar nueva edición en el repositorio
         env:

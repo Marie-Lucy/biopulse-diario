@@ -2,7 +2,7 @@
 
 **Bitácora diaria automatizada de bioelectrónica, ingeniería biomédica, tesis universitarias y lecturas fundamentales para entrar en BioTech.**
 
-Cada día a las **12:17 UTC**, un workflow de GitHub Actions recopila contenido abierto desde fuentes reales sin necesidad de claves API ni servidores externos, actualiza el archivo histórico en `data/archive.json` y publica la interfaz interactiva en **GitHub Pages**.
+Cada día a las **11:23 UTC** (con ventana de respaldo a las **14:41 UTC** por si GitHub Actions retrasa u omite el primer disparo), un workflow de GitHub Actions recopila contenido abierto desde fuentes reales sin necesidad de claves API ni servidores externos, actualiza el archivo histórico en `data/archive.json` y publica la interfaz interactiva en **GitHub Pages**.
 
 ## Fuentes abiertas incluidas
 
@@ -18,7 +18,7 @@ Cada día a las **12:17 UTC**, un workflow de GitHub Actions recopila contenido 
 
 ```text
 .
-├── .github/workflows/actualizar-bitacora.yml  # Cron diario (12:17 UTC) + ejecución manual
+├── .github/workflows/actualizar-bitacora.yml  # Cron diario (11:23 UTC + respaldo 14:41 UTC) y ejecución manual
 ├── scripts/fetch_daily.py                     # Recopilador en Python estándar (0 dependencias)
 ├── data/
 │   ├── archive.json                           # Historial acumulado (hasta 365 ediciones)

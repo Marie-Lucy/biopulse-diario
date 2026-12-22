@@ -211,7 +211,7 @@
 
     if (state.archive?.meta?.last_updated_utc) {
       const updated = state.archive.meta.last_updated_utc.slice(0, 10);
-      els.syncStatus.textContent = `Última edición ${updated} · Actualización diaria 12:17 UTC · Acceso abierto`;
+      els.syncStatus.textContent = `Última edición ${updated} · Actualización diaria 11:23 UTC · Acceso abierto`;
     }
 
     const [y, m, d] = latestStr.split('-').map(Number);
