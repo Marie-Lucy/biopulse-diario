@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioPulse Diario — Ingeniería Biomédica y Bioelectrónica</title>
+  <meta name="description" content="Bitácora diaria automatizada de bioelectrónica e ingeniería biomédica: noticias clínicas, preprints de arXiv, tesis universitarias y lecturas base para entrar en BioTech." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050607'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%239EC9A0'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cabecera fija limpia -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand" aria-label="BioPulse Diario inicio">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>BioPulse</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Navegación principal">
+        <button type="button" class="header-nav__link is-active" data-nav-cat="all">Edición</button>
+        <button type="button" class="header-nav__link" data-nav-cat="news">Noticias</button>
+        <button type="button" class="header-nav__link" data-nav-cat="paper">Papers</button>
+        <button type="button" class="header-nav__link" data-nav-cat="thesis">Tesis</button>
+        <button type="button" class="header-nav__link" data-nav-cat="curriculum">Ruta BioTech</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-open-saved" class="header-btn" type="button" aria-label="Abrir mi lista de lectura">
+          <span>Mi lista</span>
+          <span id="saved-count" class="header-btn__badge">0</span>
+        </button>
+        <button id="btn-theme" class="header-btn" type="button" aria-label="Cambiar tema">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label" class="header-btn__label-hide-sm">Claro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero sobrio con foco narrativo único y degradado radial sutil -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero__content">
+        <p class="hero__status">
+          <span class="hero__status-dot" aria-hidden="true"></span>
+          <span id="sync-status">Edición diaria · 12:17 UTC · Acceso abierto</span>
+        </p>
+
+        <h1 class="hero__title">
+          Ingeniería biomédica y <em>bioelectrónica</em>, cada mañana.
+        </h1>
+
+        <p class="hero__subtitle">
+          Noticias clínicas, preprints de arXiv, tesis universitarias y una ruta abierta de lecturas esenciales para entrar en BioTech — recopilados automáticamente.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#edicion" class="btn-primary">Leer edición de hoy</a>
+          <button type="button" class="btn-secondary" id="btn-hero-curriculum">Ruta Into BioTech (12)</button>
+        </div>
+      </div>
+
+      <div class="hero__metrics">
+        <div class="metrics-list">
+          <div class="metric-item">
+            <span id="metric-editions" class="metric-item__value">—</span>
+            <span class="metric-item__label">Ediciones archivadas</span>
+          </div>
+          <div class="metric-item">
+            <span id="metric-items" class="metric-item__value">—</span>
+            <span class="metric-item__label">Documentos indexados</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-item__value">4 APIs</span>
+            <span class="metric-item__label">Fuentes abiertas</span>
+          </div>
+        </div>
+
+        <div class="pulse-box" aria-label="Actividad de los últimos 14 días">
+          <span class="pulse-box__label">Últimos 14 días</span>
+          <div id="pulse-cells" class="pulse-cells"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banda de controles (fechas, búsqueda, categorías y temas) -->
+  <section id="edicion" class="controls-band" aria-label="Filtros y archivo">
+    <div class="container controls-stack">
+      <div class="controls-row">
+        <div id="date-pills" class="scroll-strip" role="tablist" aria-label="Ediciones por fecha"></div>
+        <div class="search-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <label for="search-input" class="sr-only">Buscar artículos, tesis o temas</label>
+          <input id="search-input" class="search-input" type="search" placeholder="Buscar EEG, biosensor, implante…" autocomplete="off" />
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+      </div>
+
+      <div id="category-tabs" class="scroll-strip" role="tablist" aria-label="Categorías">
+        <button class="cat-tab is-active" data-cat="all" role="tab" aria-selected="true" type="button">
+          Todo <span class="tab-count" id="count-all">0</span>
+        </button>
+        <button class="cat-tab" data-cat="news" role="tab" aria-selected="false" type="button">
+          Noticias <span class="tab-count" id="count-news">0</span>
+        </button>
+        <button class="cat-tab" data-cat="paper" role="tab" aria-selected="false" type="button">
+          Papers &amp; Preprints <span class="tab-count" id="count-paper">0</span>
+        </button>
+        <button class="cat-tab" data-cat="thesis" role="tab" aria-selected="false" type="button">
+          Tesis <span class="tab-count" id="count-thesis">0</span>
+        </button>
+        <button class="cat-tab" data-cat="curriculum" role="tab" aria-selected="false" type="button">
+          Ruta Into BioTech <span class="tab-count" id="count-curriculum">0</span>
+        </button>
+      </div>
+
+      <div id="topic-strip" class="scroll-strip" aria-label="Filtrar por tema"></div>
+    </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <main class="main-content">
+    <div id="app-root" class="container">
+      <div class="empty-state">
+        <h4>Cargando edición del día…</h4>
+        <p>Leyendo el archivo desde <code>data/archive.json</code>.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Cierre sobrio con CTA claro -->
+  <section class="closing-band" aria-label="Ruta de estudio en BioTech">
+    <div class="container closing-band__inner">
+      <div class="closing-band__copy">
+        <h3>¿Empezando en <em>BioTech</em>?</h3>
+        <p>
+          Sigue las 12 lecturas fundamentales sobre bioelectrónica, bioseñales, hardware abierto y regulación médica con control de progreso local.
+        </p>
+      </div>
+      <button type="button" class="btn-primary" id="btn-closing-curriculum">Abrir Ruta Into BioTech →</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>BioPulse Diario · Actualizado diariamente con GitHub Actions</span>
+      <span class="site-footer__sources">IEEE Spectrum · arXiv · Europe PMC · Crossref</span>
+    </div>
+  </footer>
+
+  <!-- Fondo para modales -->
+  <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+
+  <!-- Modal lector de detalle -->
+  <article id="reader-modal" class="reader-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="reader-modal__header">
+      <div id="modal-badges"></div>
+      <button id="btn-close-modal" class="close-btn" type="button" aria-label="Cerrar lectura">&times;</button>
+    </div>
+    <h2 id="modal-title" class="reader-modal__title"></h2>
+    <div id="modal-meta" class="reader-modal__meta"></div>
+    <div id="modal-tags" class="card-tags"></div>
+    <p id="modal-abstract" class="reader-modal__abstract"></p>
+    <div id="modal-cta" class="reader-modal__cta"></div>
+  </article>
+
+  <!-- Drawer de Mi Lista de Lectura -->
+  <aside id="saved-drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Mi lista de lectura" aria-hidden="true">
+    <div class="drawer__header">
+      <h3>Mi Lista de Lectura</h3>
+      <button id="btn-close-drawer" class="close-btn" type="button" aria-label="Cerrar lista">&times;</button>
+    </div>
+    <div id="saved-list-body" class="drawer__body"></div>
+    <div class="drawer__footer">
+      <button id="btn-export-md" class="btn-secondary" type="button">Copiar Markdown</button>
+      <button id="btn-clear-saved" class="mini-btn" type="button">Vaciar</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

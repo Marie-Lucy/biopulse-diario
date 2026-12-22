@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "project": "BioPulse Diario",
+    "subtitle": "Bitácora diaria de bioelectrónica, ingeniería biomédica, tesis y lecturas para entrar en BioTech",
+    "last_updated_utc": "2026-12-22T01:15:47+00:00",
+    "total_editions": 4,
+    "total_items": 44,
+    "latest_date": "2026-12-21"
+  },
+  "edition": {
+    "date": "2026-12-21",
+    "generated_at_utc": "2026-12-22T01:15:47+00:00",
+    "focus_topic": "BCI / Neurotech",
+    "counts": {
+      "total": 11,
+      "news": 3,
+      "paper": 5,
+      "thesis": 2,
+      "starter": 1
+    },
+    "items": [
+      {
+        "id": "news-8534027eddb6",
+        "category": "news",
+        "category_label": "Noticia BioTech",
+        "title": "Companies Race to Make Their Cochlear Implants Invisible",
+        "summary": "When Derek Barlow was first told he needed cochlear implants 15 years ago, his reaction was emphatic. “Nope, I’m not going to wear that thing on my head,” Barlow remembers thinking. “I’m too prideful.” Cochlear implants have transformed the lives of hundreds of thousands of people with hearing loss. Microphones worn…",
+        "full_abstract": "When Derek Barlow was first told he needed cochlear implants 15 years ago, his reaction was emphatic. “Nope, I’m not going to wear that thing on my head,” Barlow remembers thinking. “I’m too prideful.” Cochlear implants have transformed the lives of hundreds of thousands of people with hearing loss. Microphones worn behind the ear capture sound, which processors convert into signals sent to electrodes inside the cochlea —a spiral-shaped structure in the inner ear. The electrodes bypass damaged sensory cells in the cochlea and directly stimulate the auditory nerve. But the external hardware is easily lost or damaged and makes the user’s hearing loss visible, which is a barrier for some people. For years, Barlow got by as best he could, struggling through conversations and avoiding noisy restaurants. But when a doctor told him a year ago that even the most powerful hearing aids could no longer help, his perspective changed. “We have a little daughter, and I knew that I had to do something,” he says. “I’ve got to be able to hear her crying and talking.” While researching cochlear implants, he came across Envoy Medical , a Minnesota-based company that had started clinical trials of a…",
+        "authors": "Edd Gent",
+        "source": "IEEE Spectrum · Biomedical",
+        "published": "2026-12-21",
+        "url": "https://spectrum.ieee.org/fully-implantable-cochlear-implant-device",
+        "image": "https://spectrum.ieee.org/media-library/a-man-sitting-in-a-living-room-holds-a-toddler-on-his-lap-while-a-woman-sits-next-to-him.jpg?id=68908679&width=1245&height=700&coordinates=0%2C350%2C0%2C350",
+        "open_access": true,
+        "tags": [
+          "BCI / Neurotech",
+          "Biosensores",
+          "Wearables"
+        ]
+      },
+      {
+        "id": "news-a046ba0d9cac",
+        "category": "news",
+        "category_label": "Noticia BioTech",
+        "title": "This ER Doctor Became a Hospital’s First Clinical AI Engineer",
+        "summary": "When Boston Children’s Hospital posted a job listing for a prompt engineer in 2023, Dinesh Rai decided to apply. He didn’t expect to get the job. At the time, prompt engineering was being touted as one of the hot new jobs created by generative AI. Companies wanted people who knew how to coax the best answers from…",
+        "full_abstract": "When Boston Children’s Hospital posted a job listing for a prompt engineer in 2023, Dinesh Rai decided to apply. He didn’t expect to get the job. At the time, prompt engineering was being touted as one of the hot new jobs created by generative AI. Companies wanted people who knew how to coax the best answers from large language models (LLMs) by carefully wording instructions, supplying examples, and giving the systems personas or other context. Dinesh Rai Employer: Boston Children’s Hospital Occupation: Clinical AI Engineer Education: Bachelor’s degree in supply-chain management and marketing sciences, Rutgers Business School; Doctor of Medicine, Albert Einstein College of Medicine It was an unusual role for a hospital, but Rai had an unusual résumé. While he was trained as an emergency physician, he had also taught himself to code just before entering medical school. After completing a fellowship in clinical informatics—which focuses on the intersection of clinical practice and IT systems—he moved into health technology. Boston Children’s brought him on board in August 2023. Three years later, Rai still works there. Prompt engineering, however, has become a much less important…",
+        "authors": "Jackie Snow",
+        "source": "IEEE Spectrum · Biomedical",
+        "published": "2026-11-27",
+        "url": "https://spectrum.ieee.org/clinical-ai-engineer-dinesh-rai",
+        "image": "https://spectrum.ieee.org/media-library/smiling-man-in-glasses-sits-at-a-desk-surrounded-by-computer-monitors-and-gadgets.png?id=68731256&width=1245&height=700&coordinates=0%2C106%2C0%2C106",
+        "open_access": true,
+        "tags": [
+          "BCI / Neurotech",
+          "Wearables",
+          "Bioseñales & IA"
+        ]
+      },
+      {
+        "id": "news-8d14b9d68f86",
+        "category": "news",
+        "category_label": "Noticia BioTech",
+        "title": "Conductive Dyes Could Turn Hair Into EEG Electrodes",
+        "summary": "The most common way to analyze brain signals, electroencephalography (EEG), requires sticking electrodes onto the scalp to detect electrical activity. However, a person’s hair can hinder electrode-skin contact and interfere with the readout. Now researchers suggest a way to solve the problem by using novel dyes. “In…",
+        "full_abstract": "The most common way to analyze brain signals, electroencephalography (EEG), requires sticking electrodes onto the scalp to detect electrical activity. However, a person’s hair can hinder electrode-skin contact and interfere with the readout. Now researchers suggest a way to solve the problem by using novel dyes. “In EEG, hair has long been something we have to work around,” says Georgios Spyropoulos , an associate professor of information technology at Ghent University, in Belgium. “We asked whether we could make it part of the recording interface instead.” Brain monitoring often relies on EEG because of its safe, painless, noninvasive nature. However, not only does hair interfere with EEG readings, but the skin’s outermost layer is highly electrically resistant as well. Conductive gels help scalp electrodes pick up brain signals, but these often help make EEG impractical for long-term or real-world use . “That led us to ask whether hair itself could become useful for recording,” says Xenofon Strakosas , an assistant professor of organic electronics at Linköping University, in Sweden. Conductive Polymer Hair Dyes for EEG The researchers developed electrically conductive polymer…",
+        "authors": "Charles Q. Choi",
+        "source": "IEEE Spectrum · Biomedical",
+        "published": "2026-11-25",
+        "url": "https://spectrum.ieee.org/hair-dye-eeg-electroencephalography",
+        "image": "https://spectrum.ieee.org/media-library/scattered-ink-spots-surrounding-a-diagram-of-hair-follicles-growing-from-a-layer-of-skin.jpg?id=68754329&width=1245&height=700&coordinates=0%2C367%2C0%2C367",
+        "open_access": true,
+        "tags": [
+          "BCI / Neurotech",
+          "Biosensores",
+          "Wearables"
+        ]
+      },
+      {
+        "id": "arxiv-459763cd3500",
+        "category": "paper",
+        "category_label": "Preprint · arXiv",
+        "title": "Learning EEG Structure in Its Native Coordinates: Operator-Preconditioned Multi-View Pretraining",
+        "summary": "EEG foundation models aim to learn general-purpose latent representations from raw recordings, yet different physiological structures are not equally easy to discover in a single signal space. We study feature-space mismatch: under finite data, model capacity, optimization, and readout budgets, a task-relevant structure may be present in the EEG signal, yet…",
+        "full_abstract": "EEG foundation models aim to learn general-purpose latent representations from raw recordings, yet different physiological structures are not equally easy to discover in a single signal space. We study feature-space mismatch: under finite data, model capacity, optimization, and readout budgets, a task-relevant structure may be present in the EEG signal, yet pretraining struggles to learn latent features in a mismatched feature space. Although a deterministic change of feature space adds no information, it can make target structures more accessible to a finite learner. Motivated by this principle, we propose operator preconditioning: a fixed operator first maps raw EEG into an observation space guided by prior knowledge, and self-supervised pretraining then learns latent features in that space. Without any learning, our parameter-free operators already perform better than most released pretrained models, underscoring the role of the feature space prior to representation learning. We instantiate this principle as OpView, a modular multi-view EEG foundation model comprising independently pretrained waveform, spectral, cross-spectral, spatial-topographic, and dynamical views whose operators can be extended or replaced to match the invariances of different task families. By separating the contributions of the operator, the architecture, and learning for every view, we show that most of the performance comes from the operator-defined feature spaces, and OpView achieves strong results across multiple EEG paradigms. For EEG foundation models, the feature space is a design choice in its own right, and new operators can direct pretraining toward further structures that decoders use.",
+        "authors": "Honglin Li, Ang Li, Haifeng Liu, Longjie Ran et al. (6)",
+        "source": "arXiv · cs.LG",
+        "identifier": "arXiv:2612.31108v1",
+        "published": "2026-12-18",
+        "url": "http://arxiv.org/abs/2612.31108v1",
+        "pdf_url": "http://arxiv.org/pdf/2612.31108v1",
+        "open_access": true,
+        "tags": [
+          "BCI / Neurotech",
+          "Bioseñales & IA"
+        ]
+      },
+      {
+        "id": "arxiv-e042f1bbfaa5",
+        "category": "paper",
+        "category_label": "Preprint · arXiv",
+        "title": "EMDiT: A Multimodal Diffusion Transformer for Unified EEG Decoding",
+        "summary": "A fundamental challenge in EEG-based brain-computer interfaces (BCIs) is to model the relationships among stimulus-evoked neural responses, perceived visual content, and natural language. However, existing frameworks typically treat EEG image reconstruction and EEG captioning as separate tasks, training task-specific models independently and leaving shared…",
+        "full_abstract": "A fundamental challenge in EEG-based brain-computer interfaces (BCIs) is to model the relationships among stimulus-evoked neural responses, perceived visual content, and natural language. However, existing frameworks typically treat EEG image reconstruction and EEG captioning as separate tasks, training task-specific models independently and leaving shared image-text semantics underexploited. To address this limitation, we propose EMDiT, a unified conditional-generation framework that jointly models both tasks within one backbone. Specifically, EMDiT first learns an image-text-aligned EEG representation via contrastive learning, and then projects the aligned EEG, image, and text features as separate token streams into a joint image-text space in a multi-stream MM-DiT. Modeled through cross-modal attention and mask-conditioned generation, this shared space enables text supervision to enforce semantic fidelity in image reconstruction and visual features to enrich EEG captions with fine-grained details. Experiments on THINGS-EEG show that a single EMDiT model achieves state-of-the-art performance on both tasks, surpassing dedicated single-task models. Controlled ablations further confirm that coupling visual features with textual features in this joint space mutually boosts both tasks over single-modality decoding without extra recordings. Our code is available at https://github.com/L-23-git/EMDiT.",
+        "authors": "Weihao Li, Jiaxin Qi, Shaofeng Zhang, Xinting Hu",
+        "source": "arXiv · cs.CV",
+        "identifier": "arXiv:2612.30935v1",
+        "published": "2026-12-18",
+        "url": "http://arxiv.org/abs/2612.30935v1",
+        "pdf_url": "http://arxiv.org/pdf/2612.30935v1",
+        "open_access": true,
+        "tags": [
+          "BCI / Neurotech",
+          "Bioseñales & IA"
+        ]
+      },
+      {
+        "id": "arxiv-54ed1712c8e3",
+        "category": "paper",
+        "category_label": "Preprint · arXiv",
+        "title": "Soft Wearable Robots for Trunk Postural Control: A Review Linking Robot Design to Wearer Benefit",
+        "summary": "Trunk postural control is required to maintain alignment and adapt movement during rehabilitation, spinal care, and physically demanding activity. Soft wearable robots are being developed to provide adjustable assistance while preserving mobility, yet the relationship between intended action, delivered body action, and wearer benefit has not been…",
+        "full_abstract": "Trunk postural control is required to maintain alignment and adapt movement during rehabilitation, spinal care, and physically demanding activity. Soft wearable robots are being developed to provide adjustable assistance while preserving mobility, yet the relationship between intended action, delivered body action, and wearer benefit has not been synthesized across postural purposes. A scoping review with methodological analysis was conducted on 60 reports representing 47 device families identified through five databases and citation and hand searching. Postural needs, mechanical actions, intervention justification and delivery, human-factor evaluation, and benefit--burden correspondence were examined. Different robot--wearer roles were identified for corrective loading, task support, sensory cueing, and balance perturbation. Among 37 benefit-evaluating configurations, mechanical delivery was directly supported in 3 and partially supported in 34. Human-factors provisions were reported more frequently than wearer assessments; corresponding burden evidence was not established for 23 configurations. The evidence therefore did not consistently connect delivered action to postural benefit or value in use. Trunk Robot Assessment and Connected Engineering (TRACE) is proposed to pair design decisions with the evidence required to verify delivery, assess wearer response, and judge value in use.",
+        "authors": "Merium Fazal Abbasi, Marwah Basuhai, Yasmine Khattab, Gregory S. Chirikjian et al. (6)",
+        "source": "arXiv · physics.bio-ph",
+        "identifier": "arXiv:2612.29797v1",
+        "published": "2026-12-17",
+        "url": "http://arxiv.org/abs/2612.29797v1",
+        "pdf_url": "http://arxiv.org/pdf/2612.29797v1",
+        "open_access": true,
+        "tags": [
+          "Biosensores",
+          "Wearables"
+        ]
+      },
+      {
+        "id": "epmc-c15e4b280e82",
+        "category": "paper",
+        "category_label": "Paper Open Access",
+        "title": "A protocol for stimulus presentation and EEG recording in an auditory ERP-based brain-computer interface using OpenBCI Cyton.",
+        "summary": "Event-related potential (ERP) brain-computer interfaces (BCIs) give people with amyotrophic lateral sclerosis (ALS) a way to communicate, and low-cost electroencephalogram (EEG) devices can broaden access to them. Whether such a device works as an ERP-based BCI depends not only on the device itself but also on how the equipment and software around it are…",
+        "full_abstract": "Event-related potential (ERP) brain-computer interfaces (BCIs) give people with amyotrophic lateral sclerosis (ALS) a way to communicate, and low-cost electroencephalogram (EEG) devices can broaden access to them. Whether such a device works as an ERP-based BCI depends not only on the device itself but also on how the equipment and software around it are set up and used, and these settings are rarely reported. We describe the stimulus and recording chains of a low-cost auditory ERP-based BCI built on an OpenBCI Cyton board: audio, USB and radio settings, physical assembly, electrode application and impedance criteria, and deployment on three computing platforms. Each step states what to do and how to confirm from the recording itself that it worked, and the settings are collected in a checklist. Two healthy participants used the system in the laboratory and two participants with ALS used it at the bedside, over 516 trials and 20,640 presentations. Every participant showed the ERP components of the auditory oddball, and a classifier selected the attended tone above chance in all four. Stimulus intervals were within one 4 ms sampling period in 89-99% of presentations and the sampling rate within 250 ± 1 Hz in every trial.Specifies how the equipment and software around an OpenBCI Cyton board are set up for an auditory ERP-based BCI.Validated in two healthy participants and two patients with ALS over 21 sessions: every participant showed the auditory ERP and the classifier selected the attended tone above chance.",
+        "authors": "Ogino M.",
+        "source": "MethodsX",
+        "identifier": "DOI:10.1016/j.mex.2026.104285",
+        "published": "2026-12-05",
+        "cited_by": 0,
+        "url": "https://europepmc.org/article/PMC/PMC13887238",
+        "open_access": true,
+        "tags": [
+          "BCI / Neurotech",
+          "Bioseñales & IA",
+          "Bioelectrónica"
+        ]
+      },
+      {
+        "id": "epmc-4b3f18c9635e",
+        "category": "paper",
+        "category_label": "Paper Open Access",
+        "title": "Sweat-Based Noninvasive Electrochemical Biosensor for Detection of Interleukin‑4 and Interleukin‑5 with Binary Endotype Classification of Type‑2 Asthma.",
+        "summary": "Chronic type-2 (T2)-high asthma is driven by complex cytokine networks that are difficult to capture with conventional invasive, episodic, laboratory-based testing. Two central effector cytokines of T2 immunity interleukin-4 (IL-4) and interleukin-5 (IL-5) orchestrate IgE class switching and eosinophil-mediated inflammation, respectively, yet no existing…",
+        "full_abstract": "Chronic type-2 (T2)-high asthma is driven by complex cytokine networks that are difficult to capture with conventional invasive, episodic, laboratory-based testing. Two central effector cytokines of T2 immunity interleukin-4 (IL-4) and interleukin-5 (IL-5) orchestrate IgE class switching and eosinophil-mediated inflammation, respectively, yet no existing technology enables their noninvasive, multiplexed measurement at the point of care. Here, we report a sweat-based electrochemical biosensor that detects IL-4 and IL-5 by electrochemical impedance spectroscopy (EIS) on the AWARE (A Wearable Awareness with Real-time Exposure) platform. Monoclonal antibodies were immobilized via DTSSP cross-linking, with FTIR and zeta potential analysis confirming stable functionalization, and orthogonal mass spectrometry (MALDI-TOF MS and LC-MS/MS) verified the endogenous presence of intact IL-4 (∼15.09 kDa) and IL-5 (∼12.70 kDa) in inflammatory human sweat. The sensor reached ultralow limits of detection of 0.033 pg/mL for IL-4 and 0.23 pg/mL for IL-5, with dose-response R 2 values of 0.96 and 0.95 and dissociation constants of 0.009 and 0.066 pM. Spike-and-recovery experiments gave accuracy R 2 values of 0.98 and 0.99, with recoveries within the CLSI-recommended 80-120% range and interassay %CV below 20%, while cross-reactivity between channels and against common sweat interferents (ascorbic acid, lactic acid, melatonin, IL-6) stayed below 20%. Building on this, we introduce a binary endotype classifier that converts the two sensor outputs, thresholded at IL-4 ≥ 0.03 pg/mL and IL-5 ≥ 0.32 pg/mL, into four states: controlled (0,0), IgE-dominant (1,0), eosinophilic (0,1), and Th2-high (1,1). Validated against MSD electro-chemiluminescence saliva measurements from eight subjects across multiple time points, the classifier correctly stratified 7/8 as controlled. This work establishes the first sweat-based, noninvasive platform for multiplexed IL-4/IL-5 detection, advancing wearable sensors toward real-time T2 inflammation tracking and personalized asthma management.",
+        "authors": "Kumar A, Karmakar S, Kothari NP, Giddaluru SG, Singh P, Lin KC, Muthukumar S, Prasad S.",
+        "source": "ACS measurement science au",
+        "identifier": "DOI:10.1021/acsmeasuresciau.6c00139",
+        "published": "2026-08-14",
+        "cited_by": 0,
+        "url": "https://europepmc.org/article/PMC/PMC13884223",
+        "open_access": true,
+        "tags": [
+          "Biosensores",
+          "Wearables"
+        ]
+      },
+      {
+        "id": "thesis-846eaabfd8cd",
+        "category": "thesis",
+        "category_label": "Tesis Recomendada",
+        "title": "Wireless power acquisition and regulation : power management integrated circuits for biomedical implantable devices",
+        "summary": "Tesis académica en el área de Implantes Biomédicos publicada por The Hong Kong University of Science and Technology. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+        "full_abstract": "Tesis académica en el área de Implantes Biomédicos publicada por The Hong Kong University of Science and Technology. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+        "authors": "Yan Lu",
+        "institution": "The Hong Kong University of Science and Technology",
+        "source": "The Hong Kong University of Science and Technology",
+        "identifier": "DOI:10.14711/thesis-b1266570",
+        "published": "2014-12-23",
+        "url": "https://doi.org/10.14711/thesis-b1266570",
+        "open_access": true,
+        "tags": [
+          "Implantes & IC"
+        ]
+      },
+      {
+        "id": "thesis-30dce15e3265",
+        "category": "thesis",
+        "category_label": "Tesis Recomendada",
+        "title": "Design of a Power-Efficient Radiative Wireless System for Autonomous Biomedical Implants",
+        "summary": "Conception d'un système de transmission d'énergie sans fils pour les implants autonomes biomédicaux Ce travail est destiné à concevoir un système de transmission d’énergie sans fil complet, qui est constitué par les éléments suivants : une antenne externe pour fournir la puissance ; une antenne bi-bande circulaire miniaturisée implantée…",
+        "full_abstract": "Conception d'un système de transmission d'énergie sans fils pour les implants autonomes biomédicaux Ce travail est destiné à concevoir un système de transmission d’énergie sans fil complet, qui est constitué par les éléments suivants : une antenne externe pour fournir la puissance ; une antenne bi-bande circulaire miniaturisée implantée pour la réception d’énergie et un circuit de redressement—doubleur de tension. Quelques capteurs issus de la littérature sont aussi mentionnés et discutés. Le scénario complet garantit l’intégrité du système et donc valide sa faisabilité. En comparant avec des publications récentes, le système proposé dans cette thèse possède la taille électrique la plus petite. Même si l’efficacité de transmission peut être considérée comme basse, le travail montre que le système est capable d’alimenter plusieurs types de capteur sans difficulté.La partie d’antenne, afin de maximiser la puissance transmise, fonctionne à 915 MHz selon la contrainte internationale de puissance de transmission. L’antenne est circulaire et a un diamètre de 11 mm. Plusieurs améliorations ont été réalisées pendant la procédure de conception, par exemple, réduire la taille du patch ou augmenter le rayon de la fente d’antenne. En plus, dans l’intention d’envisager toutes les améliorations possibles de l’antenne, le rôle et l’influence de chaque paramètre sont détaillés. Plusieurs résultats numériques importants sont présentés et le scénario de la transmission est évalué. Quelques éléments annexes du système, comme l’antenne externe et le réflecteur sont aussi étudiés et la composition l optimisée est déterminée. Les contraintes de sécurité sont également satisfaites. Le rendement de l’antenne dans le corps humain peut atteindre -35 dB pour une distance de 400mm. Enfin, une méthode mathématique récente est présentée. Elle est capable d’analyser la sensibilité et d’estimer des résultats de simulation à moindre coût.Pour la partie de circuit, plusieurs idées sont proposées et comparées afin d’atteindre la meilleure performance. Les caractéristiques électromagnétiques de tous les éléments du circuit sont prises en compte afin d’obtenir des valeurs optimales. Une simulation totale (antenne et circuit ensemble) est également réalisée. Avec l’analyse antenne-circuit, le système complet est capable de recevoir 56.9 μW pour une distance de transmission de 400 mm et 233.6 μW pour 200 mm avec la configuration optimisée. Le scénario a été finalisé tout en présentant des capteurs de basse consommation.Finalement, plusieurs mesures ont été réalisées pour valider le comportement du système. Pendant la première mesure, un certain nombre de problème ont été diagnostiqués et certaines hypothèses ont été étudiées. Ensuite, elles ont été prouvées correctes et la deuxième mesure s’est avérée une réussite. Différents environnements de simulation ont été comparés et les résultats ont été discutés. Le circuit a également été mesuré.",
+        "authors": "Shuoliang Ding",
+        "institution": "université Paris-Saclay",
+        "source": "université Paris-Saclay",
+        "identifier": "DOI:10.70675/0c5ca627z4892z4460z8c67z4ae1f406c3df",
+        "published": "2026-04-04",
+        "url": "https://doi.org/10.70675/0c5ca627z4892z4460z8c67z4ae1f406c3df",
+        "open_access": true,
+        "tags": [
+          "Implantes & IC"
+        ]
+      },
+      {
+        "id": "starter-open-hardware-biomed",
+        "track": "Proyectos Prácticos Open Source",
+        "level": "Inicial",
+        "title": "OpenBCI & Backyard Brains: Cómo Construir tus Primeros Experimentos de Bioseñales",
+        "source": "Documentación Open Hardware",
+        "authors": "Comunidad OpenBCI",
+        "year": 2024,
+        "url": "https://docs.openbci.com/",
+        "summary": "Documentación abierta para empezar a registrar señales reales de EMG (músculo), ECG (corazón) y EEG (cerebro) con hardware asequible, esquemáticos públicos y librerías en Python (BrainFlow / MNE-Python).",
+        "tags": [
+          "Open Hardware",
+          "OpenBCI",
+          "Proyectos Prácticos"
+        ],
+        "reading_minutes": 12,
+        "category": "starter",
+        "category_label": "Ruta Into BioTech · Inicial",
+        "full_abstract": "Documentación abierta para empezar a registrar señales reales de EMG (músculo), ECG (corazón) y EEG (cerebro) con hardware asequible, esquemáticos públicos y librerías en Python (BrainFlow / MNE-Python).",
+        "published": "2024",
+        "open_access": true
+      }
+    ]
+  }
+}

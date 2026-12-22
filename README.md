@@ -1,0 +1,49 @@
+# BioPulse Diario
+
+**Bitácora diaria automatizada de bioelectrónica, ingeniería biomédica, tesis universitarias y lecturas fundamentales para entrar en BioTech.**
+
+Cada día a las **12:17 UTC**, un workflow de GitHub Actions recopila contenido abierto desde fuentes reales sin necesidad de claves API ni servidores externos, actualiza el archivo histórico en `data/archive.json` y publica la interfaz interactiva en **GitHub Pages**.
+
+## Fuentes abiertas incluidas
+
+| Pilar | Fuente | Contenido |
+|---|---|---|
+| **Noticias BioTech** | IEEE Spectrum (Biomedical RSS) | Avances clínicos, implantes, neurotecnología y wearables |
+| **Preprints** | arXiv API | Investigaciones recientes en EEG, BCI, biosensores y electrónica médica (con enlace directo a PDF) |
+| **Papers Open Access** | Europe PMC REST API | Artículos revisados por pares de acceso abierto |
+| **Tesis Universitarias** | Crossref Dissertations API | Tesis doctorales y de maestría rotando por 12 subtemas de bioelectrónica |
+| **Ruta «Into BioTech»** | `data/starter_curriculum.json` | 12 lecturas esenciales con seguimiento de progreso para iniciarse en el área |
+
+## Estructura del proyecto
+
+```text
+.
+├── .github/workflows/actualizar-bitacora.yml  # Cron diario (12:17 UTC) + ejecución manual
+├── scripts/fetch_daily.py                     # Recopilador en Python estándar (0 dependencias)
+├── data/
+│   ├── archive.json                           # Historial acumulado (hasta 365 ediciones)
+│   ├── latest.json                            # Última edición del día
+│   └── starter_curriculum.json                # Ruta curada de inicio en BioTech
+├── index.html                                 # Sitio web estático para GitHub Pages
+├── styles.css                                 # Sistema visual editorial (claro/oscuro)
+└── app.js                                     # Buscador, filtros, lista de lectura y progreso
+```
+
+## Cómo publicarlo en GitHub Pages
+
+1. Sube este proyecto a un repositorio nuevo en tu cuenta de GitHub (por ejemplo `biopulse-diario`).
+2. Entra a **Settings → Pages**:
+   - En **Source**, selecciona **Deploy from a branch**.
+   - Elige la rama `main` y la carpeta `/ (root)`, luego haz clic en **Save**.
+3. Entra a **Actions → Actualizar Bitácora BioPulse** y pulsa **Run workflow** para hacer tu primera actualización en vivo.
+4. *(Opcional)* El workflow calcula automáticamente tu correo noreply (`<actor_id>+<usuario>@users.noreply.github.com`). Si prefieres definir uno específico, crea las variables `GIT_USER_NAME` y `GIT_USER_EMAIL` en **Settings → Secrets and variables → Actions → Variables**.
+
+## Ejecutar localmente
+
+```bash
+# Actualizar datos manualmente
+python3 scripts/fetch_daily.py
+
+# Levantar vista local
+python3 -m http.server 8080
+```

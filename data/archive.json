@@ -1,0 +1,1121 @@
+{
+  "meta": {
+    "project": "BioPulse Diario",
+    "subtitle": "Bitácora diaria de bioelectrónica, ingeniería biomédica, tesis y lecturas para entrar en BioTech",
+    "last_updated_utc": "2026-12-22T01:15:47+00:00",
+    "total_editions": 4,
+    "total_items": 44,
+    "latest_date": "2026-12-21"
+  },
+  "curriculum": [
+    {
+      "id": "starter-bioelectronics-fundamentals",
+      "track": "Fundamentos de Bioelectrónica",
+      "level": "Inicial",
+      "title": "Organic Bioelectronics: Bridging Electronic Circuits and Biological Tissue",
+      "source": "Europe PMC · Revisión Open Access",
+      "authors": "Simon, D. T., Gabrielsson, E. O., Tybrandt, K., & Berggren, M.",
+      "year": 2016,
+      "url": "https://doi.org/10.1021/acs.chemrev.6b00146",
+      "summary": "Explica cómo los polímeros conductores (como PEDOT:PSS) traducen señales iónicas del cuerpo humano en señales electrónicas legibles por circuitos. Lectura base para entender por qué la electrónica orgánica es clave en implantes y sensores flexibles.",
+      "tags": [
+        "Bioelectrónica",
+        "PEDOT:PSS",
+        "Electrónica Orgánica"
+      ],
+      "reading_minutes": 18
+    },
+    {
+      "id": "starter-biosignals-eeg-ecg",
+      "track": "Procesamiento de Bioseñales",
+      "level": "Inicial",
+      "title": "Introduction to Biomedical Signal Processing: ECG, EEG & EMG Acquisition",
+      "source": "MIT OpenCourseWare / PhysioNet",
+      "authors": "Moody, G. B., & Mark, R. G. (PhysioNet Resource)",
+      "year": 2023,
+      "url": "https://physionet.org/about/database/",
+      "summary": "Puerta de entrada práctica a bases de datos reales de electrocardiogramas (ECG), electroencefalogramas (EEG) y señales fisiológicas. Ideal para practicar filtrado de ruido de 50/60 Hz, detección de picos R y extracción de características en Python.",
+      "tags": [
+        "Bioseñales",
+        "ECG",
+        "EEG",
+        "Python"
+      ],
+      "reading_minutes": 12
+    },
+    {
+      "id": "starter-wearable-biosensors",
+      "track": "Biosensores & Wearables",
+      "level": "Inicial",
+      "title": "Wearable Biosensors for Non-Invasive Healthcare Monitoring",
+      "source": "Nature Biotechnology · Review",
+      "authors": "Kim, J., Campbell, A. S., de Ávila, B. E., & Wang, J.",
+      "year": 2019,
+      "url": "https://doi.org/10.1038/s41587-019-0045-y",
+      "summary": "Recorrido claro sobre sensores electroquímicos no invasivos capaces de medir glucosa, lactato y electrolitos en sudor, saliva o lágrimas. Detalla retos de calibración, bioensuciamiento y miniaturización de hardware.",
+      "tags": [
+        "Biosensores",
+        "Wearables",
+        "Electroquímica"
+      ],
+      "reading_minutes": 15
+    },
+    {
+      "id": "starter-neural-interfaces",
+      "track": "Neurotecnología & BCI",
+      "level": "Intermedio",
+      "title": "Brain–Computer Interfaces in Medicine: From Signal Acquisition to Decoding",
+      "source": "Europe PMC · Revisión Open Access",
+      "authors": "Shih, J. J., Krusienski, D. J., & Wolpaw, J. R.",
+      "year": 2012,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3497935/",
+      "summary": "Guía clásica y muy accesible que compara interfaces cerebrales no invasivas (EEG), semi-invasivas (ECoG) e invasivas (microelectrodos). Perfecta para entender el flujo completo: electrodo, amplificador, decodificador y actuador.",
+      "tags": [
+        "BCI",
+        "Neurotecnología",
+        "Electrofisiología"
+      ],
+      "reading_minutes": 14
+    },
+    {
+      "id": "starter-biomedical-instrumentation",
+      "track": "Hardware Biomédico",
+      "level": "Inicial",
+      "title": "Analog Front-Ends for Biopotential Measurement: Instrumentation Amplifiers & Safety",
+      "source": "Open Textbook / Analog Devices Lab",
+      "authors": "Webster, J. G. — Referencia de Instrumentación Médica",
+      "year": 2022,
+      "url": "https://www.analog.com/en/solutions/healthcare/vital-signs-monitoring.html",
+      "summary": "Cómo diseñar etapas analógicas seguras para captar microvoltios del cuerpo humano: amplificadores de instrumentación, rechazo en modo común (CMRR), circuito Driven Right Leg (DRL) y aislamiento galvánico para seguridad eléctrica del paciente.",
+      "tags": [
+        "Instrumentación",
+        "AFE",
+        "Seguridad Eléctrica"
+      ],
+      "reading_minutes": 16
+    },
+    {
+      "id": "starter-microfluidics-lab-on-chip",
+      "track": "Microfluídica & Diagnóstico",
+      "level": "Intermedio",
+      "title": "Point-of-Care Diagnostics and Lab-on-a-Chip Systems",
+      "source": "Europe PMC · Revisión Open Access",
+      "authors": "Yager, P., Domingo, G. J., & Gerdes, J.",
+      "year": 2020,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7120029/",
+      "summary": "Explica cómo miniaturizar análisis de laboratorio en chips microfluídicos de bajo costo para diagnóstico rápido en campo. Conecta física de fluidos a microescala, sensores ópticos/eléctricos y manufactura accesible.",
+      "tags": [
+        "Microfluídica",
+        "Lab-on-a-Chip",
+        "Diagnóstico"
+      ],
+      "reading_minutes": 15
+    },
+    {
+      "id": "starter-medical-device-regulation",
+      "track": "De Prototipo a Dispositivo Médico",
+      "level": "Inicial",
+      "title": "ISO 13485, IEC 60601 y Ruta Regulatoria para Dispositivos Biomédicos",
+      "source": "FDA Center for Devices and Radiological Health (CDRH)",
+      "authors": "FDA — Device Advice: Comprehensive Regulatory Assistance",
+      "year": 2024,
+      "url": "https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance",
+      "summary": "Lo que todo ingeniero que entra en BioTech debe conocer desde el día uno: clasificación de riesgo (Clase I, II, III), gestión de riesgos (ISO 14971), seguridad eléctrica médica (IEC 60601) y software como dispositivo médico (SaMD).",
+      "tags": [
+        "Regulación",
+        "IEC 60601",
+        "SaMD",
+        "Carrera BioTech"
+      ],
+      "reading_minutes": 10
+    },
+    {
+      "id": "starter-open-hardware-biomed",
+      "track": "Proyectos Prácticos Open Source",
+      "level": "Inicial",
+      "title": "OpenBCI & Backyard Brains: Cómo Construir tus Primeros Experimentos de Bioseñales",
+      "source": "Documentación Open Hardware",
+      "authors": "Comunidad OpenBCI",
+      "year": 2024,
+      "url": "https://docs.openbci.com/",
+      "summary": "Documentación abierta para empezar a registrar señales reales de EMG (músculo), ECG (corazón) y EEG (cerebro) con hardware asequible, esquemáticos públicos y librerías en Python (BrainFlow / MNE-Python).",
+      "tags": [
+        "Open Hardware",
+        "OpenBCI",
+        "Proyectos Prácticos"
+      ],
+      "reading_minutes": 12
+    },
+    {
+      "id": "starter-flexible-epidermal-electronics",
+      "track": "Electrónica Epidérmica",
+      "level": "Intermedio",
+      "title": "Epidermal Electronics: Ultrathin, Skin-Like Circuits for Continuous Monitoring",
+      "source": "Science / Northwestern Bioelectronics",
+      "authors": "Kim, D.-H., Lu, N., Ma, R., & Rogers, J. A.",
+      "year": 2011,
+      "url": "https://doi.org/10.1126/science.1206157",
+      "summary": "Artículo seminal que inauguró los parches electrónicos ultrafinos con propiedades mecánicas equivalentes a la epidermis humana. Imprescindible para comprender el futuro de los monitores neonatales y sensores adhesivos sin cables.",
+      "tags": [
+        "Electrónica Flexible",
+        "Parches Inteligentes",
+        "Bioelectrónica"
+      ],
+      "reading_minutes": 14
+    },
+    {
+      "id": "starter-implantable-power-telemetry",
+      "track": "Implantes & Telemetría",
+      "level": "Avanzado",
+      "title": "Wireless Power Transfer and Telemetry for Biomedical Implants",
+      "source": "Europe PMC · Revisión Open Access",
+      "authors": "Khan, S. R., Pavuluri, S. K., Cummins, G., & Desmulliez, M. P. Y.",
+      "year": 2020,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7070941/",
+      "summary": "Analiza cómo alimentar y comunicar implantes médicos sin cables (acoplamiento inductivo, ultrasonido, RF) respetando límites de calentamiento tisular (SAR) y eficiencia energética en marcapasos, implantes cocleares y estimuladores neurales.",
+      "tags": [
+        "Implantes",
+        "Energía Inalámbrica",
+        "Telemetría"
+      ],
+      "reading_minutes": 20
+    },
+    {
+      "id": "starter-ai-biomedical-signals",
+      "track": "IA en Bioseñales & Salud",
+      "level": "Intermedio",
+      "title": "Deep Learning for Electrocardiogram & Physiological Time-Series Analysis",
+      "source": "Europe PMC · Revisión Open Access",
+      "authors": "Hong, S., Zhou, Y., Shang, J., Xiao, C., & Sun, J.",
+      "year": 2020,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7399546/",
+      "summary": "Revisión estructurada de arquitecturas CNN, RNN y Transformers aplicadas a señales biomédicas, explicando errores comunes (fuga de datos por paciente, desbalance de clases y necesidad de interpretabilidad clínica).",
+      "tags": [
+        "IA Biomédica",
+        "Deep Learning",
+        "Series Temporales"
+      ],
+      "reading_minutes": 16
+    },
+    {
+      "id": "starter-electroceuticals",
+      "track": "Medicina Bioelectrónica",
+      "level": "Inicial",
+      "title": "Bioelectronic Medicine: Neuromodulation as a New Therapeutic Modality",
+      "source": "Europe PMC · Revisión Open Access",
+      "authors": "Pavlov, V. A., & Tracey, K. J.",
+      "year": 2019,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6657369/",
+      "summary": "Introduce el concepto de «electroceúticos»: modular circuitos nerviosos periféricos (como el nervio vago) mediante pulsos eléctricos precisos para tratar inflamación y enfermedades crónicas como alternativa o complemento a fármacos.",
+      "tags": [
+        "Medicina Bioelectrónica",
+        "Neuromodulación",
+        "Nervio Vago"
+      ],
+      "reading_minutes": 13
+    }
+  ],
+  "editions": [
+    {
+      "date": "2026-12-21",
+      "generated_at_utc": "2026-12-22T01:15:47+00:00",
+      "focus_topic": "BCI / Neurotech",
+      "counts": {
+        "total": 11,
+        "news": 3,
+        "paper": 5,
+        "thesis": 2,
+        "starter": 1
+      },
+      "items": [
+        {
+          "id": "news-8534027eddb6",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Companies Race to Make Their Cochlear Implants Invisible",
+          "summary": "When Derek Barlow was first told he needed cochlear implants 15 years ago, his reaction was emphatic. “Nope, I’m not going to wear that thing on my head,” Barlow remembers thinking. “I’m too prideful.” Cochlear implants have transformed the lives of hundreds of thousands of people with hearing loss. Microphones worn…",
+          "full_abstract": "When Derek Barlow was first told he needed cochlear implants 15 years ago, his reaction was emphatic. “Nope, I’m not going to wear that thing on my head,” Barlow remembers thinking. “I’m too prideful.” Cochlear implants have transformed the lives of hundreds of thousands of people with hearing loss. Microphones worn behind the ear capture sound, which processors convert into signals sent to electrodes inside the cochlea —a spiral-shaped structure in the inner ear. The electrodes bypass damaged sensory cells in the cochlea and directly stimulate the auditory nerve. But the external hardware is easily lost or damaged and makes the user’s hearing loss visible, which is a barrier for some people. For years, Barlow got by as best he could, struggling through conversations and avoiding noisy restaurants. But when a doctor told him a year ago that even the most powerful hearing aids could no longer help, his perspective changed. “We have a little daughter, and I knew that I had to do something,” he says. “I’ve got to be able to hear her crying and talking.” While researching cochlear implants, he came across Envoy Medical , a Minnesota-based company that had started clinical trials of a…",
+          "authors": "Edd Gent",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-12-21",
+          "url": "https://spectrum.ieee.org/fully-implantable-cochlear-implant-device",
+          "image": "https://spectrum.ieee.org/media-library/a-man-sitting-in-a-living-room-holds-a-toddler-on-his-lap-while-a-woman-sits-next-to-him.jpg?id=68908679&width=1245&height=700&coordinates=0%2C350%2C0%2C350",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Biosensores",
+            "Wearables"
+          ]
+        },
+        {
+          "id": "news-a046ba0d9cac",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "This ER Doctor Became a Hospital’s First Clinical AI Engineer",
+          "summary": "When Boston Children’s Hospital posted a job listing for a prompt engineer in 2023, Dinesh Rai decided to apply. He didn’t expect to get the job. At the time, prompt engineering was being touted as one of the hot new jobs created by generative AI. Companies wanted people who knew how to coax the best answers from…",
+          "full_abstract": "When Boston Children’s Hospital posted a job listing for a prompt engineer in 2023, Dinesh Rai decided to apply. He didn’t expect to get the job. At the time, prompt engineering was being touted as one of the hot new jobs created by generative AI. Companies wanted people who knew how to coax the best answers from large language models (LLMs) by carefully wording instructions, supplying examples, and giving the systems personas or other context. Dinesh Rai Employer: Boston Children’s Hospital Occupation: Clinical AI Engineer Education: Bachelor’s degree in supply-chain management and marketing sciences, Rutgers Business School; Doctor of Medicine, Albert Einstein College of Medicine It was an unusual role for a hospital, but Rai had an unusual résumé. While he was trained as an emergency physician, he had also taught himself to code just before entering medical school. After completing a fellowship in clinical informatics—which focuses on the intersection of clinical practice and IT systems—he moved into health technology. Boston Children’s brought him on board in August 2023. Three years later, Rai still works there. Prompt engineering, however, has become a much less important…",
+          "authors": "Jackie Snow",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-11-27",
+          "url": "https://spectrum.ieee.org/clinical-ai-engineer-dinesh-rai",
+          "image": "https://spectrum.ieee.org/media-library/smiling-man-in-glasses-sits-at-a-desk-surrounded-by-computer-monitors-and-gadgets.png?id=68731256&width=1245&height=700&coordinates=0%2C106%2C0%2C106",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Wearables",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "news-8d14b9d68f86",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Conductive Dyes Could Turn Hair Into EEG Electrodes",
+          "summary": "The most common way to analyze brain signals, electroencephalography (EEG), requires sticking electrodes onto the scalp to detect electrical activity. However, a person’s hair can hinder electrode-skin contact and interfere with the readout. Now researchers suggest a way to solve the problem by using novel dyes. “In…",
+          "full_abstract": "The most common way to analyze brain signals, electroencephalography (EEG), requires sticking electrodes onto the scalp to detect electrical activity. However, a person’s hair can hinder electrode-skin contact and interfere with the readout. Now researchers suggest a way to solve the problem by using novel dyes. “In EEG, hair has long been something we have to work around,” says Georgios Spyropoulos , an associate professor of information technology at Ghent University, in Belgium. “We asked whether we could make it part of the recording interface instead.” Brain monitoring often relies on EEG because of its safe, painless, noninvasive nature. However, not only does hair interfere with EEG readings, but the skin’s outermost layer is highly electrically resistant as well. Conductive gels help scalp electrodes pick up brain signals, but these often help make EEG impractical for long-term or real-world use . “That led us to ask whether hair itself could become useful for recording,” says Xenofon Strakosas , an assistant professor of organic electronics at Linköping University, in Sweden. Conductive Polymer Hair Dyes for EEG The researchers developed electrically conductive polymer…",
+          "authors": "Charles Q. Choi",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-11-25",
+          "url": "https://spectrum.ieee.org/hair-dye-eeg-electroencephalography",
+          "image": "https://spectrum.ieee.org/media-library/scattered-ink-spots-surrounding-a-diagram-of-hair-follicles-growing-from-a-layer-of-skin.jpg?id=68754329&width=1245&height=700&coordinates=0%2C367%2C0%2C367",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Biosensores",
+            "Wearables"
+          ]
+        },
+        {
+          "id": "arxiv-459763cd3500",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "Learning EEG Structure in Its Native Coordinates: Operator-Preconditioned Multi-View Pretraining",
+          "summary": "EEG foundation models aim to learn general-purpose latent representations from raw recordings, yet different physiological structures are not equally easy to discover in a single signal space. We study feature-space mismatch: under finite data, model capacity, optimization, and readout budgets, a task-relevant structure may be present in the EEG signal, yet…",
+          "full_abstract": "EEG foundation models aim to learn general-purpose latent representations from raw recordings, yet different physiological structures are not equally easy to discover in a single signal space. We study feature-space mismatch: under finite data, model capacity, optimization, and readout budgets, a task-relevant structure may be present in the EEG signal, yet pretraining struggles to learn latent features in a mismatched feature space. Although a deterministic change of feature space adds no information, it can make target structures more accessible to a finite learner. Motivated by this principle, we propose operator preconditioning: a fixed operator first maps raw EEG into an observation space guided by prior knowledge, and self-supervised pretraining then learns latent features in that space. Without any learning, our parameter-free operators already perform better than most released pretrained models, underscoring the role of the feature space prior to representation learning. We instantiate this principle as OpView, a modular multi-view EEG foundation model comprising independently pretrained waveform, spectral, cross-spectral, spatial-topographic, and dynamical views whose operators can be extended or replaced to match the invariances of different task families. By separating the contributions of the operator, the architecture, and learning for every view, we show that most of the performance comes from the operator-defined feature spaces, and OpView achieves strong results across multiple EEG paradigms. For EEG foundation models, the feature space is a design choice in its own right, and new operators can direct pretraining toward further structures that decoders use.",
+          "authors": "Honglin Li, Ang Li, Haifeng Liu, Longjie Ran et al. (6)",
+          "source": "arXiv · cs.LG",
+          "identifier": "arXiv:2612.31108v1",
+          "published": "2026-12-18",
+          "url": "http://arxiv.org/abs/2612.31108v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.31108v1",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "arxiv-e042f1bbfaa5",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "EMDiT: A Multimodal Diffusion Transformer for Unified EEG Decoding",
+          "summary": "A fundamental challenge in EEG-based brain-computer interfaces (BCIs) is to model the relationships among stimulus-evoked neural responses, perceived visual content, and natural language. However, existing frameworks typically treat EEG image reconstruction and EEG captioning as separate tasks, training task-specific models independently and leaving shared…",
+          "full_abstract": "A fundamental challenge in EEG-based brain-computer interfaces (BCIs) is to model the relationships among stimulus-evoked neural responses, perceived visual content, and natural language. However, existing frameworks typically treat EEG image reconstruction and EEG captioning as separate tasks, training task-specific models independently and leaving shared image-text semantics underexploited. To address this limitation, we propose EMDiT, a unified conditional-generation framework that jointly models both tasks within one backbone. Specifically, EMDiT first learns an image-text-aligned EEG representation via contrastive learning, and then projects the aligned EEG, image, and text features as separate token streams into a joint image-text space in a multi-stream MM-DiT. Modeled through cross-modal attention and mask-conditioned generation, this shared space enables text supervision to enforce semantic fidelity in image reconstruction and visual features to enrich EEG captions with fine-grained details. Experiments on THINGS-EEG show that a single EMDiT model achieves state-of-the-art performance on both tasks, surpassing dedicated single-task models. Controlled ablations further confirm that coupling visual features with textual features in this joint space mutually boosts both tasks over single-modality decoding without extra recordings. Our code is available at https://github.com/L-23-git/EMDiT.",
+          "authors": "Weihao Li, Jiaxin Qi, Shaofeng Zhang, Xinting Hu",
+          "source": "arXiv · cs.CV",
+          "identifier": "arXiv:2612.30935v1",
+          "published": "2026-12-18",
+          "url": "http://arxiv.org/abs/2612.30935v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.30935v1",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "arxiv-54ed1712c8e3",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "Soft Wearable Robots for Trunk Postural Control: A Review Linking Robot Design to Wearer Benefit",
+          "summary": "Trunk postural control is required to maintain alignment and adapt movement during rehabilitation, spinal care, and physically demanding activity. Soft wearable robots are being developed to provide adjustable assistance while preserving mobility, yet the relationship between intended action, delivered body action, and wearer benefit has not been…",
+          "full_abstract": "Trunk postural control is required to maintain alignment and adapt movement during rehabilitation, spinal care, and physically demanding activity. Soft wearable robots are being developed to provide adjustable assistance while preserving mobility, yet the relationship between intended action, delivered body action, and wearer benefit has not been synthesized across postural purposes. A scoping review with methodological analysis was conducted on 60 reports representing 47 device families identified through five databases and citation and hand searching. Postural needs, mechanical actions, intervention justification and delivery, human-factor evaluation, and benefit--burden correspondence were examined. Different robot--wearer roles were identified for corrective loading, task support, sensory cueing, and balance perturbation. Among 37 benefit-evaluating configurations, mechanical delivery was directly supported in 3 and partially supported in 34. Human-factors provisions were reported more frequently than wearer assessments; corresponding burden evidence was not established for 23 configurations. The evidence therefore did not consistently connect delivered action to postural benefit or value in use. Trunk Robot Assessment and Connected Engineering (TRACE) is proposed to pair design decisions with the evidence required to verify delivery, assess wearer response, and judge value in use.",
+          "authors": "Merium Fazal Abbasi, Marwah Basuhai, Yasmine Khattab, Gregory S. Chirikjian et al. (6)",
+          "source": "arXiv · physics.bio-ph",
+          "identifier": "arXiv:2612.29797v1",
+          "published": "2026-12-17",
+          "url": "http://arxiv.org/abs/2612.29797v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.29797v1",
+          "open_access": true,
+          "tags": [
+            "Biosensores",
+            "Wearables"
+          ]
+        },
+        {
+          "id": "epmc-c15e4b280e82",
+          "category": "paper",
+          "category_label": "Paper Open Access",
+          "title": "A protocol for stimulus presentation and EEG recording in an auditory ERP-based brain-computer interface using OpenBCI Cyton.",
+          "summary": "Event-related potential (ERP) brain-computer interfaces (BCIs) give people with amyotrophic lateral sclerosis (ALS) a way to communicate, and low-cost electroencephalogram (EEG) devices can broaden access to them. Whether such a device works as an ERP-based BCI depends not only on the device itself but also on how the equipment and software around it are…",
+          "full_abstract": "Event-related potential (ERP) brain-computer interfaces (BCIs) give people with amyotrophic lateral sclerosis (ALS) a way to communicate, and low-cost electroencephalogram (EEG) devices can broaden access to them. Whether such a device works as an ERP-based BCI depends not only on the device itself but also on how the equipment and software around it are set up and used, and these settings are rarely reported. We describe the stimulus and recording chains of a low-cost auditory ERP-based BCI built on an OpenBCI Cyton board: audio, USB and radio settings, physical assembly, electrode application and impedance criteria, and deployment on three computing platforms. Each step states what to do and how to confirm from the recording itself that it worked, and the settings are collected in a checklist. Two healthy participants used the system in the laboratory and two participants with ALS used it at the bedside, over 516 trials and 20,640 presentations. Every participant showed the ERP components of the auditory oddball, and a classifier selected the attended tone above chance in all four. Stimulus intervals were within one 4 ms sampling period in 89-99% of presentations and the sampling rate within 250 ± 1 Hz in every trial.Specifies how the equipment and software around an OpenBCI Cyton board are set up for an auditory ERP-based BCI.Validated in two healthy participants and two patients with ALS over 21 sessions: every participant showed the auditory ERP and the classifier selected the attended tone above chance.",
+          "authors": "Ogino M.",
+          "source": "MethodsX",
+          "identifier": "DOI:10.1016/j.mex.2026.104285",
+          "published": "2026-12-05",
+          "cited_by": 0,
+          "url": "https://europepmc.org/article/PMC/PMC13887238",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Bioseñales & IA",
+            "Bioelectrónica"
+          ]
+        },
+        {
+          "id": "epmc-4b3f18c9635e",
+          "category": "paper",
+          "category_label": "Paper Open Access",
+          "title": "Sweat-Based Noninvasive Electrochemical Biosensor for Detection of Interleukin‑4 and Interleukin‑5 with Binary Endotype Classification of Type‑2 Asthma.",
+          "summary": "Chronic type-2 (T2)-high asthma is driven by complex cytokine networks that are difficult to capture with conventional invasive, episodic, laboratory-based testing. Two central effector cytokines of T2 immunity interleukin-4 (IL-4) and interleukin-5 (IL-5) orchestrate IgE class switching and eosinophil-mediated inflammation, respectively, yet no existing…",
+          "full_abstract": "Chronic type-2 (T2)-high asthma is driven by complex cytokine networks that are difficult to capture with conventional invasive, episodic, laboratory-based testing. Two central effector cytokines of T2 immunity interleukin-4 (IL-4) and interleukin-5 (IL-5) orchestrate IgE class switching and eosinophil-mediated inflammation, respectively, yet no existing technology enables their noninvasive, multiplexed measurement at the point of care. Here, we report a sweat-based electrochemical biosensor that detects IL-4 and IL-5 by electrochemical impedance spectroscopy (EIS) on the AWARE (A Wearable Awareness with Real-time Exposure) platform. Monoclonal antibodies were immobilized via DTSSP cross-linking, with FTIR and zeta potential analysis confirming stable functionalization, and orthogonal mass spectrometry (MALDI-TOF MS and LC-MS/MS) verified the endogenous presence of intact IL-4 (∼15.09 kDa) and IL-5 (∼12.70 kDa) in inflammatory human sweat. The sensor reached ultralow limits of detection of 0.033 pg/mL for IL-4 and 0.23 pg/mL for IL-5, with dose-response R 2 values of 0.96 and 0.95 and dissociation constants of 0.009 and 0.066 pM. Spike-and-recovery experiments gave accuracy R 2 values of 0.98 and 0.99, with recoveries within the CLSI-recommended 80-120% range and interassay %CV below 20%, while cross-reactivity between channels and against common sweat interferents (ascorbic acid, lactic acid, melatonin, IL-6) stayed below 20%. Building on this, we introduce a binary endotype classifier that converts the two sensor outputs, thresholded at IL-4 ≥ 0.03 pg/mL and IL-5 ≥ 0.32 pg/mL, into four states: controlled (0,0), IgE-dominant (1,0), eosinophilic (0,1), and Th2-high (1,1). Validated against MSD electro-chemiluminescence saliva measurements from eight subjects across multiple time points, the classifier correctly stratified 7/8 as controlled. This work establishes the first sweat-based, noninvasive platform for multiplexed IL-4/IL-5 detection, advancing wearable sensors toward real-time T2 inflammation tracking and personalized asthma management.",
+          "authors": "Kumar A, Karmakar S, Kothari NP, Giddaluru SG, Singh P, Lin KC, Muthukumar S, Prasad S.",
+          "source": "ACS measurement science au",
+          "identifier": "DOI:10.1021/acsmeasuresciau.6c00139",
+          "published": "2026-08-14",
+          "cited_by": 0,
+          "url": "https://europepmc.org/article/PMC/PMC13884223",
+          "open_access": true,
+          "tags": [
+            "Biosensores",
+            "Wearables"
+          ]
+        },
+        {
+          "id": "thesis-846eaabfd8cd",
+          "category": "thesis",
+          "category_label": "Tesis Recomendada",
+          "title": "Wireless power acquisition and regulation : power management integrated circuits for biomedical implantable devices",
+          "summary": "Tesis académica en el área de Implantes Biomédicos publicada por The Hong Kong University of Science and Technology. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "full_abstract": "Tesis académica en el área de Implantes Biomédicos publicada por The Hong Kong University of Science and Technology. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "authors": "Yan Lu",
+          "institution": "The Hong Kong University of Science and Technology",
+          "source": "The Hong Kong University of Science and Technology",
+          "identifier": "DOI:10.14711/thesis-b1266570",
+          "published": "2014-12-23",
+          "url": "https://doi.org/10.14711/thesis-b1266570",
+          "open_access": true,
+          "tags": [
+            "Implantes & IC"
+          ]
+        },
+        {
+          "id": "thesis-30dce15e3265",
+          "category": "thesis",
+          "category_label": "Tesis Recomendada",
+          "title": "Design of a Power-Efficient Radiative Wireless System for Autonomous Biomedical Implants",
+          "summary": "Conception d'un système de transmission d'énergie sans fils pour les implants autonomes biomédicaux Ce travail est destiné à concevoir un système de transmission d’énergie sans fil complet, qui est constitué par les éléments suivants : une antenne externe pour fournir la puissance ; une antenne bi-bande circulaire miniaturisée implantée…",
+          "full_abstract": "Conception d'un système de transmission d'énergie sans fils pour les implants autonomes biomédicaux Ce travail est destiné à concevoir un système de transmission d’énergie sans fil complet, qui est constitué par les éléments suivants : une antenne externe pour fournir la puissance ; une antenne bi-bande circulaire miniaturisée implantée pour la réception d’énergie et un circuit de redressement—doubleur de tension. Quelques capteurs issus de la littérature sont aussi mentionnés et discutés. Le scénario complet garantit l’intégrité du système et donc valide sa faisabilité. En comparant avec des publications récentes, le système proposé dans cette thèse possède la taille électrique la plus petite. Même si l’efficacité de transmission peut être considérée comme basse, le travail montre que le système est capable d’alimenter plusieurs types de capteur sans difficulté.La partie d’antenne, afin de maximiser la puissance transmise, fonctionne à 915 MHz selon la contrainte internationale de puissance de transmission. L’antenne est circulaire et a un diamètre de 11 mm. Plusieurs améliorations ont été réalisées pendant la procédure de conception, par exemple, réduire la taille du patch ou augmenter le rayon de la fente d’antenne. En plus, dans l’intention d’envisager toutes les améliorations possibles de l’antenne, le rôle et l’influence de chaque paramètre sont détaillés. Plusieurs résultats numériques importants sont présentés et le scénario de la transmission est évalué. Quelques éléments annexes du système, comme l’antenne externe et le réflecteur sont aussi étudiés et la composition l optimisée est déterminée. Les contraintes de sécurité sont également satisfaites. Le rendement de l’antenne dans le corps humain peut atteindre -35 dB pour une distance de 400mm. Enfin, une méthode mathématique récente est présentée. Elle est capable d’analyser la sensibilité et d’estimer des résultats de simulation à moindre coût.Pour la partie de circuit, plusieurs idées sont proposées et comparées afin d’atteindre la meilleure performance. Les caractéristiques électromagnétiques de tous les éléments du circuit sont prises en compte afin d’obtenir des valeurs optimales. Une simulation totale (antenne et circuit ensemble) est également réalisée. Avec l’analyse antenne-circuit, le système complet est capable de recevoir 56.9 μW pour une distance de transmission de 400 mm et 233.6 μW pour 200 mm avec la configuration optimisée. Le scénario a été finalisé tout en présentant des capteurs de basse consommation.Finalement, plusieurs mesures ont été réalisées pour valider le comportement du système. Pendant la première mesure, un certain nombre de problème ont été diagnostiqués et certaines hypothèses ont été étudiées. Ensuite, elles ont été prouvées correctes et la deuxième mesure s’est avérée une réussite. Différents environnements de simulation ont été comparés et les résultats ont été discutés. Le circuit a également été mesuré.",
+          "authors": "Shuoliang Ding",
+          "institution": "université Paris-Saclay",
+          "source": "université Paris-Saclay",
+          "identifier": "DOI:10.70675/0c5ca627z4892z4460z8c67z4ae1f406c3df",
+          "published": "2026-04-04",
+          "url": "https://doi.org/10.70675/0c5ca627z4892z4460z8c67z4ae1f406c3df",
+          "open_access": true,
+          "tags": [
+            "Implantes & IC"
+          ]
+        },
+        {
+          "id": "starter-open-hardware-biomed",
+          "track": "Proyectos Prácticos Open Source",
+          "level": "Inicial",
+          "title": "OpenBCI & Backyard Brains: Cómo Construir tus Primeros Experimentos de Bioseñales",
+          "source": "Documentación Open Hardware",
+          "authors": "Comunidad OpenBCI",
+          "year": 2024,
+          "url": "https://docs.openbci.com/",
+          "summary": "Documentación abierta para empezar a registrar señales reales de EMG (músculo), ECG (corazón) y EEG (cerebro) con hardware asequible, esquemáticos públicos y librerías en Python (BrainFlow / MNE-Python).",
+          "tags": [
+            "Open Hardware",
+            "OpenBCI",
+            "Proyectos Prácticos"
+          ],
+          "reading_minutes": 12,
+          "category": "starter",
+          "category_label": "Ruta Into BioTech · Inicial",
+          "full_abstract": "Documentación abierta para empezar a registrar señales reales de EMG (músculo), ECG (corazón) y EEG (cerebro) con hardware asequible, esquemáticos públicos y librerías en Python (BrainFlow / MNE-Python).",
+          "published": "2024",
+          "open_access": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "generated_at_utc": "2026-12-21T19:20:06+00:00",
+      "focus_topic": "BCI / Neurotech",
+      "counts": {
+        "total": 11,
+        "news": 3,
+        "paper": 5,
+        "thesis": 2,
+        "starter": 1
+      },
+      "items": [
+        {
+          "id": "news-9854b3cbe0fd",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Can Flashing Lights Slow Alzheimer’s? Only If You Start Early",
+          "summary": "Flashing lights and beeping tones may slow Alzheimer’s disease —but only if treatment starts early enough. That’s the upshot of the largest test yet of the idea that syncing brain activity to 40 hertz (Hz), or 40 cycles per second, can blunt the ravages of dementia. An hour a day of rhythmic light and sound, delivered…",
+          "full_abstract": "Flashing lights and beeping tones may slow Alzheimer’s disease —but only if treatment starts early enough. That’s the upshot of the largest test yet of the idea that syncing brain activity to 40 hertz (Hz), or 40 cycles per second, can blunt the ravages of dementia. An hour a day of rhythmic light and sound, delivered through a wearable device from Cognito Therapeutics , curbed cognitive decline in people still early in their illness, researchers reported Monday at the Clinical Trials on Alzheimer’s Disease conference in Boston. The benefits were biggest among those who stuck with the sessions on most days. In that group, the loss of everyday skills slowed by more than 80 percent on one standard measure, and on another, thinking ability held steady. Among people with more advanced disease, however, the 40-Hz strobe-and-sound therapy offered little benefit. And across the trial population as a whole the difference between the treatment and sham groups was not statistically significant. The data weren’t strong enough to rule out chance as an explanation. To some leading Alzheimer’s researchers, that’s the only result that matters. “It’s simply negative,” says Paul Aisen , a…",
+          "authors": "Elie Dolgin",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-11-17",
+          "url": "https://spectrum.ieee.org/40-hz-therapy-alzheimers",
+          "image": "https://spectrum.ieee.org/media-library/a-senior-man-and-woman-sit-on-a-couch-the-woman-holds-a-remote-while-wearing-a-headset-that-includes-over-the-ear-headphones-an.jpg?id=68562342&width=1245&height=700&coordinates=0%2C256%2C0%2C256",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Wearables",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "news-5f4244f5edf2",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Can Robots Bring Stroke Surgery to Remote Hospitals?",
+          "summary": "I am practicing brain surgery on a patient lying 6 meters away, out of my sight and reach. I press a foot pedal, activating the controller in my hand, and carefully steer a thin flexible tube called a catheter up through the patient’s blood vessels. I head for what I believe to be the brain, tracking my progress on…",
+          "full_abstract": "I am practicing brain surgery on a patient lying 6 meters away, out of my sight and reach. I press a foot pedal, activating the controller in my hand, and carefully steer a thin flexible tube called a catheter up through the patient’s blood vessels. I head for what I believe to be the brain, tracking my progress on the live X-ray feed. As I imagine finding a blood clot, David Bell , the surgeon seated to my right, helpfully reminds me that every minute a stroke goes untreated, millions of brain cells suffocate, swell, and die . The patient under the X-ray in Bell’s office is not flesh and blood, but a plastic container holding long branches of silicone tubing. The controller I hold comes from an Xbox. But the surgical robot is real. The Remedy N1 is designed for emergency operations, including thrombectomies , the standard brain operation for acute ischemic strokes caused by blood clots. Ischemia, a restriction of blood flow, is the most common cause of stroke. “We want it to feel a bit like a video game—a bit easy,” Bell says. “But we don’t want to dehumanize it as if there’s just another ‘game over.’ ” Bell, a clinician and former cardiac-surgery trainee from Australia…",
+          "authors": "Max G. Levy",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-11-16",
+          "url": "https://spectrum.ieee.org/telesurgery-stroke",
+          "image": "https://spectrum.ieee.org/media-library/remedy-robotics-n1-prototype-console-lower-left-sits-ready-to-guide-a-catheter-through-blood-vessels-using-a-ct-scan-overlai.jpg?id=68671534&width=1245&height=700&coordinates=0%2C2%2C0%2C2",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Wearables",
+            "Implantes & IC"
+          ]
+        },
+        {
+          "id": "news-dac178daec58",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Implant Zaps Excess Sugar Directly From Blood",
+          "summary": "For all the technological advances in diabetes care, the basic approach to treatment remains much the same: Use drugs (such as GLP-1 therapies) or hormones (such as insulin) to change how the body handles sugar. But what if, instead of altering the body’s metabolism , doctors could remove excess sugar directly? That’s…",
+          "full_abstract": "For all the technological advances in diabetes care, the basic approach to treatment remains much the same: Use drugs (such as GLP-1 therapies) or hormones (such as insulin) to change how the body handles sugar. But what if, instead of altering the body’s metabolism , doctors could remove excess sugar directly? That’s the idea behind a wirelessly powered implant that harnesses electricity to drive a chemical reaction that converts glucose into a more easily excreted by-product, which the kidneys can flush out in urine. The implant is built around gold flakes dotted with platinum particles—the electrodes that drive the reaction—and packed into a porous graphite matrix. It’s “a paradigm shift in the biomedical use of electrocatalysis—from sensing glucose to actively regulating it,” says Salvatore Pullano , an electronics engineer at the Magna Græcia University of Catanzaro in Italy who was not involved in the study. The technology builds on a growing class of diabetes devices known as closed-loop systems or bionic pancreases . These typically pair a continuous glucose monitor (CGM) with an insulin pump and software that adjusts insulin delivery in response to changing blood sugar…",
+          "authors": "Elie Dolgin",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-11-08",
+          "url": "https://spectrum.ieee.org/type-2-diabetes-electroceutical-implant",
+          "image": "https://spectrum.ieee.org/media-library/scanning-electron-micrograph-of-choppy-spherical-structures-covered-in-platinum-particles.jpg?id=68613818&width=1245&height=700&coordinates=0%2C135%2C0%2C136",
+          "open_access": true,
+          "tags": [
+            "Biosensores",
+            "Wearables",
+            "Implantes & IC"
+          ]
+        },
+        {
+          "id": "arxiv-c27294a32f49",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "AdaRelate: Learning to Acquire Multiscale Evidence for EEG Emotion Recognition",
+          "summary": "Emotion-related EEG structure spans individual channels, geometry-defined regions, and relations between regions, yet the useful scale and target change with each recording. Existing static and sample-adaptive graphs generally instantiate a broad relational representation in one pass, before the value of its constituent computations is known. AdaRelate…",
+          "full_abstract": "Emotion-related EEG structure spans individual channels, geometry-defined regions, and relations between regions, yet the useful scale and target change with each recording. Existing static and sample-adaptive graphs generally instantiate a broad relational representation in one pass, before the value of its constituent computations is known. AdaRelate instead formulates recognition as reliability-anchored sequential hierarchical evidence acquisition. A training-fitted low-order anchor supplies initial class logits. A graph-constrained actor-critic then selects a REGION, CHANNEL, RELATION, or STOP action; only the selected shared expert is evaluated, and its evidence conditions the next decision. A strictly forward accumulator incorporates preceding windows within each trial. Matched single-window comparisons favour AdaRelate over instance-adaptive graphs on four datasets. At six expert calls, three-seed comparisons give gains of 0.54-0.71 percentage points over the strongest alternative router without history. On MPED, a matched three-seed evaluation yields 66.81% Accuracy, against 65.87% for one-shot top-$k$, 65.64% for no-RL routing, and 65.42% for legal random. The original MPED component analysis attributes 7.42 points to the anchor and 6.06 points to forward history. Evidence-nulling diagnostics show that acquired evidence changes subsequent actions and stopping decisions, and four-dataset maps reveal distinct channel, region, and relation allocations. Call-matched stopping controls and held-out-session evaluation further support adaptive evidence acquisition. The results support a hierarchical EEG interface that combines a reliable prediction base with sample-conditioned computation.",
+          "authors": "Qilin Li, Bianna Chen, Zelin Song, Yulin Wang et al. (5)",
+          "source": "arXiv · cs.LG",
+          "identifier": "arXiv:2612.28615v1",
+          "published": "2026-12-17",
+          "url": "http://arxiv.org/abs/2612.28615v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.28615v1",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "arxiv-65e407ac7a76",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "Mid-level visual statistics, not semantic embeddings, are the right target for EEG image retrieval",
+          "summary": "Decoding which image a person is viewing from their EEG is normally posed as aligning the neural response to the embedding of a pretrained vision model, almost always a semantic one such as CLIP. The encoder architecture has received considerable attention; the choice of alignment target, which determines what the encoder is asked to predict, has received…",
+          "full_abstract": "Decoding which image a person is viewing from their EEG is normally posed as aligning the neural response to the embedding of a pretrained vision model, almost always a semantic one such as CLIP. The encoder architecture has received considerable attention; the choice of alignment target, which determines what the encoder is asked to predict, has received much less. We compare ten image representations under a single pipeline in which the brain encoder, the data, the split, the objective and the evaluation are held fixed and only the representation varies. Across two datasets and thirty participants, recorded in different laboratories and with different equipment, representations of mid-level visual structure outperform semantic embeddings by a wide margin. The same pattern holds within one network, where only depth changes: successive stages of an ImageNet-trained ResNet50 improve up to the third and then collapse at the fourth and most semantic stage, which falls below every earlier stage and below CLIP. We also replace the usual contrastive objective with one adapted to repeated trials, treating the repeats of an image as simultaneous positives of a single response, and train on single trials rather than on their average. A representation combining oriented energy, texture statistics and local appearance measurements reaches 87.5% Top-1 in 200-way zero-shot identification on THINGS-EEG2 and 13.8% on Alljoined-1.6M, in both cases above the best published results, against 35.2% for CLIP ViT-bigG/14 measured through the same pipeline. Our results show that a representation combining mid-level visual features, rather than one built around semantics, together with a loss function fitted to the structure of the task, produces a substantial improvement in the ability to retrieve images from EEG.",
+          "authors": "Jaime Delgado Saa, Graeme Moffat, Trent McConaghy",
+          "source": "arXiv · cs.AI",
+          "identifier": "arXiv:2612.28299v1",
+          "published": "2026-12-17",
+          "url": "http://arxiv.org/abs/2612.28299v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.28299v1",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "arxiv-793cd9bd7aca",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "NeuroEdge SoC: Characterizing Latency--Resource Trade-offs of HW/SW Partitioning in a CNN-Based EEG Seizure Detector",
+          "summary": "Continuous seizure detection needs one decision per second from multichannel EEG, so data movement and duty cycle matter as much as arithmetic throughput. We present NeuroEdge SoC, a MicroBlaze-based system on a Spartan-7 XC7S50 (Real Digital Urbana board) that runs a 17,814-parameter squeeze-and-excitation CNN on 18-channel EEG, and use it to characterize…",
+          "full_abstract": "Continuous seizure detection needs one decision per second from multichannel EEG, so data movement and duty cycle matter as much as arithmetic throughput. We present NeuroEdge SoC, a MicroBlaze-based system on a Spartan-7 XC7S50 (Real Digital Urbana board) that runs a 17,814-parameter squeeze-and-excitation CNN on 18-channel EEG, and use it to characterize how the hardware/software (HW/SW) boundary trades latency against resources. Because the short-time Fourier transform is a strided convolution, one 16-lane shared convolution engine (SCE) in SystemVerilog serves both the spectral front end and the CNN. Four partitions (C0-C3) run on one bitstream at 100 MHz. On the board, the median decision latency falls from 1,218.0 ms (all software) to 540.8 ms (2.25x), with alarms identical to the software reference on all 448 decisions over four CHB-MIT recordings. Cycle-level attribution shows the SCE busy for only 2.97 ms per decision: AXI4-Lite programmed I/O (~57 CPU cycles per word) and the remaining software set the latency and bound this partition at 3.2x.",
+          "authors": "Sarthak Antal, Ayan Biswas",
+          "source": "arXiv · cs.AR",
+          "identifier": "arXiv:2612.27976v1",
+          "published": "2026-12-17",
+          "url": "http://arxiv.org/abs/2612.27976v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.27976v1",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "epmc-18ec9844875b",
+          "category": "paper",
+          "category_label": "Paper Open Access",
+          "title": "A Label-Free DNAzyme Biosensor Using a SiO 2 /Si Interferometer for Multianalyte Detection of Pb 2+ , Cd 2+ , and Hg 2 .",
+          "summary": "Heavy metal (HM) contamination poses a significant threat to the environment and public health, creating a growing demand for rapid, sensitive, and field-deployable analytical practices. Herein, a label-free multianalyte DNAzyme biosensor based on a SiO 2 /Si Fabry-Pérot interferometer was constructed for sensitive and selective detection of Pb 2+ , Cd 2+ …",
+          "full_abstract": "Heavy metal (HM) contamination poses a significant threat to the environment and public health, creating a growing demand for rapid, sensitive, and field-deployable analytical practices. Herein, a label-free multianalyte DNAzyme biosensor based on a SiO 2 /Si Fabry-Pérot interferometer was constructed for sensitive and selective detection of Pb 2+ , Cd 2+ , and Hg 2+ . The sensing concept relies on metal-induced DNAzyme-catalyzed substrate cleavage, which alters the optical thickness of the sensing interface and produces measurable spectral shifts monitored by reflective interferometric Fourier transform spectroscopy. Systematic optimization of the interferometer architecture, surface chemistry, DNA probe density, and catalytic reaction conditions resulted in an effective sensing platform. The SiO 2 /Si biosensor exhibited high sensitivity with detection limits of 1.27, 1.67, and 1.76 ppb for Pb 2+ , Cd 2+ , and Hg 2+ , respectively; sufficient selectivity with negligible interference from As 3+ , Zn 2+ , Cu 2+ , and Co 2+ ; efficient regeneration over three sensing cycles; storage stability for 6 weeks; and excellent analytical performance against ICP-MS analysis, yielding recoveries of 86.4-106.8%. Collectively, these features highlight the cost-effectiveness, practical utility of the biosensing platform with potential future field-deployable monitoring of HM in environmental waters, agricultural water assessment, and regulatory screening applications.",
+          "authors": "Santhosh M, Shtenberg G.",
+          "source": "ACS measurement science au",
+          "identifier": "DOI:10.1021/acsmeasuresciau.6c00330",
+          "published": "2026-11-05",
+          "cited_by": 0,
+          "url": "https://europepmc.org/article/PMC/PMC13884219",
+          "open_access": true,
+          "tags": [
+            "Biosensores"
+          ]
+        },
+        {
+          "id": "epmc-64ff05d9f106",
+          "category": "paper",
+          "category_label": "Paper Open Access",
+          "title": "Functional changes after brain-computer interface in chronic stroke: insights from fMRI during motor attempts.",
+          "summary": "Implementing an EEG-based brain-computer interface (BCI) paired with Functional Electrical Stimulation (FES) has been shown to facilitate motor recovery in chronic stroke patients beyond the improvements yielded by traditional therapies. The present study explored the mechanisms underlying these effects. We investigated whether a 6-day BCI-FES intervention…",
+          "full_abstract": "Implementing an EEG-based brain-computer interface (BCI) paired with Functional Electrical Stimulation (FES) has been shown to facilitate motor recovery in chronic stroke patients beyond the improvements yielded by traditional therapies. The present study explored the mechanisms underlying these effects. We investigated whether a 6-day BCI-FES intervention could promote changes in BOLD activation during attempted movements in chronic stroke patients (N = 20, crossover delayed-start design), and whether these changes relate to improvement in motor function. During training, participants performed motor imagery of wrist dorsiflexion and received FES and avatar feedback (Mean accuracy = 63.7%; Max accuracy = 81.6%). In fMRI analysis, voxel-based contrasts of movement versus no movement were calculated for each subject and analysed in a flexible factorial design. A decrease in BOLD response was found in a cluster over bilateral premotor and motor areas (areas 6d1, 6mc and 4a), as well as in another cluster over contralesional sensorimotor areas (areas 1, 2, 3b, extending to 7PC and 4p) after the training. FMA scores improved significantly and were associated with the activity in the clusters identified in the within-subject comparison across sessions. However, the changes in FMA did not scale with changes in fMRI. Although exploratory and based on a small sample, our results suggest that the fMRI in regions whose activity is associated with FMA scores could change after BCI-FES. Our findings encourage the future validation of the fMRI change in the areas within the clusters as markers of the response to BCI-FES in longer training protocols.",
+          "authors": "Flores-Sandoval AA, Grigoryan KA, Mueller K, Sehm B, Villringer A.",
+          "source": "NeuroImage. Clinical",
+          "identifier": "DOI:10.1016/j.nicl.2026.104097",
+          "published": "2026-12-01",
+          "cited_by": 0,
+          "url": "https://europepmc.org/article/PMC/PMC13864099",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Biosensores",
+            "Wearables"
+          ]
+        },
+        {
+          "id": "thesis-c87f35ef5ea5",
+          "category": "thesis",
+          "category_label": "Tesis Recomendada",
+          "title": "Programmable nanomaterials for health-related flexible sensing electronics",
+          "summary": "Tesis académica en el área de Electrónica Flexible publicada por Nanyang Technological University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "full_abstract": "Tesis académica en el área de Electrónica Flexible publicada por Nanyang Technological University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "authors": "Xuewen Wang",
+          "institution": "Nanyang Technological University",
+          "source": "Nanyang Technological University",
+          "identifier": "DOI:10.32657/10356/72694",
+          "published": "2020-10-28",
+          "url": "https://doi.org/10.32657/10356/72694",
+          "open_access": true,
+          "tags": [
+            "Wearables"
+          ]
+        },
+        {
+          "id": "thesis-5ce03fbe8e64",
+          "category": "thesis",
+          "category_label": "Tesis Recomendada",
+          "title": "Flexible and stretchable pressure sensor for wearable electronics and health monitoring",
+          "summary": "Tesis académica en el área de Electrónica Flexible publicada por The Hong Kong University of Science and Technology. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "full_abstract": "Tesis académica en el área de Electrónica Flexible publicada por The Hong Kong University of Science and Technology. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "authors": "Zhibo Chen",
+          "institution": "The Hong Kong University of Science and Technology",
+          "source": "The Hong Kong University of Science and Technology",
+          "identifier": "DOI:10.14711/thesis-b1781027",
+          "published": "2017-09-13",
+          "url": "https://doi.org/10.14711/thesis-b1781027",
+          "open_access": true,
+          "tags": [
+            "Biosensores",
+            "Wearables"
+          ]
+        },
+        {
+          "id": "starter-medical-device-regulation",
+          "track": "De Prototipo a Dispositivo Médico",
+          "level": "Inicial",
+          "title": "ISO 13485, IEC 60601 y Ruta Regulatoria para Dispositivos Biomédicos",
+          "source": "FDA Center for Devices and Radiological Health (CDRH)",
+          "authors": "FDA — Device Advice: Comprehensive Regulatory Assistance",
+          "year": 2024,
+          "url": "https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance",
+          "summary": "Lo que todo ingeniero que entra en BioTech debe conocer desde el día uno: clasificación de riesgo (Clase I, II, III), gestión de riesgos (ISO 14971), seguridad eléctrica médica (IEC 60601) y software como dispositivo médico (SaMD).",
+          "tags": [
+            "Regulación",
+            "IEC 60601",
+            "SaMD",
+            "Carrera BioTech"
+          ],
+          "reading_minutes": 10,
+          "category": "starter",
+          "category_label": "Ruta Into BioTech · Inicial",
+          "full_abstract": "Lo que todo ingeniero que entra en BioTech debe conocer desde el día uno: clasificación de riesgo (Clase I, II, III), gestión de riesgos (ISO 14971), seguridad eléctrica médica (IEC 60601) y software como dispositivo médico (SaMD).",
+          "published": "2024",
+          "open_access": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "generated_at_utc": "2026-12-21T19:20:01+00:00",
+      "focus_topic": "BCI / Neurotech",
+      "counts": {
+        "total": 11,
+        "news": 3,
+        "paper": 5,
+        "thesis": 2,
+        "starter": 1
+      },
+      "items": [
+        {
+          "id": "news-d9f4efd793c6",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Brain Stimulation Device Aims to Treat Women’s Health Conditions",
+          "summary": "Most women report menstruation-related pain or mood changes, and for around one in five women, strong symptoms disrupt daily life. Standard treatment options tend to focus on hormonal regulation, pharmaceuticals for mood stabilization and pain relief, or in extreme cases, hysterectomy. But there may be another…",
+          "full_abstract": "Most women report menstruation-related pain or mood changes, and for around one in five women, strong symptoms disrupt daily life. Standard treatment options tend to focus on hormonal regulation, pharmaceuticals for mood stabilization and pain relief, or in extreme cases, hysterectomy. But there may be another treatment avenue to treat period-related pain and mood disorders: neurotechnology. London-based Samphire Neuroscience produces a headband for at-home brain stimulation, or neuromodulation, which applies a gentle electric current, often compared to a 9-volt battery, to target brain regions through the scalp. The technique, called transcranial direct current stimulation (tDCS), has been used for decades by some as a DIY treatment for various ailments, as well as for its alleged brain-boosting advantages. The Samphire device is already approved in the United Kingdom and European Union to treat menstrual pain and premenstrual syndrome (PMS). On 5 November, the company announced it can now be used in the same regions for managing mood symptoms of premenstrual dysphoric disorder ( PMDD ), specifically anxiety symptoms. PMDD is sometimes described as a more severe form of PMS…",
+          "authors": "Greg Uyeno",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-11-05",
+          "url": "https://spectrum.ieee.org/samphire-neuroscience-tdcs-pmdd-treatment",
+          "image": "https://spectrum.ieee.org/media-library/a-woman-monitoring-a-female-subject-who-is-wearing-an-electric-headband-device.jpg?id=68593311&width=1245&height=700&coordinates=0%2C156%2C0%2C157",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Implantes & IC",
+            "Bioelectrónica"
+          ]
+        },
+        {
+          "id": "news-144251d98b54",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Mesh Woven Into Heart Tissue Harvests Energy From Motion",
+          "summary": "Medical implants like pacemakers and deep brain stimulators now rely on batteries that are bulky, stiff, and eventually need replacing. But what if these devices could be powered by the body itself? Researchers at the University of Massachusetts Amherst have now built an ultrathin, flexible mesh that can be integrated…",
+          "full_abstract": "Medical implants like pacemakers and deep brain stimulators now rely on batteries that are bulky, stiff, and eventually need replacing. But what if these devices could be powered by the body itself? Researchers at the University of Massachusetts Amherst have now built an ultrathin, flexible mesh that can be integrated into living tissue and generate energy from its motion. Implanting large, rigid components into the body triggers an immediate reaction from the immune system, known as the foreign body response. This causes widespread inflammation followed by the buildup of scar tissue, which ultimately seals the device off from the rest of the body. In an effort to increase the biocompatibility of their implants, biomedical engineers are experimenting with soft and flexible electronics that don’t elicit such a strong reaction. However, batteries remain a major bottleneck, because efforts to make them smaller and more flexible reduce power capacity. One promising alternative is to instead harvest energy from the body itself by capturing mechanical energy generated by the contraction of muscles, such as heartbeats, or the movement of fluids. Existing approaches have typically relied…",
+          "authors": "Edd Gent",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-10-29",
+          "url": "https://spectrum.ieee.org/medical-implant-energy-harvesting-mesh",
+          "image": "https://spectrum.ieee.org/media-library/colorful-blue-green-and-orange-image-of-flexible-gridded-square-of-material.jpg?id=68537482&width=1245&height=700&coordinates=0%2C368%2C0%2C368",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Biosensores",
+            "Wearables"
+          ]
+        },
+        {
+          "id": "news-e958ba9a171a",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Under-Skin Implant Controls Prosthetic Arms",
+          "summary": "Two patients in Melbourne, Australia, recently became the first recipients of a novel type of implant for controlling prosthetic arms. The 2-by-10-centimeter device, produced by Phantom Neuro , wraps around the forearm underneath the skin, where it measures electrical signals in muscles, a process called…",
+          "full_abstract": "Two patients in Melbourne, Australia, recently became the first recipients of a novel type of implant for controlling prosthetic arms. The 2-by-10-centimeter device, produced by Phantom Neuro , wraps around the forearm underneath the skin, where it measures electrical signals in muscles, a process called electromyography (EMG). That signal is then processed and translated into robotic commands for third-party prostheses. Options to control powered prosthetic devices that are currently available or in development look for signals from the brain , peripheral nerves , or muscles. Some methods also use a form of EMG, but inject probes deep into muscle. Surgeries to implant brain-based sensors can be even more invasive. Non-invasive approaches are commonly used, but often have their own drawbacks in reliability, comfort, or convenience. “The goal with this tech is to give amazing control, but with outpatient [care] more like a cosmetic procedure than brain surgery,” says Connor Glass , founder and CEO of Phantom Neuro , which is based in Austin, Texas. He describes the surgery as creating a pocket under the skin, comparable to common cosmetic implant procedures. Removal, when needed…",
+          "authors": "Greg Uyeno",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-10-20",
+          "url": "https://spectrum.ieee.org/phantom-neuro-prosthetic-arm-implant",
+          "image": "https://spectrum.ieee.org/media-library/a-man-with-a-prosthetic-arm-resting-his-hand-on-a-wooden-table.jpg?id=68433845&width=1245&height=700&coordinates=0%2C120%2C0%2C120",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Biosensores",
+            "Wearables"
+          ]
+        },
+        {
+          "id": "arxiv-67e66e4812ee",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "Causal Health Agent: From Wearable Sensor Anomalies to Evidence-Grounded Explanations",
+          "summary": "Smartwatches provide continuous longitudinal measurements of physiological and behavioral health, creating new opportunities for personalized health monitoring. However, translating an individual's anomalous wearable patterns into interpretable explanations of what may have contributed to those changes, and determining whether such relationships are…",
+          "full_abstract": "Smartwatches provide continuous longitudinal measurements of physiological and behavioral health, creating new opportunities for personalized health monitoring. However, translating an individual's anomalous wearable patterns into interpretable explanations of what may have contributed to those changes, and determining whether such relationships are supported by medical evidence, remains underexplored. To address this challenge, we present Causal Health Agent, a personalized framework that connects smartwatch anomalies with lag-aware temporal causal structure, ranks candidate upstream explanations, verifies the resulting pathways against medical evidence, and generates evidence-grounded health narratives. We evaluate the framework on longitudinal smartwatch data by assessing the performance of its individual components, comparing approaches for retrieving medical evidence, and evaluating the generated health narratives through automated assessment and physician evaluation.",
+          "authors": "Farnaz Sadat Mirnezami, Heidar Davoudi, Ali Neshati",
+          "source": "arXiv · cs.AI",
+          "identifier": "arXiv:2612.27764v1",
+          "published": "2026-12-17",
+          "url": "http://arxiv.org/abs/2612.27764v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.27764v1",
+          "open_access": true,
+          "tags": [
+            "Biosensores",
+            "Wearables"
+          ]
+        },
+        {
+          "id": "arxiv-99d592e77021",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "Lightweight Inter-Patient ECG Arrhythmia Classification Using Quantum-Inspired Feature Fusion and Imbalance-Aware Learning",
+          "summary": "Automated electrocardiogram (ECG) arrhythmia classification on low-resource platforms must cope with highly skewed class distributions, variability across unseen patients, and tight computational budgets. To examine these challenges, this work develops a compact, quantum-inspired framework that joins learned beat morphology with handcrafted temporal and…",
+          "full_abstract": "Automated electrocardiogram (ECG) arrhythmia classification on low-resource platforms must cope with highly skewed class distributions, variability across unseen patients, and tight computational budgets. To examine these challenges, this work develops a compact, quantum-inspired framework that joins learned beat morphology with handcrafted temporal and morphological descriptors. A small one-dimensional convolutional network (Tiny-CNN) encodes each 256-sample MLII beat, while a parallel classical branch maps the standardized descriptors to bounded cosine and sine representations. Experiments follow the inter-patient DS1/DS2 protocol of the MIT-BIH Arrhythmia Database and consider four AAMI-oriented classes: N, SVEB, VEB, and F. The 18,484-parameter fusion model raises balanced accuracy from 50.59\\% (waveform only) to 56.83\\%. It also exceeds direct classical feature fusion in balanced accuracy (55.12\\%), although its Macro-F1 is slightly lower (0.5135 versus 0.5193). Five imbalance-aware training strategies are then compared, with focal loss and tempered sampling selected according to validation Macro-F1. Under static QDQ S8S8 quantization, the selected model reaches 93.39\\% accuracy, 0.5504 Macro-F1, and 0.9305 Weighted-F1, with a 61.25~KB ONNX file and a mean single-beat CPU latency of 0.080~ms. Quantization does not shrink the serialized model, and its effect on class-wise performance depends on the training objective. In a supplementary federated averaging experiment involving six record-disjoint, non-IID clients, the model attains 91.10\\% accuracy and 0.5053 Macro-F1 while raw training data remain local. The findings indicate that lightweight and decentralized ECG classification is feasible, but reliable recognition of minority classes remains unresolved.",
+          "authors": "Anichur Rahman, Md Ahsan Karim, Mohammad Rakib Hossain, Lei Chen et al. (5)",
+          "source": "arXiv · cs.ET",
+          "identifier": "arXiv:2612.27724v1",
+          "published": "2026-12-17",
+          "url": "http://arxiv.org/abs/2612.27724v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.27724v1",
+          "open_access": true,
+          "tags": [
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "arxiv-7fc188b05d48",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "X-MECH: Compact Multimodal Wearable Representations for Participant-Independent Activity Recognition and Explainability Assessment",
+          "summary": "Reducing wearable signals to summary statistics raises two questions: how well do the resulting classifiers generalize to unseen participants, and which sensor groups contribute to recognition? We evaluated X-MECH using 26 mean and standard-deviation descriptors derived from 13 PAMAP2 wearable channels over 200-record activity-aligned windows. Eight-subject…",
+          "full_abstract": "Reducing wearable signals to summary statistics raises two questions: how well do the resulting classifiers generalize to unseen participants, and which sensor groups contribute to recognition? We evaluated X-MECH using 26 mean and standard-deviation descriptors derived from 13 PAMAP2 wearable channels over 200-record activity-aligned windows. Eight-subject leave-one-subject-out evaluation included 9,627 windows representing 12 activities. Under a harmonized evaluation policy, a 500-tree Random Forest achieved 82.81% $\\pm$ 5.38% participant-average accuracy and 80.32% $\\pm$ 7.48% macro-F1, compared with 78.86% $\\pm$ 9.77% accuracy and 76.06% $\\pm$ 11.96% macro-F1 for a fixed-parameter radial-basis SVM; the paired accuracy difference was not significant (Wilcoxon p = 0.5469). A controlled 500-tree feature ablation showed 84.30% mean accuracy with 18 acceleration descriptors and 84.59% with 20 acceleration-plus-heart-rate descriptors, versus 82.81% with all 26 descriptors; neither improvement was statistically significant (p = 0.8438 for each). Exploratory grouped permutation analyses identified substantial reliance on acceleration channels, but feature dependence varied by participant. The 26-value representation contains 99.0% fewer numerical elements than a 2,600-value reference window, without measured transmission or energy savings. Because original window formation used activity annotations and noncausal interpolation, these findings concern retrospective participant-held-out recognition, not autonomous streaming or clinical deployment.",
+          "authors": "Franka Anyama Undie, Victor Agorye Undie, Akomaye Jeremiah Ikwen, Michelle Uke Eraye",
+          "source": "arXiv · cs.LG",
+          "identifier": "arXiv:2612.27497v1",
+          "published": "2026-12-16",
+          "url": "http://arxiv.org/abs/2612.27497v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.27497v1",
+          "open_access": true,
+          "tags": [
+            "Biosensores",
+            "Wearables",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "epmc-71659c00062a",
+          "category": "paper",
+          "category_label": "Paper Open Access",
+          "title": "A 10-pl autonomous CMOS mote for intracellular bioelectronics.",
+          "summary": "Integrating autonomous electronics within single cells has remained beyond the reach of modern bioelectronics. Miniaturization at this scale could transform our ability to study and actuate biological processes at the cellular level, complementing existing molecular and fluorescent approaches. As these devices approach the sub-100-micrometer length scale…",
+          "full_abstract": "Integrating autonomous electronics within single cells has remained beyond the reach of modern bioelectronics. Miniaturization at this scale could transform our ability to study and actuate biological processes at the cellular level, complementing existing molecular and fluorescent approaches. As these devices approach the sub-100-micrometer length scale, volumetric constraints demand fundamentally new approaches to power delivery and telemetry. Here, we report an optically powered 10-picoliter complementary metal oxide semiconductor (CMOS) mote that operates with a power density of 1 picowatt per picoliter, comparable to the metabolic rate of cellular systems. These fully CMOS motes can be manufactured at scale yielding 1000 motes from a 4-square- millimeter silicon die. Multiple motes can be simultaneously powered and interrogated within a single optical field of view using epifluorescence microscopy. We demonstrate intracellular implantation of these motes within the giant single-celled mixotrophic dinoflagellate Noctiluca scintillans with negligible cytoplasmic displacement, pushing the boundaries of active CMOS bioelectronics to the intracellular domain and establishing a next generation of truly cell-scale bioelectronic interfaces.",
+          "authors": "Ramakrishnan G, Cardoso F, Stoy W, Andino-Pavlovsky V, Goes J, Shepard K.",
+          "source": "Science advances",
+          "identifier": "DOI:10.1126/sciadv.adw1292",
+          "published": "2026-12-16",
+          "cited_by": 0,
+          "url": "https://europepmc.org/article/PMC/PMC13876587",
+          "open_access": true,
+          "tags": [
+            "Implantes & IC",
+            "Bioelectrónica"
+          ]
+        },
+        {
+          "id": "epmc-4c0cc1ea05db",
+          "category": "paper",
+          "category_label": "Paper Open Access",
+          "title": "A label-free surface plasmon resonance biosensor based on zinc selenide, barium gallium selenide and aluminum antimonide nanosheets.",
+          "summary": "In this study, a Surface Plasmon Resonance (SPR) sensor was numerically modelled for the detection of Pb 2+ (lead) heavy metal ions in aqueous solutions. The suggested multilayer sensor design is based on the Kretschmann configuration that involves FK51A prism/silver (Ag)/zinc selenide (ZnSe)/barium gallium selenide (BaGa 4 Se 7 )/aluminium antimonide…",
+          "full_abstract": "In this study, a Surface Plasmon Resonance (SPR) sensor was numerically modelled for the detection of Pb 2+ (lead) heavy metal ions in aqueous solutions. The suggested multilayer sensor design is based on the Kretschmann configuration that involves FK51A prism/silver (Ag)/zinc selenide (ZnSe)/barium gallium selenide (BaGa 4 Se 7 )/aluminium antimonide (AlSb)/analyte. The optical characteristics of the individual layers are maximized to obtain the best sensing performance. The simulation results showed that the sensitivity and detection accuracy were considerably improved by the layers of ZnSe, BaGa 4 Se 7 and AlSb, as they were observed to increase the plasmonic resonance confinement and minimize reflectance losses. The optimized structure containing Ag (58 nm), ZnSe (2 nm), BaGa 4 Se and AlSb (0.53 nm) had a sensitivity of 410° per RIU, quality factor (QF) of 113.33 and figure of merit (FoM) of 101.64 over a range of refractive indices 1.333-1.3605, which rose with Pb 2+ concentration in the sample. The findings validate that the proposed sensor has a better detection capability than classical Ag-based SPR sensors and has a high potential for real-time and label-free detection of toxic heavy metal ions in both environmental and biomedical analyses.",
+          "authors": "Santhosh D, Boddu S, Jetti M, Vasimalla Y, Ganesh GV, Karki B, Aifantis EC, Kumar S.",
+          "source": "RSC advances",
+          "identifier": "DOI:10.1039/d6ra07335b",
+          "published": "2026-12-10",
+          "cited_by": 0,
+          "url": "https://europepmc.org/article/PMC/PMC13853120",
+          "open_access": true,
+          "tags": [
+            "Biosensores"
+          ]
+        },
+        {
+          "id": "thesis-e1a580299c93",
+          "category": "thesis",
+          "category_label": "Tesis Recomendada",
+          "title": "Electroencephalography (EEG) brain computer interface (BCI) for mental states detection",
+          "summary": "Tesis académica en el área de BCI & EEG publicada por Nanyang Technological University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "full_abstract": "Tesis académica en el área de BCI & EEG publicada por Nanyang Technological University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "authors": "Aung Phyo Wai Aung",
+          "institution": "Nanyang Technological University",
+          "source": "Nanyang Technological University",
+          "identifier": "DOI:10.32657/10356/166652",
+          "published": "2023-06-01",
+          "url": "https://doi.org/10.32657/10356/166652",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "thesis-39e1bcd2f048",
+          "category": "thesis",
+          "category_label": "Tesis Recomendada",
+          "title": "Language model assisted EEG-based brain computer interface for typing",
+          "summary": "Tesis académica en el área de BCI & EEG publicada por Northeastern University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "full_abstract": "Tesis académica en el área de BCI & EEG publicada por Northeastern University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "authors": "Mohammad Moghadamfalahi",
+          "institution": "Northeastern University",
+          "source": "Northeastern University",
+          "identifier": "DOI:10.17760/d20238346",
+          "published": "2021-05-10",
+          "url": "https://doi.org/10.17760/d20238346",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "starter-microfluidics-lab-on-chip",
+          "track": "Microfluídica & Diagnóstico",
+          "level": "Intermedio",
+          "title": "Point-of-Care Diagnostics and Lab-on-a-Chip Systems",
+          "source": "Europe PMC · Revisión Open Access",
+          "authors": "Yager, P., Domingo, G. J., & Gerdes, J.",
+          "year": 2020,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7120029/",
+          "summary": "Explica cómo miniaturizar análisis de laboratorio en chips microfluídicos de bajo costo para diagnóstico rápido en campo. Conecta física de fluidos a microescala, sensores ópticos/eléctricos y manufactura accesible.",
+          "tags": [
+            "Microfluídica",
+            "Lab-on-a-Chip",
+            "Diagnóstico"
+          ],
+          "reading_minutes": 15,
+          "category": "starter",
+          "category_label": "Ruta Into BioTech · Intermedio",
+          "full_abstract": "Explica cómo miniaturizar análisis de laboratorio en chips microfluídicos de bajo costo para diagnóstico rápido en campo. Conecta física de fluidos a microescala, sensores ópticos/eléctricos y manufactura accesible.",
+          "published": "2020",
+          "open_access": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "generated_at_utc": "2026-12-21T19:19:58+00:00",
+      "focus_topic": "BCI / Neurotech",
+      "counts": {
+        "total": 11,
+        "news": 3,
+        "paper": 5,
+        "thesis": 2,
+        "starter": 1
+      },
+      "items": [
+        {
+          "id": "news-cc6f0df1fb3f",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "World’s First Fully Implanted Cochlear Implant Reaches Patients",
+          "summary": "Cochlear implants have transformed the lives of hundreds of thousands of people around the world by restoring lost hearing. But externally worn sound processors outside the ear have long been a source of friction, limiting daily activities and exposing users to stigma. A new, fully implanted cochlear implant from…",
+          "full_abstract": "Cochlear implants have transformed the lives of hundreds of thousands of people around the world by restoring lost hearing. But externally worn sound processors outside the ear have long been a source of friction, limiting daily activities and exposing users to stigma. A new, fully implanted cochlear implant from Austrian company Med-El now offers the prospect of round-the-clock hearing without any visible sign. Since the 1980s, cochlear implants have been used to bypass damaged parts of the ear in people with severe-to-profound hearing loss. Conventional devices feature an external unit worn on the back of the ear that houses a microphone, sound processor, and battery. This unit converts incoming sounds into electrical signals that are transmitted wirelessly through the scalp to an electrode array in the cochlea —a spiral shaped structure in the inner ear that converts sound waves into neural signals. Med-El CEO Ingeborg Hochmair , who developed one of the first multichannel cochlear implants in the 1970s in collaboration with her husband Erwin, says the ambition to create a fully implantable device dates back to the 1970s, but was held back by microphone and battery technology…",
+          "authors": "Edd Gent",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-09-30",
+          "url": "https://spectrum.ieee.org/fully-implantable-cochlear-implant",
+          "image": "https://spectrum.ieee.org/media-library/schematic-illustration-of-a-fully-internal-cochlear-implant.jpg?id=67959917&width=1245&height=700&coordinates=0%2C187%2C0%2C188",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Wearables",
+            "Implantes & IC"
+          ]
+        },
+        {
+          "id": "news-a8e036c9038b",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Tech to Replace Animal Testing Is Almost Ready. Scientists Are Not",
+          "summary": "Seventeen years ago, cell biologist Donald Ingber and his colleagues at Harvard University’s Wyss Institute for Biologically Inspired Engineering submitted a paper to the journal Science describing their model human lung. It was smaller than a USB stick and made of a clear polymer slab containing narrow channels…",
+          "full_abstract": "Seventeen years ago, cell biologist Donald Ingber and his colleagues at Harvard University’s Wyss Institute for Biologically Inspired Engineering submitted a paper to the journal Science describing their model human lung. It was smaller than a USB stick and made of a clear polymer slab containing narrow channels, which were lined with the type of cells that line a lung’s air sacs and blood vessels. When air was pumped through hollow chambers beside the channels, the device rhythmically expanded and contracted—it “breathed.” This lifelike movement was a dramatic change from previous generations of lung models, which typically used static cultures of lung tissue that were unable to simulate the movements essential to lung function. When exposed to inflammatory proteins and bacteria, Ingber’s artificial lung reacted much as living lungs would. And exposure to silica nanoparticles used to model the effects of ultrafine particulates revealed that movement affected how tissues absorbed them. Donald Ingber led the team that developed the first human lung-on-a-chip at Harvard University’s Wyss Institute. Sam Ogden It was a powerful proof-of-principle demonstration of a system that could…",
+          "authors": "Brandon Keim",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-09-29",
+          "url": "https://spectrum.ieee.org/alternatives-to-animal-testing",
+          "image": "https://spectrum.ieee.org/media-library/a-photo-shows-a-hand-holding-a-small-clear-plastic-device-with-red-and-blue-lines-inside-it.jpg?id=67819184&width=2000&height=2488&coordinates=0%2C180%2C0%2C0",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Biosensores",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "news-c03329bed3d2",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Lab on a Contact Lens Can Measure Stress Through Serotonin",
+          "summary": "A “lab on a contact lens” can measure the neurotransmitter serotonin in tears, potentially offering a novel wearable method to noninvasively analyze levels of stress, a new study finds. “Tears could become a practical, noninvasive source of biochemical information that can be measured repeatedly over time,” says…",
+          "full_abstract": "A “lab on a contact lens” can measure the neurotransmitter serotonin in tears, potentially offering a novel wearable method to noninvasively analyze levels of stress, a new study finds. “Tears could become a practical, noninvasive source of biochemical information that can be measured repeatedly over time,” says Yangzhi Zhu , director of the biomedical device center at the Terasaki Institute for Biomedical Innovation in Los Angeles. “Most biomarker testing today still relies on blood draws or isolated laboratory measurements, which provide only snapshots. A wearable platform based on a contact lens could eventually make it possible to follow biochemical changes more continuously and in everyday settings.” Stress is linked to the development of many disorders, such as depression and schizophrenia. Currently, doctors often measure stress using questionnaires or diaries, but these are highly subjective, complicating accurate evaluations. In the new study, researchers sought to create a device that measured serotonin for a potentially objective method to gauge stress. Serotonin, often called a “feel-good” hormone , plays a central role in regulating mood. It’s found mostly in the…",
+          "authors": "Charles Q. Choi",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-09-24",
+          "url": "https://spectrum.ieee.org/serotonin-stress-smart-contact-lens",
+          "image": "https://spectrum.ieee.org/media-library/3d-rendering-of-a-contact-lens-equipped-with-a-squiggly-electrochemical-sensor-along-the-outer-edge-of-the-iris.jpg?id=67820733&width=1245&height=700&coordinates=0%2C62%2C0%2C63",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Biosensores",
+            "Wearables"
+          ]
+        },
+        {
+          "id": "arxiv-5737a86391ed",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "NeuroMDD: Frontal EEG Biomarker Discovery and Cross-Dataset Replication for Major Depressive Disorder",
+          "summary": "Major depressive disorder (MDD) is a prevalent psychiatric condition for which reliable and reproducible neurophysiological biomarkers remain difficult to establish. Electroencephalography (EEG) provides a noninvasive approach to investigating depression-related neural activity, yet variability across datasets, recording protocols, and analytical methods…",
+          "full_abstract": "Major depressive disorder (MDD) is a prevalent psychiatric condition for which reliable and reproducible neurophysiological biomarkers remain difficult to establish. Electroencephalography (EEG) provides a noninvasive approach to investigating depression-related neural activity, yet variability across datasets, recording protocols, and analytical methods complicates biomarker identification and clinical translation. We present NeuroMDD, a frontal EEG biomarker discovery and cross-dataset replication study that integrates statistical association testing, temporal stability assessment, independent external replication, and permutation-validated machine learning. To assess cross-dataset reproducibility, we examine an independent NEMAR cohort of 56 participants (29 with MDD and 27 healthy controls), where frontal beta-power associations at Fp1 and Fp2 replicate in direction and remain significant after multiple-comparison correction. We further evaluate individual-level predictive performance using logistic regression with all 58 EEG features under repeated nested cross-validation and 1,000 participant-label permutations. The classifier achieves a mean balanced accuracy of 58.2\\% ($p=0.0949$), which does not reach statistical significance, while the secondary mean ROC AUC reaches 0.6272 ($p=0.0490$). These findings demonstrate that reproducible frontal EEG associations can be identified across independent depression cohorts, while highlighting the distinction between statistically replicated biomarkers and reliable individual-level diagnostic prediction. NeuroMDD provides an evidence-driven framework for evaluating EEG biomarkers through independent replication and rigorous statistical validation",
+          "authors": "Rashmi Thimmaraju, Abla Bedoui",
+          "source": "arXiv · cs.LG",
+          "identifier": "arXiv:2612.26612v1",
+          "published": "2026-12-16",
+          "url": "http://arxiv.org/abs/2612.26612v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26612v1",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Biosensores",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "arxiv-e8a2248798fd",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "CHORD: A State-Space EEG Foundation Model with Low-Rank Cross-Channel Coupling",
+          "summary": "Electroencephalography (EEG) non-invasively records brain activity with millisecond-scale temporal resolution, and advances in deep learning have broadened its use across clinical and brain-computer interface (BCI) applications. Recent EEG foundation models have shown that self-supervised pretraining on large unlabeled corpora yields representations that…",
+          "full_abstract": "Electroencephalography (EEG) non-invasively records brain activity with millisecond-scale temporal resolution, and advances in deep learning have broadened its use across clinical and brain-computer interface (BCI) applications. Recent EEG foundation models have shown that self-supervised pretraining on large unlabeled corpora yields representations that transfer across diverse downstream tasks. However, most use Transformer backbones, whose computational cost scales quadratically with sequence length. In response, approaches based on structured state-space models (SSMs) have emerged as an efficient alternative for long EEG recordings; however, such approaches either operate on a fixed channel subset or flatten channels into an arbitrary sequence, limiting their ability to explicitly model spatial organization and dynamic interactions across channels. To address these limitations, we introduce CHORD, an EEG foundation model that jointly captures channel-specific temporal dynamics and cross-channel interactions. Its Cross-Channel Low-Rank Coupling (CLC) coordinates recurrent channel states through a dynamically weighted shared core, inducing a diagonal-plus-low-rank transition Jacobian. This structure keeps the resulting recurrence tractable within a Newton-linearized scan, preserving time-parallel computation and supporting scalable pretraining. We pretrain CHORD on a large and heterogeneous EEG corpus and evaluate it on 13 downstream tasks across 17 public datasets. Against a broad range of task-specific methods and EEG foundation models, CHORD achieves state-of-the-art performance on most datasets, demonstrating strong transfer across clinical and BCI settings.",
+          "authors": "Ah-Yeong Jeong, Heung-Il Suk",
+          "source": "arXiv · cs.LG",
+          "identifier": "arXiv:2612.26484v1",
+          "published": "2026-12-16",
+          "url": "http://arxiv.org/abs/2612.26484v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26484v1",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "arxiv-875f5021442c",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "Estimating Operator Fatigue During Manual Assembly with a State-Space Model of Wearable Eye-Tracking Signals",
+          "summary": "Wearable eye tracking may help monitor operator fatigue during repetitive manual work, but estimates must generalize to people not seen during model training. Twenty-two adults completed a morning and a post-lunch assembly session while wearing an eye tracker and rated their sleepiness approximately every five minutes on the Stanford Sleepiness Scale (SSS)…",
+          "full_abstract": "Wearable eye tracking may help monitor operator fatigue during repetitive manual work, but estimates must generalize to people not seen during model training. Twenty-two adults completed a morning and a post-lunch assembly session while wearing an eye tracker and rated their sleepiness approximately every five minutes on the Stanford Sleepiness Scale (SSS), used as the fatigue measure. We propose a state-space model (SSM) that estimates an SSS-scaled fatigue state from relative eyelid closure and seven ocular geometry measures, each summarized over the 150 s preceding an assessment, and converts it into a probability of elevated sleepiness (SSS $\\geq 4$) using the session and the elapsed time on task. Given only an SSS reference and an eye recording at the start of each session, the model achieved a pooled F1 of 0.713 and a ROC-AUC of 0.787 on participants excluded from training. This exceeded a classifier using only session and time on task (F1 0.660) and a control that started from the same SSS reference without eye data (F1 0.659), although with 22 participants these margins could not be confirmed with sufficient precision. Eyelid aperture was the main ocular contributor. In a secondary offline analysis, revealing one SSS rating approximately every 20 minutes to update the model raised F1 to 0.817, comparable to carrying forward the last revealed rating (F1 0.819). Together with the accompanying dataset of processed eye-tracking features, these results provide a basis for larger studies that combine ocular measurements with occasional self-reports and test fatigue-aware robotic assistance.",
+          "authors": "Margaret Bowen, Shengbo Kang, Leonardo Venturoso, Isabella Soraruf et al. (6)",
+          "source": "arXiv · cs.CV",
+          "identifier": "arXiv:2612.26384v1",
+          "published": "2026-12-16",
+          "url": "http://arxiv.org/abs/2612.26384v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.26384v1",
+          "open_access": true,
+          "tags": [
+            "Wearables",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "epmc-074fcc9573ef",
+          "category": "paper",
+          "category_label": "Paper Open Access",
+          "title": "Numerical design and multi-parameter optimization of a BK7/Ag/Ti 3 C 2 T x MXene/WS 2 multilayer surface plasmon resonance biosensor for glucose detection.",
+          "summary": "A surface plasmon resonance (SPR) biosensor based on a BK7/Ag/Ti 3 C 2 T x MXene/WS 2 multilayer architecture is proposed for label-free glucose detection across the clinically relevant concentration range of 0-300 mg dL -1 . The angular reflectance response under TM polarisation in the Kretschmann attenuated-total-reflection configuration is modelled using…",
+          "full_abstract": "A surface plasmon resonance (SPR) biosensor based on a BK7/Ag/Ti 3 C 2 T x MXene/WS 2 multilayer architecture is proposed for label-free glucose detection across the clinically relevant concentration range of 0-300 mg dL -1 . The angular reflectance response under TM polarisation in the Kretschmann attenuated-total-reflection configuration is modelled using the transfer matrix method, and the layer thicknesses are optimised through systematic parametric sweeps over Ag thickness from 30 to 70 nm, MXene thickness from 0 to 10 nm, and WS 2 layer number from 0 to 7 monolayers. The MXene interlayer improves plasmonic confinement at the metal-dielectric interface, while the outer WS 2 coating extends the evanescent-field penetration depth and provides a chemically stable sensing surface. At the optimal geometry of Ag 55 nm, MXene 3 nm, and WS 2 4 monolayers, the sensor achieves an angular sensitivity of 290.4° per RIU, a figure of merit of 341.6 RIU -1 , and a quality factor of 87.1, the last corresponding to a full width at half maximum of 0.85°. The linear glucose calibration, θ SPR = 4.400 × 10 -3 C + 74.060 ( R 2 = 0.9997), where C is the glucose concentration in mg dL -1 and θ SPR is expressed in degrees, yields a detection limit of 0.68 mg dL -1 under a three-sigma criterion with an instrument angular noise floor of σ = 1.0 × 10 -3 °; this estimate is validated by a 200-realisation Monte Carlo uncertainty analysis. Refractive-index cross-sensitivity, rather than molecular selectivity, governs the sensor response.",
+          "authors": "Almawgani AHM, Abdelrahman Ali YA, Asmak Ismail NH, Awwad SAB, Wekalao J.",
+          "source": "RSC advances",
+          "identifier": "DOI:10.1039/d6ra10645e",
+          "published": "2026-12-07",
+          "cited_by": 0,
+          "url": "https://europepmc.org/article/PMC/PMC13842648",
+          "open_access": true,
+          "tags": [
+            "Biosensores",
+            "Bioseñales & IA"
+          ]
+        },
+        {
+          "id": "epmc-04ce471c1d24",
+          "category": "paper",
+          "category_label": "Paper Open Access",
+          "title": "Quantum tunneling assisted biomolecule detection in a double gate dielectric modulated MOSFET biosensor.",
+          "summary": "In this paper, we propose a double-gate MOSFET biosensor in which biomolecule detection is based on the modulation of band-to-band tunneling between the drain and channel regions, rather than thermionic emission. The design methodology is aimed at eliminating fabrication challenges associated with the formation of a sharp source-channel interface, which are…",
+          "full_abstract": "In this paper, we propose a double-gate MOSFET biosensor in which biomolecule detection is based on the modulation of band-to-band tunneling between the drain and channel regions, rather than thermionic emission. The design methodology is aimed at eliminating fabrication challenges associated with the formation of a sharp source-channel interface, which are commonly encountered in tunneling field-effect transistors (TFETs). This design modification offers several advantages, including enhanced sensitivity of the off-state current to the gate voltage variations. The performance of the biosensor was evaluated using numerical simulations in a calibrated commercial simulator. Experimental data from a nanowire FET were used as the reference for calibration. The feasibility of the proposed device is also demonstrated by presenting a comprehensive fabrication process that leverages silicon-silicon dioxide. The detection efficiency of the proposed bioFET is quantified based on its response to various biomolecules, both neutral and charged. We also evaluated temperature dependence and steric hindrance, both of which critically affect biosensor reliability. Metrics such as [Formula: see text]4.52 × 10 4 and [Formula: see text]0.76 V demonstrate that this bioFET represents a promising, cost-effective solution for the detection of a broad spectrum of diseases.",
+          "authors": "Chahardah Cherik I, Mohammadi S, Bayatiani MR, Seif F.",
+          "source": "Discover nano",
+          "identifier": "DOI:10.1186/s11671-026-05174-5",
+          "published": "2026-12-06",
+          "cited_by": 0,
+          "url": "https://europepmc.org/article/PMC/PMC13841964",
+          "open_access": true,
+          "tags": [
+            "Biosensores",
+            "Bioelectrónica"
+          ]
+        },
+        {
+          "id": "thesis-f12fe034d72b",
+          "category": "thesis",
+          "category_label": "Tesis Recomendada",
+          "title": "Scalable manufacturing methods for biomedical microfluidics",
+          "summary": "Tesis académica en el área de Microfluídica Biomédica publicada por Northeastern University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "full_abstract": "Tesis académica en el área de Microfluídica Biomédica publicada por Northeastern University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "authors": "David Ignatius Walsh",
+          "institution": "Northeastern University",
+          "source": "Northeastern University",
+          "identifier": "DOI:10.17760/d20213212",
+          "published": "2021-05-10",
+          "url": "https://doi.org/10.17760/d20213212",
+          "open_access": true,
+          "tags": [
+            "Microfluídica"
+          ]
+        },
+        {
+          "id": "thesis-e694afa577ba",
+          "category": "thesis",
+          "category_label": "Tesis Recomendada",
+          "title": "3D printed magnetic digital microfluidics for biomedical applications",
+          "summary": "Tesis académica en el área de Microfluídica Biomédica publicada por Nanyang Technological University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "full_abstract": "Tesis académica en el área de Microfluídica Biomédica publicada por Nanyang Technological University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "authors": "Pojchanun Kanitthamniyom",
+          "institution": "Nanyang Technological University",
+          "source": "Nanyang Technological University",
+          "identifier": "DOI:10.32657/10356/146729",
+          "published": "2021-04-19",
+          "url": "https://doi.org/10.32657/10356/146729",
+          "open_access": true,
+          "tags": [
+            "Microfluídica"
+          ]
+        },
+        {
+          "id": "starter-biomedical-instrumentation",
+          "track": "Hardware Biomédico",
+          "level": "Inicial",
+          "title": "Analog Front-Ends for Biopotential Measurement: Instrumentation Amplifiers & Safety",
+          "source": "Open Textbook / Analog Devices Lab",
+          "authors": "Webster, J. G. — Referencia de Instrumentación Médica",
+          "year": 2022,
+          "url": "https://www.analog.com/en/solutions/healthcare/vital-signs-monitoring.html",
+          "summary": "Cómo diseñar etapas analógicas seguras para captar microvoltios del cuerpo humano: amplificadores de instrumentación, rechazo en modo común (CMRR), circuito Driven Right Leg (DRL) y aislamiento galvánico para seguridad eléctrica del paciente.",
+          "tags": [
+            "Instrumentación",
+            "AFE",
+            "Seguridad Eléctrica"
+          ],
+          "reading_minutes": 16,
+          "category": "starter",
+          "category_label": "Ruta Into BioTech · Inicial",
+          "full_abstract": "Cómo diseñar etapas analógicas seguras para captar microvoltios del cuerpo humano: amplificadores de instrumentación, rechazo en modo común (CMRR), circuito Driven Right Leg (DRL) y aislamiento galvánico para seguridad eléctrica del paciente.",
+          "published": "2022",
+          "open_access": true
+        }
+      ]
+    }
+  ]
+}

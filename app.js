@@ -1,0 +1,851 @@
+(() => {
+  'use strict';
+
+  const STORAGE_SAVED = 'biopulse_saved_items_v1';
+  const STORAGE_DONE = 'biopulse_curriculum_done_v1';
+  const STORAGE_THEME = 'biopulse_theme_v3';
+
+  const state = {
+    archive: null,
+    selectedDate: null,
+    category: 'all',
+    topic: null,
+    query: '',
+    curriculumLevel: 'all',
+    savedIds: new Set(),
+    completedCurriculum: new Set(),
+    itemsById: new Map(),
+  };
+
+  const els = {
+    appRoot: document.getElementById('app-root'),
+    datePills: document.getElementById('date-pills'),
+    pulseCells: document.getElementById('pulse-cells'),
+    metricEditions: document.getElementById('metric-editions'),
+    metricItems: document.getElementById('metric-items'),
+    syncStatus: document.getElementById('sync-status'),
+    searchInput: document.getElementById('search-input'),
+    categoryTabs: document.getElementById('category-tabs'),
+    topicStrip: document.getElementById('topic-strip'),
+    savedCount: document.getElementById('saved-count'),
+    btnOpenSaved: document.getElementById('btn-open-saved'),
+    btnTheme: document.getElementById('btn-theme'),
+    themeIcon: document.getElementById('theme-icon'),
+    themeLabel: document.getElementById('theme-label'),
+    btnHeroCurriculum: document.getElementById('btn-hero-curriculum'),
+    btnClosingCurriculum: document.getElementById('btn-closing-curriculum'),
+    backdrop: document.getElementById('backdrop'),
+    modal: document.getElementById('reader-modal'),
+    modalBadges: document.getElementById('modal-badges'),
+    modalTitle: document.getElementById('modal-title'),
+    modalMeta: document.getElementById('modal-meta'),
+    modalTags: document.getElementById('modal-tags'),
+    modalAbstract: document.getElementById('modal-abstract'),
+    modalCta: document.getElementById('modal-cta'),
+    btnCloseModal: document.getElementById('btn-close-modal'),
+    drawer: document.getElementById('saved-drawer'),
+    savedListBody: document.getElementById('saved-list-body'),
+    btnCloseDrawer: document.getElementById('btn-close-drawer'),
+    btnExportMd: document.getElementById('btn-export-md'),
+    btnClearSaved: document.getElementById('btn-clear-saved'),
+    toast: document.getElementById('toast'),
+  };
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeUrl(url) {
+    if (!url || typeof url !== 'string') return '#';
+    const trimmed = url.trim();
+    return /^https?:\/\//i.test(trimmed) ? trimmed : '#';
+  }
+
+  function formatDateLong(isoDate) {
+    if (!isoDate || isoDate.length < 10) return isoDate || '';
+    const [y, m, d] = isoDate.slice(0, 10).split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+    return new Intl.DateTimeFormat('es-ES', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(dt);
+  }
+
+  function formatDateShort(isoDate) {
+    if (!isoDate || isoDate.length < 10) return isoDate || '';
+    const [y, m, d] = isoDate.slice(0, 10).split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+    return new Intl.DateTimeFormat('es-ES', {
+      day: '2-digit',
+      month: 'short',
+      timeZone: 'UTC',
+    }).format(dt);
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => els.toast.classList.remove('is-visible'), 2400);
+  }
+
+  function loadStorage() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_SAVED) || '[]');
+      if (Array.isArray(saved)) state.savedIds = new Set(saved);
+      const done = JSON.parse(localStorage.getItem(STORAGE_DONE) || '[]');
+      if (Array.isArray(done)) state.completedCurriculum = new Set(done);
+    } catch (_) {}
+    const savedTheme = (() => {
+      try { return localStorage.getItem(STORAGE_THEME); } catch (_) { return null; }
+    })();
+    applyTheme(savedTheme || 'dark');
+  }
+
+  function persistSaved() {
+    try { localStorage.setItem(STORAGE_SAVED, JSON.stringify([...state.savedIds])); } catch (_) {}
+    updateSavedCounter();
+  }
+
+  function persistCompleted() {
+    try { localStorage.setItem(STORAGE_DONE, JSON.stringify([...state.completedCurriculum])); } catch (_) {}
+  }
+
+  function applyTheme(theme) {
+    const isLight = theme === 'light';
+    document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+    els.themeIcon.textContent = isLight ? '☾' : '☀';
+    els.themeLabel.textContent = isLight ? 'Oscuro' : 'Claro';
+    try { localStorage.setItem(STORAGE_THEME, isLight ? 'light' : 'dark'); } catch (_) {}
+  }
+
+  function updateSavedCounter() {
+    els.savedCount.textContent = String(state.savedIds.size);
+  }
+
+  async function loadData() {
+    if (window.__BIOPULSE_DATA__) return window.__BIOPULSE_DATA__;
+    const resp = await fetch('./data/archive.json', { cache: 'no-cache' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return resp.json();
+  }
+
+  function indexAllItems(archive) {
+    state.itemsById.clear();
+    for (const ed of archive.editions || []) {
+      for (const item of ed.items || []) {
+        state.itemsById.set(item.id, { ...item, edition_date: ed.date });
+      }
+    }
+    for (const c of archive.curriculum || []) {
+      if (!state.itemsById.has(c.id)) {
+        state.itemsById.set(c.id, {
+          ...c,
+          category: 'starter',
+          category_label: `Ruta Into BioTech · ${c.level || 'Inicial'}`,
+          full_abstract: c.summary,
+          published: String(c.year || ''),
+          open_access: true,
+        });
+      }
+    }
+  }
+
+  function getActiveItemsPool() {
+    const editions = state.archive?.editions || [];
+    if (state.selectedDate === '__ALL__') {
+      const seen = new Set();
+      const merged = [];
+      for (const ed of editions) {
+        for (const item of ed.items || []) {
+          const key = item.url || item.id;
+          if (!seen.has(key)) {
+            seen.add(key);
+            merged.push({ ...item, edition_date: ed.date });
+          }
+        }
+      }
+      return merged;
+    }
+    const ed = editions.find((e) => e.date === state.selectedDate) || editions[0];
+    return ed ? (ed.items || []).map((item) => ({ ...item, edition_date: ed.date })) : [];
+  }
+
+  function filterItems(pool) {
+    const q = state.query.trim().toLowerCase();
+    return pool.filter((item) => {
+      if (state.category !== 'all' && state.category !== 'curriculum') {
+        if (item.category !== state.category) return false;
+      }
+      if (state.topic && !(item.tags || []).includes(state.topic)) return false;
+      if (q) {
+        const hay = [item.title, item.summary, item.authors, item.source, item.institution, (item.tags || []).join(' ')]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderPulseAndMetrics() {
+    const editions = state.archive?.editions || [];
+    const editionSet = new Set(editions.map((e) => e.date));
+    const latestStr = state.archive?.meta?.latest_date || editions[0]?.date;
+    if (!latestStr) return;
+
+    const totalEd = state.archive?.meta?.total_editions || editions.length;
+    const totalItems = state.archive?.meta?.total_items || 0;
+    els.metricEditions.textContent = String(totalEd);
+    els.metricItems.textContent = String(totalItems);
+
+    if (state.archive?.meta?.last_updated_utc) {
+      const updated = state.archive.meta.last_updated_utc.slice(0, 10);
+      els.syncStatus.textContent = `Última edición ${updated} · Actualización diaria 12:17 UTC · Acceso abierto`;
+    }
+
+    const [y, m, d] = latestStr.split('-').map(Number);
+    const anchor = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+
+    const cells = [];
+    for (let i = 13; i >= 0; i--) {
+      const dt = new Date(anchor.getTime() - i * 86400000);
+      const iso = dt.toISOString().slice(0, 10);
+      const hasEdition = editionSet.has(iso);
+      const isSelected = state.selectedDate === iso;
+      cells.push(
+        `<button type="button" class="pulse-cell ${hasEdition ? 'active' : ''} ${isSelected ? 'selected' : ''}" ` +
+        `data-pulse-date="${iso}" ${hasEdition ? '' : 'disabled'} ` +
+        `title="${hasEdition ? `Ver edición ${iso}` : `Sin edición (${iso})`}" ` +
+        `aria-label="${hasEdition ? `Edición ${iso}` : `Sin edición ${iso}`}"></button>`
+      );
+    }
+    els.pulseCells.innerHTML = cells.join('');
+  }
+
+  function renderDatePills() {
+    const editions = state.archive?.editions || [];
+    const latestDate = editions[0]?.date;
+    const pills = editions.map((ed) => {
+      const active = state.selectedDate === ed.date;
+      const label = ed.date === latestDate
+        ? `${formatDateShort(ed.date)} · Última`
+        : formatDateShort(ed.date);
+      return `<button type="button" class="date-pill ${active ? 'is-active' : ''}" data-date="${esc(ed.date)}" role="tab" aria-selected="${active}">${esc(label)}</button>`;
+    });
+
+    const allActive = state.selectedDate === '__ALL__';
+    pills.push(
+      `<button type="button" class="date-pill ${allActive ? 'is-active' : ''}" data-date="__ALL__" role="tab" aria-selected="${allActive}">Archivo (${editions.length})</button>`
+    );
+    els.datePills.innerHTML = pills.join('');
+  }
+
+  function renderCountsAndTopics(pool) {
+    document.getElementById('count-all').textContent = String(pool.length);
+    document.getElementById('count-news').textContent = String(pool.filter((i) => i.category === 'news').length);
+    document.getElementById('count-paper').textContent = String(pool.filter((i) => i.category === 'paper').length);
+    document.getElementById('count-thesis').textContent = String(pool.filter((i) => i.category === 'thesis').length);
+    document.getElementById('count-curriculum').textContent = String((state.archive?.curriculum || []).length);
+
+    if (state.category === 'curriculum') {
+      els.topicStrip.innerHTML = '';
+      return;
+    }
+
+    const tagMap = new Map();
+    for (const item of pool) {
+      for (const tag of item.tags || []) {
+        tagMap.set(tag, (tagMap.get(tag) || 0) + 1);
+      }
+    }
+    const sortedTags = [...tagMap.entries()].sort((a, b) => b[1] - a[1]);
+
+    els.topicStrip.innerHTML = [
+      `<span class="topic-label">Temas</span>`,
+      `<button type="button" class="topic-chip ${!state.topic ? 'is-active' : ''}" data-topic="">Todos</button>`,
+      ...sortedTags.map(([tag, count]) => {
+        const active = state.topic === tag;
+        return `<button type="button" class="topic-chip ${active ? 'is-active' : ''}" data-topic="${esc(tag)}">${esc(tag)} (${count})</button>`;
+      }),
+    ].join('');
+  }
+
+  function badgeClass(category) {
+    if (category === 'news') return 'cat-badge--news';
+    if (category === 'paper') return 'cat-badge--paper';
+    if (category === 'thesis') return 'cat-badge--thesis';
+    return 'cat-badge--starter';
+  }
+
+  function renderSaveButton(id) {
+    const isSaved = state.savedIds.has(id);
+    return (
+      `<button type="button" class="mini-btn ${isSaved ? 'is-saved' : ''}" data-save-id="${esc(id)}" aria-label="${isSaved ? 'Quitar de mi lista' : 'Guardar en mi lista'}">` +
+      `${isSaved ? '★ Guardado' : '☆ Guardar'}</button>`
+    );
+  }
+
+  function renderEntryCard(item) {
+    const tagsHtml = (item.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join('');
+    const dateLabel = item.published || item.edition_date || '';
+    const extraId = item.identifier ? ` · ${item.identifier}` : '';
+
+    return `
+      <article class="entry-card">
+        <div class="card-kicker">
+          <span class="cat-badge ${badgeClass(item.category)}">${esc(item.category_label || item.category)}</span>
+          <span class="card-date">${esc(dateLabel)}</span>
+        </div>
+        <h4 class="entry-card__title" data-open-id="${esc(item.id)}">${esc(item.title)}</h4>
+        <div class="card-source">${esc(item.source || '')}${esc(extraId)}</div>
+        <p class="entry-card__summary">${esc(item.summary || '')}</p>
+        <div class="card-tags">${tagsHtml}</div>
+        <div class="card-footer">
+          <button type="button" class="text-action" data-open-id="${esc(item.id)}">Leer resumen →</button>
+          <div class="card-actions">
+            ${renderSaveButton(item.id)}
+            <a class="mini-btn" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">Fuente ↗</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderEditionView(pool) {
+    const filtered = filterItems(pool);
+    const isSingleEdition = state.selectedDate !== '__ALL__';
+    const currentEdition = (state.archive?.editions || []).find((e) => e.date === state.selectedDate);
+    const isUnfilteredFullEdition =
+      isSingleEdition && state.category === 'all' && !state.topic && !state.query.trim();
+
+    const headingHtml = isSingleEdition
+      ? `Edición del <em>${esc(formatDateLong(state.selectedDate))}</em>`
+      : `Archivo completo (${(state.archive?.editions || []).length} ediciones)`;
+
+    const focusMeta = currentEdition && isSingleEdition
+      ? `Foco: ${currentEdition.focus_topic} · ${filtered.length} recursos`
+      : `${filtered.length} recursos encontrados`;
+
+    if (filtered.length === 0) {
+      els.appRoot.innerHTML = `
+        <div class="section-heading">
+          <h2>${headingHtml}</h2>
+          <span class="section-heading__meta">${esc(focusMeta)}</span>
+        </div>
+        <div class="empty-state">
+          <h4>No hay resultados para este filtro</h4>
+          <p>Prueba limpiar la búsqueda o seleccionar otro tema o fecha del archivo.</p>
+          <button type="button" class="btn-secondary" id="btn-reset-filters">Restablecer filtros</button>
+        </div>
+      `;
+      const resetBtn = document.getElementById('btn-reset-filters');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.topic = null;
+          state.query = '';
+          state.category = 'all';
+          els.searchInput.value = '';
+          syncNavAndTabs();
+          render();
+        });
+      }
+      return;
+    }
+
+    let html = `
+      <div class="section-heading">
+        <h2>${headingHtml}</h2>
+        <span class="section-heading__meta">${esc(focusMeta)}</span>
+      </div>
+    `;
+
+    let remaining = filtered;
+
+    if (isUnfilteredFullEdition) {
+      const lead = filtered.find((i) => i.category === 'news') || filtered[0];
+      const thesisPick = filtered.find((i) => i.category === 'thesis');
+      const starterPick = filtered.find((i) => i.category === 'starter');
+      const usedIds = new Set([lead?.id, thesisPick?.id, starterPick?.id].filter(Boolean));
+      remaining = filtered.filter((i) => !usedIds.has(i.id));
+
+      const mediaBlock = lead.image
+        ? `<div class="lead-card__media"><img src="${esc(safeUrl(lead.image))}" alt="${esc(lead.title)}" loading="lazy" /></div>`
+        : '';
+
+      html += `
+        <section class="featured-grid" aria-label="Destacados del día">
+          <article class="lead-card">
+            ${mediaBlock}
+            <div class="lead-card__body">
+              <div class="card-kicker">
+                <span class="cat-badge ${badgeClass(lead.category)}">${esc(lead.category_label)} · Portada</span>
+                <span class="card-date">${esc(lead.published || lead.edition_date)}</span>
+              </div>
+              <h3 class="lead-card__title" data-open-id="${esc(lead.id)}">${esc(lead.title)}</h3>
+              <div class="card-source">${esc(lead.source)} · ${esc(lead.authors)}</div>
+              <p class="lead-card__summary">${esc(lead.summary)}</p>
+              <div class="card-tags">${(lead.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join('')}</div>
+              <div class="card-footer">
+                <button type="button" class="text-action" data-open-id="${esc(lead.id)}">Leer resumen →</button>
+                <div class="card-actions">
+                  ${renderSaveButton(lead.id)}
+                  <a class="mini-btn" href="${esc(safeUrl(lead.url))}" target="_blank" rel="noopener noreferrer">Artículo ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="featured-side">
+            ${thesisPick ? `
+              <article class="spotlight-card spotlight-card--thesis">
+                <div class="card-kicker">
+                  <span class="cat-badge cat-badge--thesis">Tesis Destacada</span>
+                  <span class="card-date">${esc(thesisPick.published || '')}</span>
+                </div>
+                <h3 class="spotlight-card__title" data-open-id="${esc(thesisPick.id)}">${esc(thesisPick.title)}</h3>
+                <div class="card-source">${esc(thesisPick.institution || thesisPick.source)}</div>
+                <p class="spotlight-card__desc">${esc(thesisPick.summary)}</p>
+                <div class="card-footer">
+                  <button type="button" class="text-action" data-open-id="${esc(thesisPick.id)}">Explorar tesis →</button>
+                  <div class="card-actions">${renderSaveButton(thesisPick.id)}</div>
+                </div>
+              </article>
+            ` : ''}
+
+            ${starterPick ? `
+              <article class="spotlight-card spotlight-card--starter">
+                <div class="card-kicker">
+                  <span class="cat-badge cat-badge--starter">${esc(starterPick.category_label)}</span>
+                  <span class="card-date">${esc(starterPick.reading_minutes || 15)} min</span>
+                </div>
+                <h3 class="spotlight-card__title" data-open-id="${esc(starterPick.id)}">${esc(starterPick.title)}</h3>
+                <div class="card-source">${esc(starterPick.track || starterPick.source)}</div>
+                <p class="spotlight-card__desc">${esc(starterPick.summary)}</p>
+                <div class="card-footer">
+                  <button type="button" class="text-action" data-open-id="${esc(starterPick.id)}">Empezar lectura →</button>
+                  <button type="button" class="mini-btn" data-jump-curriculum="true">Ver ruta (12)</button>
+                </div>
+              </article>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    if (remaining.length > 0) {
+      const label = isUnfilteredFullEdition
+        ? 'Papers, preprints, noticias y tesis de esta edición'
+        : 'Resultados';
+      html += `
+        <div class="feed-divider">
+          <h3>${esc(label)}</h3>
+          <span>${remaining.length} ${remaining.length === 1 ? 'documento' : 'documentos'}</span>
+        </div>
+        <section class="cards-grid" aria-label="${esc(label)}">
+          ${remaining.map(renderEntryCard).join('')}
+        </section>
+      `;
+    }
+
+    els.appRoot.innerHTML = html;
+  }
+
+  function renderCurriculumView() {
+    const curriculum = state.archive?.curriculum || [];
+    const q = state.query.trim().toLowerCase();
+    const doneCount = curriculum.filter((c) => state.completedCurriculum.has(c.id)).length;
+    const pct = curriculum.length ? Math.round((doneCount / curriculum.length) * 100) : 0;
+
+    const filtered = curriculum.filter((c) => {
+      if (state.curriculumLevel !== 'all' && c.level !== state.curriculumLevel) return false;
+      if (q) {
+        const hay = `${c.title} ${c.track} ${c.summary} ${(c.tags || []).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const levels = ['all', 'Inicial', 'Intermedio', 'Avanzado'];
+    const levelPills = levels
+      .map((lvl) => {
+        const label = lvl === 'all' ? 'Todos los niveles' : lvl;
+        const active = state.curriculumLevel === lvl;
+        return `<button type="button" class="topic-chip ${active ? 'is-active' : ''}" data-curr-level="${esc(lvl)}">${esc(label)}</button>`;
+      })
+      .join('');
+
+    const cards = filtered
+      .map((c, idx) => {
+        const isDone = state.completedCurriculum.has(c.id);
+        return `
+          <article class="entry-card curriculum-card ${isDone ? 'is-completed' : ''}">
+            <div class="card-kicker">
+              <span class="cat-badge cat-badge--starter">${esc(c.track)} · ${esc(c.level)}</span>
+              <span class="card-date">#${String(idx + 1).padStart(2, '0')} · ${esc(c.reading_minutes || 15)} min</span>
+            </div>
+            <h4 class="entry-card__title" data-open-id="${esc(c.id)}">${esc(c.title)}</h4>
+            <div class="card-source">${esc(c.authors)} · ${esc(c.source)} (${esc(c.year)})</div>
+            <p class="entry-card__summary">${esc(c.summary)}</p>
+            <div class="card-tags">${(c.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join('')}</div>
+            <div class="card-footer">
+              <button type="button" class="mini-btn ${isDone ? 'is-saved' : ''}" data-toggle-done="${esc(c.id)}">
+                ${isDone ? '✓ Completada' : 'Marcar leída'}
+              </button>
+              <div class="card-actions">
+                ${renderSaveButton(c.id)}
+                <a class="mini-btn" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">Abrir ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    els.appRoot.innerHTML = `
+      <section class="curriculum-banner" aria-label="Ruta Into BioTech">
+        <div>
+          <h2>Ruta <em>Into BioTech</em> — Lecturas Esenciales</h2>
+          <p>
+            Selección curada de revisiones abiertas, hardware biomédico open-source y guías regulatorias para construir bases sólidas en bioelectrónica.
+          </p>
+        </div>
+        <div class="progress-box">
+          <div class="progress-box__top">
+            <span>Tu progreso</span>
+            <strong>${doneCount} / ${curriculum.length} (${pct}%)</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="level-filters">${levelPills}</div>
+
+      <section class="cards-grid" aria-label="Lecturas recomendadas">
+        ${cards || '<div class="empty-state"><h4>Sin lecturas en este nivel</h4></div>'}
+      </section>
+    `;
+  }
+
+  function openReaderModal(id) {
+    const item = state.itemsById.get(id);
+    if (!item) return;
+
+    els.modalBadges.innerHTML = `<span class="cat-badge ${badgeClass(item.category)}">${esc(item.category_label || item.category)}</span>`;
+    els.modalTitle.textContent = item.title;
+
+    const metaCells = [
+      { label: 'Fuente / Institución', val: item.institution || item.source || 'Archivo abierto' },
+      { label: 'Autores', val: item.authors || 'No especificado' },
+      { label: 'Fecha / Año', val: item.published || item.edition_date || 'Reciente' },
+    ];
+    if (item.identifier) metaCells.push({ label: 'Identificador', val: item.identifier });
+    if (typeof item.cited_by === 'number' && item.cited_by > 0) {
+      metaCells.push({ label: 'Citas registradas', val: String(item.cited_by) });
+    }
+
+    els.modalMeta.innerHTML = metaCells
+      .map((m) => `<div class="meta-cell"><strong>${esc(m.label)}</strong><span>${esc(m.val)}</span></div>`)
+      .join('');
+
+    els.modalTags.innerHTML = (item.tags || []).map((t) => `<span class="tag-mini">${esc(t)}</span>`).join('');
+    els.modalAbstract.textContent = item.full_abstract || item.summary || '';
+
+    const isSaved = state.savedIds.has(item.id);
+    els.modalCta.innerHTML = `
+      <a class="btn-primary" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">Abrir documento original ↗</a>
+      ${item.pdf_url ? `<a class="btn-secondary" href="${esc(safeUrl(item.pdf_url))}" target="_blank" rel="noopener noreferrer">PDF arXiv</a>` : ''}
+      <button type="button" class="btn-secondary" data-save-id="${esc(item.id)}" data-modal-save="true">${isSaved ? '★ En mi lista' : '☆ Guardar'}</button>
+      <button type="button" class="btn-secondary" id="btn-copy-citation">Copiar cita</button>
+    `;
+
+    const citeBtn = document.getElementById('btn-copy-citation');
+    if (citeBtn) {
+      citeBtn.addEventListener('click', () => {
+        const citation = `${item.authors || 'Autores'} (${(item.published || '').slice(0, 4) || 's.f.'}). ${item.title}. ${item.source || ''}. ${item.url}`;
+        navigator.clipboard?.writeText(citation).then(
+          () => showToast('Cita copiada al portapapeles'),
+          () => showToast('No se pudo copiar automáticamente')
+        );
+      });
+    }
+
+    els.backdrop.classList.add('is-open');
+    els.modal.classList.add('is-open');
+    els.modal.setAttribute('aria-hidden', 'false');
+    els.drawer.classList.remove('is-open');
+  }
+
+  function renderSavedDrawer() {
+    const saved = [...state.savedIds].map((id) => state.itemsById.get(id)).filter(Boolean);
+    if (saved.length === 0) {
+      els.savedListBody.innerHTML = `
+        <div class="empty-state">
+          <h4>Tu lista está vacía</h4>
+          <p>Guarda noticias, preprints o tesis con <strong>☆ Guardar</strong> para revisarlos luego o exportarlos a Markdown.</p>
+        </div>
+      `;
+      return;
+    }
+
+    els.savedListBody.innerHTML = saved
+      .map(
+        (item) => `
+          <div class="saved-item">
+            <div class="card-kicker">
+              <span class="cat-badge ${badgeClass(item.category)}">${esc(item.category_label || item.category)}</span>
+              <button type="button" class="mini-btn" data-save-id="${esc(item.id)}">Quitar</button>
+            </div>
+            <h4 class="saved-item__title" data-open-id="${esc(item.id)}">${esc(item.title)}</h4>
+            <div class="card-source">${esc(item.source || '')}</div>
+            <a class="text-action" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">Abrir enlace ↗</a>
+          </div>
+        `
+      )
+      .join('');
+  }
+
+  function openSavedDrawer() {
+    renderSavedDrawer();
+    els.backdrop.classList.add('is-open');
+    els.drawer.classList.add('is-open');
+    els.drawer.setAttribute('aria-hidden', 'false');
+    els.modal.classList.remove('is-open');
+  }
+
+  function closeOverlays() {
+    els.backdrop.classList.remove('is-open');
+    els.modal.classList.remove('is-open');
+    els.modal.setAttribute('aria-hidden', 'true');
+    els.drawer.classList.remove('is-open');
+    els.drawer.setAttribute('aria-hidden', 'true');
+  }
+
+  function syncNavAndTabs() {
+    els.categoryTabs.querySelectorAll('.cat-tab').forEach((btn) => {
+      const active = btn.dataset.cat === state.category;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    document.querySelectorAll('[data-nav-cat]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.navCat === state.category);
+    });
+  }
+
+  function jumpToCategory(cat) {
+    state.category = cat;
+    state.topic = null;
+    syncNavAndTabs();
+    render();
+    const target = document.getElementById('edicion');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function render() {
+    if (!state.archive) return;
+    renderPulseAndMetrics();
+    renderDatePills();
+    const pool = getActiveItemsPool();
+    renderCountsAndTopics(pool);
+
+    if (state.category === 'curriculum') {
+      renderCurriculumView();
+    } else {
+      renderEditionView(pool);
+    }
+  }
+
+  function bindEvents() {
+    els.btnTheme.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    });
+
+    els.btnOpenSaved.addEventListener('click', openSavedDrawer);
+    els.btnCloseModal.addEventListener('click', closeOverlays);
+    els.btnCloseDrawer.addEventListener('click', closeOverlays);
+    els.backdrop.addEventListener('click', closeOverlays);
+
+    if (els.btnHeroCurriculum) {
+      els.btnHeroCurriculum.addEventListener('click', () => jumpToCategory('curriculum'));
+    }
+    if (els.btnClosingCurriculum) {
+      els.btnClosingCurriculum.addEventListener('click', () => jumpToCategory('curriculum'));
+    }
+
+    document.querySelectorAll('[data-nav-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => jumpToCategory(btn.dataset.navCat));
+    });
+
+    els.datePills.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-date]');
+      if (!btn) return;
+      state.selectedDate = btn.dataset.date;
+      state.topic = null;
+      if (state.category === 'curriculum') {
+        state.category = 'all';
+        syncNavAndTabs();
+      }
+      render();
+    });
+
+    els.pulseCells.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pulse-date]');
+      if (!btn || btn.disabled) return;
+      state.selectedDate = btn.dataset.pulseDate;
+      state.topic = null;
+      if (state.category === 'curriculum') {
+        state.category = 'all';
+        syncNavAndTabs();
+      }
+      render();
+    });
+
+    els.categoryTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-tab');
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      state.topic = null;
+      syncNavAndTabs();
+      render();
+    });
+
+    els.topicStrip.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-topic]');
+      if (!btn) return;
+      state.topic = btn.dataset.topic || null;
+      render();
+    });
+
+    els.searchInput.addEventListener('input', (e) => {
+      state.query = e.target.value;
+      render();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeOverlays();
+      } else if (e.key === '/' && document.activeElement !== els.searchInput && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        els.searchInput.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const openEl = e.target.closest('[data-open-id]');
+      if (openEl) {
+        openReaderModal(openEl.dataset.openId);
+        return;
+      }
+
+      const saveEl = e.target.closest('[data-save-id]');
+      if (saveEl) {
+        const id = saveEl.dataset.saveId;
+        if (state.savedIds.has(id)) {
+          state.savedIds.delete(id);
+          showToast('Eliminado de tu lista');
+        } else {
+          state.savedIds.add(id);
+          showToast('Guardado en tu lista');
+        }
+        persistSaved();
+        if (saveEl.dataset.modalSave) {
+          saveEl.textContent = state.savedIds.has(id) ? '★ En mi lista' : '☆ Guardar';
+        }
+        if (els.drawer.classList.contains('is-open')) renderSavedDrawer();
+        render();
+        return;
+      }
+
+      const doneEl = e.target.closest('[data-toggle-done]');
+      if (doneEl) {
+        const id = doneEl.dataset.toggleDone;
+        if (state.completedCurriculum.has(id)) {
+          state.completedCurriculum.delete(id);
+        } else {
+          state.completedCurriculum.add(id);
+          showToast('Lectura marcada como completada');
+        }
+        persistCompleted();
+        render();
+        return;
+      }
+
+      const lvlEl = e.target.closest('[data-curr-level]');
+      if (lvlEl) {
+        state.curriculumLevel = lvlEl.dataset.currLevel;
+        render();
+        return;
+      }
+
+      const jumpEl = e.target.closest('[data-jump-curriculum]');
+      if (jumpEl) {
+        jumpToCategory('curriculum');
+      }
+    });
+
+    els.btnExportMd.addEventListener('click', () => {
+      const saved = [...state.savedIds].map((id) => state.itemsById.get(id)).filter(Boolean);
+      if (!saved.length) {
+        showToast('No hay elementos guardados para exportar');
+        return;
+      }
+      const md = [
+        '# Mi Lista de Lectura — BioPulse Diario',
+        '',
+        ...saved.map(
+          (i) => `- **[${i.title}](${i.url})** — *${i.source || i.category_label}* (${i.published || 'reciente'})`
+        ),
+      ].join('\n');
+      navigator.clipboard?.writeText(md).then(
+        () => showToast('Lista copiada en Markdown'),
+        () => showToast('No se pudo copiar al portapapeles')
+      );
+    });
+
+    els.btnClearSaved.addEventListener('click', () => {
+      if (!state.savedIds.size) return;
+      state.savedIds.clear();
+      persistSaved();
+      renderSavedDrawer();
+      render();
+      showToast('Lista vaciada');
+    });
+  }
+
+  async function init() {
+    loadStorage();
+    updateSavedCounter();
+    bindEvents();
+
+    try {
+      const data = await loadData();
+      state.archive = data;
+      indexAllItems(data);
+      state.selectedDate = data.editions?.[0]?.date || '__ALL__';
+      render();
+    } catch (err) {
+      els.appRoot.innerHTML = `
+        <div class="empty-state">
+          <h4>No se pudo cargar <code>data/archive.json</code></h4>
+          <p>Ábrelo desde GitHub Pages o con un servidor local (<code>python3 -m http.server</code>).</p>
+          <p style="font-family: var(--font-mono); font-size: 0.78rem; opacity: 0.75;">${esc(err.message)}</p>
+        </div>
+      `;
+    }
+  }
+
+  init();
+})();
