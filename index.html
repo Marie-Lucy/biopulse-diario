@@ -8,6 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ffffff' stroke-opacity='0.7' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='none' stroke='%23ffffff' stroke-opacity='0.7' stroke-width='1.2'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://spectrum.ieee.org" crossorigin />
+  <link rel="preload" href="./data/latest.json" as="fetch" crossorigin="anonymous" />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="liquid-glass.css" />
@@ -19,6 +21,9 @@
     <span class="ambient__blob ambient__blob--teal"></span>
     <span class="ambient__blob ambient__blob--amber"></span>
   </div>
+
+  <!-- Luciérnagas: intensas en el Hero, muy discretas en bordes/esquinas y estela suave abajo -->
+  <canvas id="firefly-canvas" class="firefly-canvas" aria-hidden="true"></canvas>
 
   <!-- 1. Navbar fija, transparente al inicio -->
   <header id="navbar" class="navbar">
@@ -51,7 +56,7 @@
     </div>
   </header>
 
-  <!-- 2. Hero con diorama botánico nocturno en 4 capas paralaje + luciérnagas limitadas al inicio -->
+  <!-- 2. Hero con diorama botánico nocturno en 4 capas paralaje -->
   <section id="top" class="hero">
     <div class="hero__diorama" aria-hidden="true">
       <div id="hero-layer-sky" class="hero__layer hero__layer--sky">
@@ -61,13 +66,12 @@
         <img src="./assets/scene-moss.webp" alt="" width="1024" height="576" decoding="async" fetchpriority="high" />
       </div>
       <div id="hero-layer-flora-left" class="hero__layer hero__layer--flora-left">
-        <img src="./assets/scene-flora-left.webp" alt="" width="1024" height="576" decoding="async" fetchpriority="high" />
+        <img src="./assets/scene-flora-left.webp" alt="" width="1024" height="576" decoding="async" />
       </div>
       <div id="hero-layer-flora" class="hero__layer hero__layer--flora">
-        <img src="./assets/scene-flora.webp" alt="" width="1024" height="576" decoding="async" fetchpriority="high" />
+        <img src="./assets/scene-flora.webp" alt="" width="1024" height="576" decoding="async" />
       </div>
     </div>
-    <canvas id="firefly-canvas" class="firefly-canvas" aria-hidden="true"></canvas>
     <div class="hero__glow" aria-hidden="true"></div>
 
     <div class="container hero__inner">
@@ -110,7 +114,7 @@
         </div>
       </div>
 
-      <!-- Barra de filtros: edición + categorías (fija bajo la cabecera en móvil) -->
+      <!-- Barra de filtros: edición + categorías -->
       <div id="controls-bar" class="controls-bar" aria-label="Filtros del archivo">
         <div class="controls-bar__row">
           <label class="date-select-wrap">
@@ -140,9 +144,31 @@
       <div id="topic-strip" class="topic-strip" aria-label="Filtrar por tema"></div>
 
       <div id="app-root">
-        <div class="empty-state">
-          <h4>Cargando edición del día…</h4>
-          <p>Leyendo el archivo desde <code>data/archive.json</code>.</p>
+        <div class="skeleton-grid" aria-busy="true" aria-label="Cargando edición del día">
+          <div class="skeleton-card skeleton-card--lead">
+            <div class="skeleton-media"></div>
+            <div class="skeleton-lines">
+              <span class="skeleton-line skeleton-line--sm"></span>
+              <span class="skeleton-line skeleton-line--lg"></span>
+              <span class="skeleton-line skeleton-line--md"></span>
+            </div>
+          </div>
+          <div class="skeleton-side">
+            <div class="skeleton-card">
+              <div class="skeleton-lines">
+                <span class="skeleton-line skeleton-line--sm"></span>
+                <span class="skeleton-line skeleton-line--lg"></span>
+                <span class="skeleton-line skeleton-line--md"></span>
+              </div>
+            </div>
+            <div class="skeleton-card">
+              <div class="skeleton-lines">
+                <span class="skeleton-line skeleton-line--sm"></span>
+                <span class="skeleton-line skeleton-line--lg"></span>
+                <span class="skeleton-line skeleton-line--md"></span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -193,14 +219,15 @@
   <!-- Fondo para modales -->
   <div id="backdrop" class="backdrop" aria-hidden="true"></div>
 
-  <!-- Modal lector de detalle -->
+  <!-- Modal lector de detalle (pop-up limpio con imagen y resumen completo) -->
   <article id="reader-modal" class="reader-modal liquid-glass liquid-glass--modal" data-glass role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
     <div class="reader-modal__header">
       <div id="modal-badges"></div>
       <button id="btn-close-modal" class="close-btn" type="button" aria-label="Cerrar lectura">&times;</button>
     </div>
+    <div id="modal-media" class="reader-modal__media" hidden></div>
     <h2 id="modal-title" class="reader-modal__title"></h2>
-        <div id="modal-details"></div>
+    <div id="modal-details"></div>
   </article>
 
   <!-- Drawer de Mi Lista de Lectura -->
@@ -218,8 +245,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="liquid-glass.js"></script>
-  <script src="fireflies.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
+  <script src="fireflies.js" defer></script>
+  <script src="liquid-glass.js" defer></script>
 </body>
 </html>

@@ -32,8 +32,8 @@
     warp: false,
   };
 
-  const SUPERSAMPLE = 2;
-  const MAX_MAP_EDGE = 1400;
+  const SUPERSAMPLE = 0.5;
+  const MAX_MAP_EDGE = 240;
   const BLUR_STD_PER_RADIUS = 0.35;
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -75,9 +75,9 @@
   }
 
   function buildDisplacementMap(w, h, radius, pageW, pageH, cfg) {
-    const ss = Math.max(0.25, Math.min(SUPERSAMPLE, MAX_MAP_EDGE / Math.max(w, h)));
-    const bw = Math.max(1, Math.round(w * ss));
-    const bh = Math.max(1, Math.round(h * ss));
+    const ss = Math.max(0.2, Math.min(SUPERSAMPLE, MAX_MAP_EDGE / Math.max(w, h)));
+    const bw = Math.max(8, Math.round(w * ss));
+    const bh = Math.max(8, Math.round(h * ss));
     const r = radius * ss;
     const minDim = Math.min(w, h);
     const dx = new Float32Array(bw * bh);
@@ -124,8 +124,6 @@
     }
 
     const scale = Math.max(maxAbs * 2, 1e-4);
-    // feDisplacementMap decodes byte b as scale*(b/255 - 0.5); pre-subtract the
-    // 128/255 bias so a zero offset really stays put in the middle of the panel.
     const bias = scale * (128 / 255 - 0.5);
     const canvas = document.createElement('canvas');
     canvas.width = bw;
@@ -155,8 +153,6 @@
     const id = `liquid-glass-${nextId++}`;
     const filter = document.createElementNS(SVG_NS, 'filter');
     filter.setAttribute('id', id);
-    // The region must extend past the box by the field's own reach, or the
-    // refraction clips to transparent at the corners.
     const marginPx = scale / 2 + 3 * cfg.blurRadius * BLUR_STD_PER_RADIUS;
     const mx = (marginPx / w) * 100;
     const my = (marginPx / h) * 100;
@@ -204,20 +200,27 @@
     }
   }
 
+  function quantize(n, step = 8) {
+    return Math.max(step, Math.round(n / step) * step);
+  }
+
   function rebuild(el) {
     const inst = instances.get(el);
-    if (!inst) return;
+    if (!inst || !el.isConnected) return;
+    if (el.getAttribute('aria-hidden') === 'true') return;
     const w = Math.round(el.offsetWidth);
     const h = Math.round(el.offsetHeight);
-    if (w < 2 || h < 2) return;
-    const radius = Math.min(resolveRadius(getComputedStyle(el).borderTopLeftRadius, w, h), Math.min(w, h) / 2);
-    const pageW = window.innerWidth;
-    const pageH = window.innerHeight;
+    if (w < 8 || h < 8) return;
+    const qw = quantize(w);
+    const qh = quantize(h);
+    const radius = Math.min(resolveRadius(getComputedStyle(el).borderTopLeftRadius, qw, qh), Math.min(qw, qh) / 2);
+    const pageW = quantize(window.innerWidth, 32);
+    const pageH = quantize(window.innerHeight, 32);
     const cfg = GLASS_PRESET;
-    const key = [w, h, radius, pageW, pageH].join('|');
+    const key = [qw, qh, Math.round(radius), pageW, pageH].join('|');
     if (key === inst.key) return;
     releaseKey(inst.key);
-    const entry = acquireFilter(key, w, h, radius, pageW, pageH, cfg);
+    const entry = acquireFilter(key, qw, qh, radius, pageW, pageH, cfg);
     inst.key = key;
     el.style.backdropFilter = `url(#${entry.id})`;
   }
@@ -281,14 +284,21 @@
     'resize',
     () => {
       clearTimeout(resizeDebounce);
-      resizeDebounce = setTimeout(() => instances.forEach((_, el) => schedule(el)), 180);
+      resizeDebounce = setTimeout(() => instances.forEach((_, el) => schedule(el)), 220);
     },
     { passive: true }
   );
 
   function start() {
-    scan(document.body);
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
+    const boot = () => {
+      scan(document.body);
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
+    };
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(boot, { timeout: 300 });
+    } else {
+      setTimeout(boot, 50);
+    }
   }
 
   if (document.readyState === 'loading') {
@@ -297,5 +307,5 @@
     start();
   }
 
-  window.LiquidGlass = { attach, detach };
+  window.LiquidGlass = { attach, detach, refresh: schedule };
 })();

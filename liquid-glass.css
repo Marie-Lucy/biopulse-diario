@@ -72,8 +72,6 @@ body.liquid-glass-backdrop {
 .ambient__blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(10px);
-  will-change: transform;
 }
 
 .ambient__blob--moss {
@@ -82,7 +80,6 @@ body.liquid-glass-backdrop {
   left: -12vmax;
   top: 18vh;
   background: radial-gradient(closest-side, var(--mesh-moss), transparent);
-  animation: drift-a 46s var(--motion-ease) infinite alternate;
 }
 
 .ambient__blob--teal {
@@ -91,7 +88,6 @@ body.liquid-glass-backdrop {
   right: -14vmax;
   top: 34vh;
   background: radial-gradient(closest-side, var(--mesh-teal), transparent);
-  animation: drift-b 54s var(--motion-ease) infinite alternate;
 }
 
 .ambient__blob--amber {
@@ -100,7 +96,6 @@ body.liquid-glass-backdrop {
   left: 38vw;
   bottom: -8vmax;
   background: radial-gradient(closest-side, var(--mesh-amber), transparent);
-  animation: drift-c 38s var(--motion-ease) infinite alternate;
 }
 
 .ambient::after {
@@ -112,23 +107,19 @@ body.liquid-glass-backdrop {
     radial-gradient(50rem 36rem at 95% 110%, var(--mesh-corner), transparent 60%);
 }
 
-@keyframes drift-a {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(8vw, -6vh, 0) scale(1.08); }
-}
-@keyframes drift-b {
-  from { transform: translate3d(0, 0, 0) scale(1.04); }
-  to { transform: translate3d(-9vw, 8vh, 0) scale(0.96); }
-}
-@keyframes drift-c {
-  from { transform: translate3d(0, 0, 0); opacity: 0.7; }
-  to { transform: translate3d(-10vw, -10vh, 0); opacity: 1; }
-}
-
 /* Sections stop painting their own black so the mesh shows through. */
 .hero,
 .explorer-section {
   background: transparent;
+}
+
+.explorer-section,
+.manifesto-section {
+  scroll-margin-top: 84px;
+}
+
+body.has-overlay {
+  overflow: hidden;
 }
 
 /* The hero art now fades into the mesh through a mask instead of black
@@ -334,26 +325,57 @@ body.liquid-glass-backdrop {
 .lead-card.liquid-glass,
 .spotlight-card.liquid-glass,
 .entry-card.liquid-glass,
-.curriculum-banner.liquid-glass {
+.curriculum-banner.liquid-glass,
+.paper-list.liquid-glass {
   background: linear-gradient(180deg, var(--glass-tint-top), var(--glass-tint-bottom));
   border: 1px solid var(--glass-border);
   border-radius: var(--glass-radius);
   overflow: hidden;
+  contain: layout style;
+}
+
+.lead-card.liquid-glass,
+.spotlight-card.liquid-glass,
+.entry-card.liquid-glass,
+.entry-row {
+  cursor: pointer;
 }
 
 .lead-card.liquid-glass:hover,
 .spotlight-card.liquid-glass:hover,
 .entry-card.liquid-glass:hover {
-  border-color: var(--glass-border);
+  border-color: rgba(255, 255, 255, 0.16);
   background: linear-gradient(180deg, var(--glass-tint-top-hover), var(--glass-tint-bottom-hover));
 }
 
 .liquid-glass .lead-card__media {
+  position: relative;
   border-bottom: none;
   border-radius: 0;
-  background: transparent;
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.03) 20%, rgba(255, 255, 255, 0.07) 50%, rgba(255, 255, 255, 0.03) 80%);
+  background-size: 220% 100%;
+  animation: media-shimmer 1.6s ease-in-out infinite;
   -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+
+.liquid-glass .lead-card__media.is-loaded {
+  animation: none;
+  background: transparent;
+}
+
+.liquid-glass .lead-card__media img {
+  opacity: 0;
+  transition: opacity 280ms ease-out, filter var(--ease);
+}
+
+.liquid-glass .lead-card__media.is-loaded img {
+  opacity: 1;
+}
+
+@keyframes media-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
 }
 
 .liquid-glass .card-footer {
@@ -863,6 +885,96 @@ body.liquid-glass-backdrop {
   position: fixed; /* .liquid-glass sets relative; the dialog must stay fixed */
   border: 1px solid var(--glass-border);
   overflow-y: auto;
+  background:
+    linear-gradient(180deg, rgba(8, 12, 11, 0.88), rgba(6, 9, 8, 0.92)),
+    linear-gradient(180deg, var(--glass-tint-top), var(--glass-tint-bottom));
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+}
+
+.reader-modal__meta-top {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reader-modal__media {
+  margin: 4px 0 18px;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+}
+
+.reader-modal__media[hidden] {
+  display: none;
+}
+
+.reader-modal__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Loading skeleton matching featured-grid layout (zero jump) */
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.skeleton-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skeleton-card {
+  border-radius: var(--glass-radius);
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(180deg, var(--glass-tint-top), var(--glass-tint-bottom));
+  overflow: hidden;
+  min-height: 210px;
+}
+
+.skeleton-card--lead {
+  min-height: 440px;
+}
+
+.skeleton-media {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.03) 20%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.03) 80%);
+  background-size: 220% 100%;
+  animation: media-shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-lines {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton-line {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0.04) 20%, rgba(255, 255, 255, 0.09) 50%, rgba(255, 255, 255, 0.04) 80%);
+  background-size: 220% 100%;
+  animation: media-shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-line--sm { width: 34%; height: 10px; }
+.skeleton-line--lg { width: 88%; height: 18px; }
+.skeleton-line--md { width: 68%; }
+
+@media (max-width: 900px) {
+  .skeleton-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .drawer.liquid-glass-menu {
@@ -900,19 +1012,19 @@ body.liquid-glass-backdrop {
 }
 
 /* ─────────────────────────────────────────────────────────
-   Motion — staggered reveal
+   Motion — fast, lightweight card reveal (zero lag)
    ───────────────────────────────────────────────────────── */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: none;
   transition:
-    opacity 600ms var(--motion-ease),
-    transform 600ms var(--motion-ease),
+    opacity 360ms var(--motion-ease),
+    transform 360ms var(--motion-ease),
     background var(--glass-duration) var(--glass-ease),
     box-shadow var(--glass-duration) var(--glass-ease);
   transition-delay: var(--reveal-delay, 0ms);
@@ -923,64 +1035,25 @@ body.liquid-glass-backdrop {
   transition-delay: 0ms;
 }
 
-/* View-transition tuning for expand/collapse. */
-::view-transition-group(*) {
-  animation-duration: 420ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Keep snapshots at their natural size, anchored top-left, so text never
-   stretches while a card grows; the old frame fades out fast. */
-::view-transition-image-pair(*) {
-  overflow: clip;
-}
-
-::view-transition-old(*),
-::view-transition-new(*) {
-  width: 100%;
-  height: 100%;
-  object-fit: none;
-  object-position: left top;
-}
-
-::view-transition-old(*) {
-  animation: vt-fade-out 160ms ease both;
-}
-
-::view-transition-new(*) {
-  animation: vt-fade-in 320ms 80ms ease both;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-}
-
-@keyframes vt-fade-out { to { opacity: 0; } }
-@keyframes vt-fade-in { from { opacity: 0; } }
-
 /* ─────────────────────────────────────────────────────────
-   Responsive
+   Responsive (clean non-overlapping filter bar on mobile)
    ───────────────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  /* No header links on small screens: the filter bar becomes the nav. */
   .controls-bar {
-    position: sticky;
-    top: 78px;
-    z-index: 40;
-    margin: 0 -16px;
-    padding: 8px 16px;
-    border-top: none;
-    background: color-mix(in srgb, var(--glass-menu-surface) 55%, transparent);
-    backdrop-filter: blur(22px) saturate(140%);
-    -webkit-backdrop-filter: blur(22px) saturate(140%);
-    box-shadow: 0 1px 0 var(--glass-border);
+    position: static;
+    margin: 0;
+    padding: 12px 0 8px;
+    border-top: 1px solid var(--glass-border);
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
   }
   .topic-strip {
-    padding-top: 12px;
+    padding-top: 8px;
   }
   .date-select {
-    max-width: 132px;
+    max-width: 146px;
     text-overflow: ellipsis;
   }
   .paper-list {
@@ -1055,7 +1128,7 @@ body.liquid-glass-backdrop {
     border-radius: var(--glass-radius-lg) var(--glass-radius-lg) 0 0;
     border-bottom: none;
     padding: 12px 18px 28px;
-    transition: transform 420ms var(--motion-ease), opacity 200ms ease;
+    transition: transform 360ms var(--motion-ease), opacity 200ms ease;
   }
 
   .reader-modal.liquid-glass.is-open {
@@ -1075,10 +1148,6 @@ body.liquid-glass-backdrop {
   .drawer.liquid-glass-menu {
     border-radius: 0;
   }
-
-  .ambient__blob {
-    filter: none;
-  }
 }
 
 /* ─────────────────────────────────────────────────────────
@@ -1087,7 +1156,10 @@ body.liquid-glass-backdrop {
 @media (prefers-reduced-motion: reduce) {
   .ambient__blob,
   .hero__glow,
-  .hero__layer img {
+  .hero__layer img,
+  .skeleton-media,
+  .skeleton-line,
+  .liquid-glass .lead-card__media {
     animation: none !important;
   }
   .firefly-canvas {
@@ -1101,28 +1173,17 @@ body.liquid-glass-backdrop {
   .reveal.is-visible:hover {
     transform: none;
   }
-  .entry-details {
-    transition: none;
-  }
-  .is-expanded .entry-details__inner {
-    animation: none;
-  }
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none;
-  }
 }
 
 /* ─────────────────────────────────────────────────────────
-   Fireflies Canvas (Hero-Scoped) & 4-Layer Botanical Diorama
+   Fireflies Canvas (Viewport Layer: Rich Hero + Subtle Lower Edges)
    ───────────────────────────────────────────────────────── */
 .firefly-canvas {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 4;
+  width: 100vw;
+  height: 100vh;
+  z-index: 6;
   pointer-events: none;
 }
 

@@ -6,6 +6,8 @@
 
   const state = {
     archive: null,
+    archiveLoaded: false,
+    archivePromise: null,
     selectedDate: null,
     category: 'all',
     topic: null,
@@ -14,9 +16,9 @@
     savedIds: new Set(),
     completedCurriculum: new Set(),
     itemsById: new Map(),
-    expandedId: null,
     topicsExpanded: false,
     revealedIds: new Set(),
+    activeModalId: null,
   };
 
   const els = {
@@ -38,6 +40,7 @@
     backdrop: document.getElementById('backdrop'),
     modal: document.getElementById('reader-modal'),
     modalBadges: document.getElementById('modal-badges'),
+    modalMedia: document.getElementById('modal-media'),
     modalTitle: document.getElementById('modal-title'),
     modalDetails: document.getElementById('modal-details'),
     btnCloseModal: document.getElementById('btn-close-modal'),
@@ -67,7 +70,7 @@
     return /^https?:\/\//i.test(trimmed) ? trimmed : '#';
   }
 
-  /* ---------- Entry details (inline expansion + bottom sheet) ---------- */
+  /* ---------- Entry details (Pop-up Reader Modal) ---------- */
   const ACCESS_LABEL = {
     open: 'Acceso abierto',
     free: 'Lectura gratuita',
@@ -87,23 +90,18 @@
     return `data-card-id="${esc(item.id)}"`;
   }
 
-  function isExpanded(item) {
-    return state.expandedId === item.id;
-  }
-
-  function cardClasses(item, base) {
-    return `${base} liquid-glass liquid-glass--hover reveal${isExpanded(item) ? ' is-expanded' : ''}`;
+  function cardClasses(base) {
+    return `${base} liquid-glass liquid-glass--hover reveal`;
   }
 
   function titleButton(item) {
-    return `<button type="button" class="title-btn" data-open-id="${esc(item.id)}" aria-expanded="${isExpanded(item)}">${esc(item.title)}</button>`;
+    return `<button type="button" class="title-btn" data-open-id="${esc(item.id)}">${esc(item.title)}</button>`;
   }
 
-  function expandToggle(item, label) {
-    const open = isExpanded(item);
+  function openToggle(item, label) {
     return (
-      `<button type="button" class="text-action expand-toggle" data-open-id="${esc(item.id)}" aria-expanded="${open}">` +
-      `${open ? 'Cerrar' : esc(label)} <span class="expand-toggle__icon" aria-hidden="true">→</span></button>`
+      `<button type="button" class="text-action expand-toggle" data-open-id="${esc(item.id)}">` +
+      `${esc(label)} <span class="expand-toggle__icon" aria-hidden="true">→</span></button>`
     );
   }
 
@@ -175,6 +173,7 @@
     const isSaved = state.savedIds.has(item.id);
     const isStarter = item.category === 'starter';
     const isDone = state.completedCurriculum.has(item.id);
+    const primaryLabel = item.category === 'news' ? 'Leer artículo completo ↗' : 'Abrir documento original ↗';
 
     return `
       <div class="details">
@@ -200,7 +199,7 @@
             </ul>
           </div>` : ''}
         <div class="details__actions">
-          <a class="btn-modal-solid" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">Abrir original ↗</a>
+          <a class="btn-modal-solid" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${esc(primaryLabel)}</a>
           ${item.pdf_url ? `<a class="btn-modal-outline" href="${esc(safeUrl(item.pdf_url))}" target="_blank" rel="noopener noreferrer">PDF</a>` : ''}
           <button type="button" class="btn-modal-outline" data-copy-cite="apa" data-cite-id="${esc(item.id)}">Copiar cita APA</button>
           <button type="button" class="btn-modal-outline" data-copy-cite="bibtex" data-cite-id="${esc(item.id)}">BibTeX</button>
@@ -209,11 +208,6 @@
         </div>
       </div>
     `;
-  }
-
-  function detailsBlock(item) {
-    if (!isExpanded(item)) return '';
-    return `<div class="entry-details"><div class="entry-details__inner">${renderDetails(item)}</div></div>`;
   }
 
   function formatDateLong(isoDate) {
@@ -266,12 +260,11 @@
     try { localStorage.setItem(STORAGE_DONE, JSON.stringify([...state.completedCurriculum])); } catch (_) {}
   }
 
-
   function updateSavedCounter() {
     els.savedCount.textContent = String(state.savedIds.size);
   }
 
-  /* ---------- Motion: Fade-Up, Navbar Scroll, Subtle Parallax & Word Reveal ---------- */
+  /* ---------- Motion: Fade-Up, Navbar Scroll & Word Reveal ---------- */
   function setupFadeUp() {
     const nodes = document.querySelectorAll('.fade-up');
     if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
@@ -287,10 +280,10 @@
           }
         });
       },
-      { rootMargin: '0px 0px -60px 0px', threshold: 0.05 }
+      { rootMargin: '0px 0px -40px 0px', threshold: 0.04 }
     );
     nodes.forEach((n, idx) => {
-      n.style.transitionDelay = `${Math.min(idx * 70, 280)}ms`;
+      n.style.transitionDelay = `${Math.min(idx * 65, 240)}ms`;
       io.observe(n);
     });
   }
@@ -328,37 +321,87 @@
     const y = window.scrollY || 0;
     els.navbar.classList.toggle('is-scrolled', y > 24);
 
-    if (!prefersReducedMotion() && els.heroArtworkWrap && window.innerWidth >= 768) {
-      const offset = Math.min(y * 0.18, 120);
-      els.heroArtworkWrap.style.transform = `translate3d(-50%, ${offset}px, 0)`;
-    } else if (els.heroArtworkWrap) {
-      els.heroArtworkWrap.style.transform = 'translateX(-50%)';
-    }
-
     if (!prefersReducedMotion() && revealWordSpans.length) {
       const section = document.getElementById('filosofia');
       if (section) {
         const rect = section.getBoundingClientRect();
         const vh = window.innerHeight || 800;
-        const start = vh * 0.9;
-        const end = vh * 0.45;
-        const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
-        const total = revealWordSpans.length;
-        revealWordSpans.forEach((span, idx) => {
-          const threshold = idx / total;
-          const local = Math.max(0, Math.min(1, (progress - threshold * 0.85) / 0.18));
-          span.style.opacity = String((0.32 + local * 0.68).toFixed(2));
-        });
+        if (rect.top < vh * 1.1 && rect.bottom > -120) {
+          const start = vh * 0.9;
+          const end = vh * 0.45;
+          const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
+          const total = revealWordSpans.length;
+          revealWordSpans.forEach((span, idx) => {
+            const threshold = idx / total;
+            const local = Math.max(0, Math.min(1, (progress - threshold * 0.85) / 0.18));
+            span.style.opacity = String((0.32 + local * 0.68).toFixed(2));
+          });
+        }
       }
     }
   }
 
-  /* ---------- Data & Indexing ---------- */
-  async function loadData() {
-    if (window.__BIOPULSE_DATA__) return window.__BIOPULSE_DATA__;
-    const resp = await fetch('./data/archive.json', { cache: 'no-cache' });
+  /* ---------- Two-Stage Fast Data Boot (latest.json -> archive.json) ---------- */
+  async function fetchLatestFast() {
+    if (window.__BIOPULSE_DATA__) return { full: true, data: window.__BIOPULSE_DATA__ };
+    try {
+      const resp = await fetch('./data/latest.json');
+      if (resp.ok) {
+        const latest = await resp.json();
+        if (latest && latest.edition) {
+          return {
+            full: false,
+            data: {
+              meta: latest.meta || {},
+              editions: [latest.edition],
+              curriculum: latest.curriculum || [],
+            },
+          };
+        }
+      }
+    } catch (_) {}
+    const resp = await fetch('./data/archive.json');
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    return resp.json();
+    return { full: true, data: await resp.json() };
+  }
+
+  function loadFullArchiveBackground() {
+    if (state.archiveLoaded) return Promise.resolve(state.archive);
+    if (state.archivePromise) return state.archivePromise;
+
+    state.archivePromise = fetch('./data/archive.json')
+      .then((resp) => {
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        return resp.json();
+      })
+      .then((fullData) => {
+        state.archive = fullData;
+        state.archiveLoaded = true;
+        indexAllItems(fullData);
+        if (!state.selectedDate) {
+          state.selectedDate = fullData.editions?.[0]?.date || '__ALL__';
+        }
+        // Update lightweight header/selectors without re-flashing cards already on screen
+        renderPulse();
+        renderDateSelect();
+        const currCount = document.getElementById('count-curriculum');
+        if (currCount) currCount.textContent = String((fullData.curriculum || []).length);
+
+        const needsFullRerender =
+          state.category === 'curriculum' ||
+          state.selectedDate === '__ALL__' ||
+          Boolean(state.query.trim()) ||
+          (state.selectedDate && state.selectedDate !== fullData.editions?.[0]?.date);
+        if (needsFullRerender) {
+          render();
+        } else {
+          refreshModalIfOpen();
+        }
+        return fullData;
+      })
+      .catch(() => state.archive);
+
+    return state.archivePromise;
   }
 
   function indexAllItems(archive) {
@@ -455,11 +498,12 @@
   function renderDateSelect() {
     const editions = state.archive?.editions || [];
     const latestDate = editions[0]?.date;
+    const totalEd = state.archive?.meta?.total_editions || editions.length;
     const options = editions.map((ed) => {
       const label = ed.date === latestDate ? `${formatDateShort(ed.date)} · Última` : formatDateShort(ed.date);
       return `<option value="${esc(ed.date)}" ${state.selectedDate === ed.date ? 'selected' : ''}>${esc(label)}</option>`;
     });
-    options.push(`<option value="__ALL__" ${state.selectedDate === '__ALL__' ? 'selected' : ''}>Archivo completo (${editions.length})</option>`);
+    options.push(`<option value="__ALL__" ${state.selectedDate === '__ALL__' ? 'selected' : ''}>Archivo completo (${totalEd})</option>`);
     els.dateSelect.innerHTML = options.join('');
   }
 
@@ -468,7 +512,8 @@
     document.getElementById('count-news').textContent = String(pool.filter((i) => i.category === 'news').length);
     document.getElementById('count-paper').textContent = String(pool.filter((i) => i.category === 'paper').length);
     document.getElementById('count-thesis').textContent = String(pool.filter((i) => i.category === 'thesis').length);
-    document.getElementById('count-curriculum').textContent = String((state.archive?.curriculum || []).length);
+    const currLen = (state.archive?.curriculum || []).length;
+    document.getElementById('count-curriculum').textContent = String(currLen || 12);
 
     if (state.category === 'curriculum') {
       els.topicStrip.innerHTML = queryChip();
@@ -526,18 +571,17 @@
     const extraId = item.identifier ? ` · ${item.identifier}` : '';
 
     return `
-      <article class="${cardClasses(item, 'entry-card')}" data-glass ${cardId(item)}>
+      <article class="${cardClasses('entry-card')}" ${cardId(item)}>
         <div class="card-kicker">
           <span class="cat-badge">${esc(item.category_label || item.category)}</span>
           <span class="card-date">${esc(dateLabel)}</span>
         </div>
         <h4 class="entry-card__title">${titleButton(item)}</h4>
         <div class="card-source">${esc(item.source || '')}${esc(extraId)}</div>
-        ${isExpanded(item) ? '' : `<p class="entry-card__summary">${esc(item.summary || '')}</p>`}
-        ${isExpanded(item) ? '' : `<div class="card-tags">${tagsHtml}</div>`}
-        ${detailsBlock(item)}
+        <p class="entry-card__summary">${esc(item.summary || '')}</p>
+        <div class="card-tags">${tagsHtml}</div>
         <div class="card-footer">
-          ${expandToggle(item, 'Leer más')}
+          ${openToggle(item, 'Leer más')}
           <div class="card-actions">
             ${renderSaveButton(item.id)}
             <a class="mini-btn" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">Fuente ↗</a>
@@ -551,17 +595,16 @@
     const dateLabel = item.published || item.edition_date || '';
     const extraId = item.identifier ? ` · ${item.identifier}` : '';
     return `
-      <article class="entry-row reveal${isExpanded(item) ? ' is-expanded' : ''}" ${cardId(item)}>
+      <article class="entry-row reveal" ${cardId(item)}>
         <div class="entry-row__head">
           <span class="cat-badge">${esc(item.category_label || item.category)}</span>
           <span class="card-date">${esc(dateLabel)}</span>
         </div>
         <h4 class="entry-row__title">${titleButton(item)}</h4>
         <div class="card-source">${esc(item.source || '')}${esc(extraId)}</div>
-        ${isExpanded(item) ? '' : `<p class="entry-row__summary">${esc(item.summary || '')}</p>`}
-        ${detailsBlock(item)}
+        <p class="entry-row__summary">${esc(item.summary || '')}</p>
         <div class="entry-row__actions">
-          ${expandToggle(item, 'Leer más')}
+          ${openToggle(item, 'Leer resumen')}
           <div class="card-actions">
             ${renderSaveButton(item.id)}
             <a class="mini-btn" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">Fuente ↗</a>
@@ -633,15 +676,15 @@
       const usedIds = new Set([lead?.id, thesisPick?.id, starterPick?.id].filter(Boolean));
       remaining = filtered.filter((i) => !usedIds.has(i.id));
 
-      // Portada: usa siempre fotografía periodística real del artículo (sin vectores genéricos).
+      // Portada: fotografía periodística real con carga prioritaria y sin salto de layout
       const leadImgUrl = lead?.image ? safeUrl(lead.image) : null;
       const mediaBlock = leadImgUrl && leadImgUrl !== '#'
-        ? `<div class="lead-card__media"><img src="${esc(leadImgUrl)}" alt="${esc(lead.title)}" loading="lazy" /></div>`
+        ? `<div class="lead-card__media"><img src="${esc(leadImgUrl)}" alt="${esc(lead.title)}" loading="eager" fetchpriority="high" decoding="async" /></div>`
         : '';
 
       html += `
         <section class="featured-grid" aria-label="Destacados del día">
-          <article class="${cardClasses(lead, 'lead-card')}" data-glass ${cardId(lead)}>
+          <article class="${cardClasses('lead-card')}" ${cardId(lead)}>
             ${mediaBlock}
             <div class="lead-card__body">
               <div class="card-kicker">
@@ -650,11 +693,10 @@
               </div>
               <h3 class="lead-card__title">${titleButton(lead)}</h3>
               <div class="card-source">${esc(lead.source)} · ${esc(lead.authors)}</div>
-              ${isExpanded(lead) ? '' : `<p class="lead-card__summary">${esc(lead.summary)}</p>`}
-              ${isExpanded(lead) ? '' : `<div class="card-tags">${tagLinks(lead)}</div>`}
-              ${detailsBlock(lead)}
+              <p class="lead-card__summary">${esc(lead.summary)}</p>
+              <div class="card-tags">${tagLinks(lead)}</div>
               <div class="card-footer">
-                ${expandToggle(lead, 'Leer más')}
+                ${openToggle(lead, 'Leer más')}
                 <div class="card-actions">
                   ${renderSaveButton(lead.id)}
                   <a class="mini-btn" href="${esc(safeUrl(lead.url))}" target="_blank" rel="noopener noreferrer">Artículo ↗</a>
@@ -665,34 +707,32 @@
 
           <div class="featured-side">
             ${thesisPick ? `
-              <article class="${cardClasses(thesisPick, 'spotlight-card')}" data-glass ${cardId(thesisPick)}>
+              <article class="${cardClasses('spotlight-card')}" ${cardId(thesisPick)}>
                 <div class="card-kicker">
                   <span class="cat-badge cat-badge--emphasis">Tesis Destacada</span>
                   <span class="card-date">${esc(thesisPick.published || '')}</span>
                 </div>
                 <h3 class="spotlight-card__title">${titleButton(thesisPick)}</h3>
                 <div class="card-source">${esc(thesisPick.institution || thesisPick.source)}</div>
-                ${isExpanded(thesisPick) ? '' : `<p class="spotlight-card__desc">${esc(thesisPick.summary)}</p>`}
-                ${detailsBlock(thesisPick)}
+                <p class="spotlight-card__desc">${esc(thesisPick.summary)}</p>
                 <div class="card-footer">
-                  ${expandToggle(thesisPick, 'Explorar tesis')}
+                  ${openToggle(thesisPick, 'Explorar tesis')}
                   <div class="card-actions">${renderSaveButton(thesisPick.id)}</div>
                 </div>
               </article>
             ` : ''}
 
             ${starterPick ? `
-              <article class="${cardClasses(starterPick, 'spotlight-card')}" data-glass ${cardId(starterPick)}>
+              <article class="${cardClasses('spotlight-card')}" ${cardId(starterPick)}>
                 <div class="card-kicker">
                   <span class="cat-badge">${esc(starterPick.category_label)}</span>
                   <span class="card-date">${esc(starterPick.reading_minutes || 15)} min</span>
                 </div>
                 <h3 class="spotlight-card__title">${titleButton(starterPick)}</h3>
                 <div class="card-source">${esc(starterPick.track || starterPick.source)}</div>
-                ${isExpanded(starterPick) ? '' : `<p class="spotlight-card__desc">${esc(starterPick.summary)}</p>`}
-                ${detailsBlock(starterPick)}
+                <p class="spotlight-card__desc">${esc(starterPick.summary)}</p>
                 <div class="card-footer">
-                  ${expandToggle(starterPick, 'Empezar lectura')}
+                  ${openToggle(starterPick, 'Empezar lectura')}
                   <button type="button" class="mini-btn" data-jump-curriculum="true">Ver ruta (12)</button>
                 </div>
               </article>
@@ -719,7 +759,7 @@
       }
       if (papers.length) {
         html += `
-          <section class="paper-list liquid-glass" data-glass aria-label="Papers y preprints">
+          <section class="paper-list liquid-glass" aria-label="Papers y preprints">
             <h4 class="paper-list__title">Papers &amp; preprints <span>${papers.length}</span></h4>
             ${papers.map(renderEntryRow).join('')}
           </section>
@@ -732,6 +772,12 @@
 
   function renderCurriculumView() {
     const curriculum = state.archive?.curriculum || [];
+    if (!curriculum.length && !state.archiveLoaded) {
+      els.appRoot.innerHTML = `<div class="empty-state"><h4>Cargando Ruta Into BioTech…</h4></div>`;
+      loadFullArchiveBackground();
+      return;
+    }
+
     const q = state.query.trim().toLowerCase();
     const doneCount = curriculum.filter((c) => state.completedCurriculum.has(c.id)).length;
     const pct = curriculum.length ? Math.round((doneCount / curriculum.length) * 100) : 0;
@@ -759,17 +805,16 @@
         const isDone = state.completedCurriculum.has(c.id);
         const item = state.itemsById.get(c.id) || { ...c, category: 'starter' };
         return `
-          <article class="${cardClasses(item, `entry-card curriculum-card${isDone ? ' is-completed' : ''}`)}" data-glass ${cardId(item)}>
+          <article class="${cardClasses(`entry-card curriculum-card${isDone ? ' is-completed' : ''}`)}" ${cardId(item)}>
             <div class="card-kicker">
               <span class="cat-badge">${esc(c.track)} · ${esc(c.level)}</span>
               <span class="card-date">#${String(idx + 1).padStart(2, '0')} · ${esc(c.reading_minutes || 15)} min</span>
             </div>
             <h4 class="entry-card__title">${titleButton(item)}</h4>
             <div class="card-source">${esc(c.authors)} · ${esc(c.source)} (${esc(c.year)}) · <span class="access-label access-label--${esc(c.access || 'unknown')}">${esc(ACCESS_LABEL[c.access] || ACCESS_LABEL.unknown)}</span></div>
-            ${isExpanded(item) ? '' : `<p class="entry-card__summary">${esc(c.summary)}</p>`}
-            ${detailsBlock(item)}
+            <p class="entry-card__summary">${esc(c.summary)}</p>
             <div class="card-footer">
-              ${expandToggle(item, 'Leer más')}
+              ${openToggle(item, 'Leer más')}
               <div class="card-actions">
                 <button type="button" class="mini-btn ${isDone ? 'is-saved' : ''}" data-toggle-done="${esc(c.id)}">
                   ${isDone ? '✓ Leída' : 'Marcar leída'}
@@ -784,7 +829,7 @@
       .join('');
 
     els.appRoot.innerHTML = `
-      <section class="curriculum-banner liquid-glass" data-glass aria-label="Ruta Into BioTech">
+      <section class="curriculum-banner liquid-glass" aria-label="Ruta Into BioTech">
         <div>
           <h2>Ruta <em>Into BioTech</em> — Lecturas Esenciales</h2>
           <p>
@@ -810,80 +855,60 @@
     `;
   }
 
+  /* ---------- Unified Pop-Up Reader Modal ---------- */
   function openReaderModal(id) {
     const item = state.itemsById.get(id);
     if (!item) return;
 
-    els.modalBadges.innerHTML = `<span class="cat-badge cat-badge--emphasis">${esc(item.category_label || item.category)}</span>`;
+    state.activeModalId = id;
+    const dateLabel = item.published || item.edition_date || '';
+    els.modalBadges.innerHTML =
+      `<div class="reader-modal__meta-top">` +
+      `<span class="cat-badge cat-badge--emphasis">${esc(item.category_label || item.category)}</span>` +
+      (dateLabel ? `<span class="card-date">${esc(dateLabel)}</span>` : '') +
+      `</div>`;
+
+    if (els.modalMedia) {
+      const imgUrl = item.image ? safeUrl(item.image) : null;
+      if (imgUrl && imgUrl !== '#') {
+        els.modalMedia.hidden = false;
+        els.modalMedia.innerHTML = `<img src="${esc(imgUrl)}" alt="${esc(item.title)}" decoding="async" />`;
+        const img = els.modalMedia.querySelector('img');
+        if (img) {
+          img.addEventListener('error', () => {
+            els.modalMedia.hidden = true;
+            els.modalMedia.innerHTML = '';
+          }, { once: true });
+        }
+      } else {
+        els.modalMedia.hidden = true;
+        els.modalMedia.innerHTML = '';
+      }
+    }
+
     els.modalTitle.textContent = item.title;
     els.modalDetails.innerHTML = renderDetails(item);
     els.modal.scrollTop = 0;
 
+    document.body.classList.add('has-overlay');
     els.backdrop.classList.add('is-open');
     els.modal.classList.add('is-open');
     els.modal.setAttribute('aria-hidden', 'false');
     els.drawer.classList.remove('is-open');
     els.drawer.setAttribute('aria-hidden', 'true');
+
+    if (window.LiquidGlass?.refresh) {
+      window.LiquidGlass.refresh(els.modal);
+    }
   }
 
   function refreshModalIfOpen() {
-    if (!els.modal.classList.contains('is-open')) return;
-    const btn = els.modalDetails.querySelector('[data-cite-id]');
-    if (btn) els.modalDetails.innerHTML = renderDetails(state.itemsById.get(btn.dataset.citeId));
+    if (!els.modal.classList.contains('is-open') || !state.activeModalId) return;
+    const item = state.itemsById.get(state.activeModalId);
+    if (item) els.modalDetails.innerHTML = renderDetails(item);
   }
 
-  /* ---------- Expand / collapse with a view transition ---------- */
-  const isCompactViewport = () => window.matchMedia('(max-width: 680px)').matches;
-
-  function vtName(el) {
-    return `vt-${(el.dataset.cardId || '').replace(/[^a-zA-Z0-9_-]/g, '-')}`;
-  }
-
-  function nameCards(on) {
-    els.appRoot.querySelectorAll('[data-card-id]').forEach((el) => {
-      el.style.viewTransitionName = on ? vtName(el) : '';
-    });
-  }
-
-  function withTransition(update) {
-    if (!document.startViewTransition || prefersReducedMotion()) {
-      update();
-      return Promise.resolve();
-    }
-    nameCards(true);
-    const vt = document.startViewTransition(() => {
-      update();
-      nameCards(true);
-    });
-    return vt.finished.finally(() => nameCards(false));
-  }
-
-  function findCard(id) {
-    return [...els.appRoot.querySelectorAll('[data-card-id]')].find((el) => el.dataset.cardId === id) || null;
-  }
-
-  function openEntry(id) {
-    const card = findCard(id);
-    if (!card || isCompactViewport()) {
-      openReaderModal(id);
-      return;
-    }
-    const next = state.expandedId === id ? null : id;
-    withTransition(() => {
-      state.expandedId = next;
-      render();
-    }).then(() => {
-      const el = next && findCard(next);
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const navH = 84;
-      if (rect.top < navH || rect.top > window.innerHeight * 0.6) {
-        window.scrollTo({ top: window.scrollY + rect.top - navH - 12, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-      }
-    });
-  }
-
-  /* ---------- Motion: staggered card reveal ---------- */
+  /* ---------- Motion: fast staggered card reveal ---------- */
   let revealObserver = null;
   function setupReveal() {
     const cards = [...els.appRoot.querySelectorAll('.reveal')];
@@ -905,16 +930,16 @@
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const el = entry.target;
-          el.style.setProperty('--reveal-delay', `${Math.min(batch * 70, 420)}ms`);
+          el.style.setProperty('--reveal-delay', `${Math.min(batch * 45, 220)}ms`);
           batch += 1;
           el.classList.add('is-visible');
           state.revealedIds.add(el.dataset.cardId);
           revealObserver.unobserve(el);
         });
         clearTimeout(batchTimer);
-        batchTimer = setTimeout(() => { batch = 0; }, 120);
+        batchTimer = setTimeout(() => { batch = 0; }, 100);
       },
-      { rootMargin: '0px 0px -40px 0px', threshold: 0.08 }
+      { rootMargin: '100px 0px 80px 0px', threshold: 0.01 }
     );
     fresh.forEach((el) => revealObserver.observe(el));
   }
@@ -922,11 +947,19 @@
   function guardImages() {
     els.appRoot.querySelectorAll('.lead-card__media img').forEach((img) => {
       const media = img.closest('.lead-card__media');
+      const ok = () => {
+        media?.classList.add('is-loaded');
+      };
       const fail = () => {
         media?.classList.add('is-broken');
       };
-      img.addEventListener('error', fail);
-      if (img.complete && img.naturalWidth === 0) fail();
+      if (img.complete) {
+        if (img.naturalWidth > 0) ok();
+        else fail();
+      } else {
+        img.addEventListener('load', ok, { once: true });
+        img.addEventListener('error', fail, { once: true });
+      }
     });
   }
 
@@ -972,13 +1005,17 @@
 
   function openSavedDrawer() {
     renderSavedDrawer();
+    document.body.classList.add('has-overlay');
     els.backdrop.classList.add('is-open');
     els.drawer.classList.add('is-open');
     els.drawer.setAttribute('aria-hidden', 'false');
     els.modal.classList.remove('is-open');
+    els.modal.setAttribute('aria-hidden', 'true');
   }
 
   function closeOverlays() {
+    state.activeModalId = null;
+    document.body.classList.remove('has-overlay');
     els.backdrop.classList.remove('is-open');
     els.modal.classList.remove('is-open');
     els.modal.setAttribute('aria-hidden', 'true');
@@ -1003,7 +1040,7 @@
     syncNavAndTabs();
     render();
     const target = document.getElementById('edicion');
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (target) target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   }
 
   function render() {
@@ -1020,36 +1057,37 @@
     }
     setupReveal();
     guardImages();
+    window.dispatchEvent(new Event('biopulse:rendered'));
   }
 
   function bindEvents() {
-
     els.btnOpenSaved.addEventListener('click', openSavedDrawer);
     els.btnCloseModal.addEventListener('click', closeOverlays);
     els.btnCloseDrawer.addEventListener('click', closeOverlays);
     els.backdrop.addEventListener('click', closeOverlays);
 
     if (els.heroSearchForm) {
-      els.heroSearchForm.addEventListener('submit', (e) => {
+      els.heroSearchForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const val = (els.heroSearchInput?.value || '').trim();
         state.query = val;
-        state.expandedId = null;
         if (val) {
           state.selectedDate = '__ALL__';
           if (state.category === 'curriculum') {
             state.category = 'all';
             syncNavAndTabs();
           }
+          if (!state.archiveLoaded) await loadFullArchiveBackground();
         }
         render();
         const target = document.getElementById('edicion');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (target) target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
       });
     }
 
     if (els.btnClosingArchive) {
-      els.btnClosingArchive.addEventListener('click', () => {
+      els.btnClosingArchive.addEventListener('click', async () => {
+        if (!state.archiveLoaded) await loadFullArchiveBackground();
         state.selectedDate = '__ALL__';
         jumpToCategory('all');
       });
@@ -1062,18 +1100,18 @@
       btn.addEventListener('click', () => jumpToCategory(btn.dataset.navCat));
     });
 
-    els.dateSelect.addEventListener('change', () => {
+    els.dateSelect.addEventListener('change', async () => {
       state.selectedDate = els.dateSelect.value;
-      state.expandedId = null;
       state.topic = null;
       if (state.category === 'curriculum') {
         state.category = 'all';
         syncNavAndTabs();
       }
+      if (!state.archiveLoaded) await loadFullArchiveBackground();
       render();
     });
 
-    els.pulseCells.addEventListener('click', (e) => {
+    els.pulseCells.addEventListener('click', async (e) => {
       const btn = e.target.closest('[data-pulse-date]');
       if (!btn || btn.disabled) return;
       state.selectedDate = btn.dataset.pulseDate;
@@ -1082,6 +1120,7 @@
         state.category = 'all';
         syncNavAndTabs();
       }
+      if (!state.archiveLoaded) await loadFullArchiveBackground();
       render();
     });
 
@@ -1114,9 +1153,9 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        const overlayOpen = els.modal.classList.contains('is-open') || els.drawer.classList.contains('is-open');
-        if (overlayOpen) closeOverlays();
-        else if (state.expandedId) openEntry(state.expandedId);
+        if (els.modal.classList.contains('is-open') || els.drawer.classList.contains('is-open')) {
+          closeOverlays();
+        }
       } else if (
         e.key === '/' &&
         !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') &&
@@ -1124,7 +1163,6 @@
         !e.ctrlKey &&
         els.heroSearchInput
       ) {
-        // Single search: "/" brings the reader back to the hero search box.
         e.preventDefault();
         els.heroSearchInput.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
         els.heroSearchInput.focus({ preventScroll: true });
@@ -1150,20 +1188,18 @@
     document.addEventListener('click', (e) => {
       const openEl = e.target.closest('[data-open-id]');
       if (openEl) {
-        if (openEl.closest('#reader-modal, #saved-drawer')) openReaderModal(openEl.dataset.openId);
-        else openEntry(openEl.dataset.openId);
+        openReaderModal(openEl.dataset.openId);
         return;
       }
 
       const topicEl = e.target.closest('[data-topic-filter]');
       if (topicEl) {
         state.topic = topicEl.dataset.topicFilter;
-        state.expandedId = null;
         if (state.category === 'curriculum') state.category = 'all';
         closeOverlays();
         syncNavAndTabs();
         render();
-        document.getElementById('edicion')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('edicion')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
         showToast(`Filtrando por ${state.topic}`);
         return;
       }
@@ -1219,15 +1255,34 @@
       const jumpEl = e.target.closest('[data-jump-curriculum]');
       if (jumpEl) {
         jumpToCategory('curriculum');
+        return;
+      }
+
+      // Clicking anywhere on a card surface (excluding links/buttons) opens the Pop-up Reader
+      if (!e.target.closest('a, button, input, select')) {
+        const card = e.target.closest('[data-card-id]');
+        if (card && card.dataset.cardId) {
+          openReaderModal(card.dataset.cardId);
+        }
       }
     });
 
+    // rAF-throttled card rim sheen (zero layout thrashing)
+    let sheenRaf = 0;
+    let sheenEvent = null;
     els.appRoot.addEventListener('pointermove', (e) => {
-      const card = e.target.closest('.liquid-glass--hover');
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      sheenEvent = e;
+      if (sheenRaf) return;
+      sheenRaf = requestAnimationFrame(() => {
+        sheenRaf = 0;
+        const ev = sheenEvent;
+        if (!ev) return;
+        const card = ev.target?.closest?.('.liquid-glass--hover');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${(ev.clientX - rect.left).toFixed(0)}px`);
+        card.style.setProperty('--my', `${(ev.clientY - rect.top).toFixed(0)}px`);
+      });
     }, { passive: true });
 
     els.btnExportMd.addEventListener('click', () => {
@@ -1268,15 +1323,24 @@
     updateScrollEffects();
 
     try {
-      const data = await loadData();
-      state.archive = data;
-      indexAllItems(data);
-      state.selectedDate = data.editions?.[0]?.date || '__ALL__';
+      const result = await fetchLatestFast();
+      state.archive = result.data;
+      state.archiveLoaded = result.full;
+      indexAllItems(result.data);
+      state.selectedDate = result.data.editions?.[0]?.date || '__ALL__';
       render();
+
+      if (!result.full) {
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(() => loadFullArchiveBackground(), { timeout: 600 });
+        } else {
+          setTimeout(() => loadFullArchiveBackground(), 120);
+        }
+      }
     } catch (err) {
       els.appRoot.innerHTML = `
         <div class="empty-state">
-          <h4>No se pudo cargar <code>data/archive.json</code></h4>
+          <h4>No se pudo cargar la edición diaria</h4>
           <p>Ábrelo desde GitHub Pages o con un servidor local (<code>python3 -m http.server</code>).</p>
           <p style="font-family: var(--font-mono); font-size: 0.78rem; opacity: 0.75;">${esc(err.message)}</p>
         </div>
