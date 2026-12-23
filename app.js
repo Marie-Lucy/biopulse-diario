@@ -16,6 +16,7 @@
     completedCurriculum: new Set(),
     itemsById: new Map(),
     expandedId: null,
+    topicsExpanded: false,
     revealedIds: new Set(),
   };
 
@@ -24,15 +25,13 @@
     heroArtworkWrap: document.getElementById('hero-artwork-wrap'),
     heroSearchForm: document.getElementById('hero-search-form'),
     heroSearchInput: document.getElementById('hero-search-input'),
-    btnHeroToday: document.getElementById('btn-hero-today'),
-    btnHeroCurriculum: document.getElementById('btn-hero-curriculum'),
     btnClosingCurriculum: document.getElementById('btn-closing-curriculum'),
+    btnClosingArchive: document.getElementById('btn-closing-archive'),
     appRoot: document.getElementById('app-root'),
-    datePills: document.getElementById('date-pills'),
+    dateSelect: document.getElementById('date-select'),
     pulseCells: document.getElementById('pulse-cells'),
     pulseLabel: document.getElementById('pulse-label'),
     syncStatus: document.getElementById('sync-status'),
-    searchInput: document.getElementById('search-input'),
     categoryTabs: document.getElementById('category-tabs'),
     topicStrip: document.getElementById('topic-strip'),
     savedCount: document.getElementById('saved-count'),
@@ -90,6 +89,10 @@
 
   function cardClasses(item, base) {
     return `${base} liquid-glass liquid-glass--hover reveal${isExpanded(item) ? ' is-expanded' : ''}`;
+  }
+
+  function titleButton(item) {
+    return `<button type="button" class="title-btn" data-open-id="${esc(item.id)}" aria-expanded="${isExpanded(item)}">${esc(item.title)}</button>`;
   }
 
   function expandToggle(item, label) {
@@ -342,14 +345,14 @@
       if (section) {
         const rect = section.getBoundingClientRect();
         const vh = window.innerHeight || 800;
-        const start = vh * 0.85;
-        const end = vh * 0.18;
-        const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end + rect.height * 0.45)));
+        const start = vh * 0.9;
+        const end = vh * 0.45;
+        const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end)));
         const total = revealWordSpans.length;
         revealWordSpans.forEach((span, idx) => {
           const threshold = idx / total;
           const local = Math.max(0, Math.min(1, (progress - threshold * 0.85) / 0.18));
-          span.style.opacity = String((0.16 + local * 0.84).toFixed(2));
+          span.style.opacity = String((0.32 + local * 0.68).toFixed(2));
         });
       }
     }
@@ -453,22 +456,15 @@
     els.pulseCells.innerHTML = cells.join('');
   }
 
-  function renderDatePills() {
+  function renderDateSelect() {
     const editions = state.archive?.editions || [];
     const latestDate = editions[0]?.date;
-    const pills = editions.map((ed) => {
-      const active = state.selectedDate === ed.date;
-      const label = ed.date === latestDate
-        ? `${formatDateShort(ed.date)} · Última`
-        : formatDateShort(ed.date);
-      return `<button type="button" class="date-pill ${active ? 'is-active' : ''}" data-date="${esc(ed.date)}" role="tab" aria-selected="${active}">${esc(label)}</button>`;
+    const options = editions.map((ed) => {
+      const label = ed.date === latestDate ? `${formatDateShort(ed.date)} · Última` : formatDateShort(ed.date);
+      return `<option value="${esc(ed.date)}" ${state.selectedDate === ed.date ? 'selected' : ''}>${esc(label)}</option>`;
     });
-
-    const allActive = state.selectedDate === '__ALL__';
-    pills.push(
-      `<button type="button" class="date-pill ${allActive ? 'is-active' : ''}" data-date="__ALL__" role="tab" aria-selected="${allActive}">Archivo (${editions.length})</button>`
-    );
-    els.datePills.innerHTML = pills.join('');
+    options.push(`<option value="__ALL__" ${state.selectedDate === '__ALL__' ? 'selected' : ''}>Archivo completo (${editions.length})</option>`);
+    els.dateSelect.innerHTML = options.join('');
   }
 
   function renderCountsAndTopics(pool) {
@@ -479,7 +475,7 @@
     document.getElementById('count-curriculum').textContent = String((state.archive?.curriculum || []).length);
 
     if (state.category === 'curriculum') {
-      els.topicStrip.innerHTML = '';
+      els.topicStrip.innerHTML = queryChip();
       return;
     }
 
@@ -490,15 +486,34 @@
       }
     }
     const sortedTags = [...tagMap.entries()].sort((a, b) => b[1] - a[1]);
+    const TOP = 5;
+    let visible = state.topicsExpanded ? sortedTags : sortedTags.slice(0, TOP);
+    if (state.topic && !visible.some(([t]) => t === state.topic)) {
+      const activeEntry = sortedTags.find(([t]) => t === state.topic);
+      if (activeEntry) visible = [...visible, activeEntry];
+    }
+    const hidden = sortedTags.length - visible.length;
 
     els.topicStrip.innerHTML = [
+      queryChip(),
       `<span class="topic-label">Temas</span>`,
       `<button type="button" class="topic-chip ${!state.topic ? 'is-active' : ''}" data-topic="">Todos</button>`,
-      ...sortedTags.map(([tag, count]) => {
+      ...visible.map(([tag, count]) => {
         const active = state.topic === tag;
-        return `<button type="button" class="topic-chip ${active ? 'is-active' : ''}" data-topic="${esc(tag)}">${esc(tag)} (${count})</button>`;
+        return `<button type="button" class="topic-chip ${active ? 'is-active' : ''}" data-topic="${esc(tag)}" aria-pressed="${active}">${esc(tag)} <span class="tab-count">${count}</span></button>`;
       }),
+      hidden > 0
+        ? `<button type="button" class="topic-chip topic-chip--more" data-topics-more="true">+${hidden} temas</button>`
+        : sortedTags.length > TOP
+          ? `<button type="button" class="topic-chip topic-chip--more" data-topics-more="true">Menos</button>`
+          : '',
     ].join('');
+  }
+
+  function queryChip() {
+    const q = state.query.trim();
+    if (!q) return '';
+    return `<button type="button" class="query-chip" data-clear-query="true" aria-label="Quitar búsqueda ${esc(q)}">Buscando: “${esc(q)}” <span aria-hidden="true">×</span></button>`;
   }
 
   function renderSaveButton(id) {
@@ -520,12 +535,36 @@
           <span class="cat-badge">${esc(item.category_label || item.category)}</span>
           <span class="card-date">${esc(dateLabel)}</span>
         </div>
-        <h4 class="entry-card__title" data-open-id="${esc(item.id)}">${esc(item.title)}</h4>
+        <h4 class="entry-card__title">${titleButton(item)}</h4>
         <div class="card-source">${esc(item.source || '')}${esc(extraId)}</div>
         ${isExpanded(item) ? '' : `<p class="entry-card__summary">${esc(item.summary || '')}</p>`}
         ${isExpanded(item) ? '' : `<div class="card-tags">${tagsHtml}</div>`}
         ${detailsBlock(item)}
         <div class="card-footer">
+          ${expandToggle(item, 'Leer más')}
+          <div class="card-actions">
+            ${renderSaveButton(item.id)}
+            <a class="mini-btn" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">Fuente ↗</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderEntryRow(item) {
+    const dateLabel = item.published || item.edition_date || '';
+    const extraId = item.identifier ? ` · ${item.identifier}` : '';
+    return `
+      <article class="entry-row reveal${isExpanded(item) ? ' is-expanded' : ''}" ${cardId(item)}>
+        <div class="entry-row__head">
+          <span class="cat-badge">${esc(item.category_label || item.category)}</span>
+          <span class="card-date">${esc(dateLabel)}</span>
+        </div>
+        <h4 class="entry-row__title">${titleButton(item)}</h4>
+        <div class="card-source">${esc(item.source || '')}${esc(extraId)}</div>
+        ${isExpanded(item) ? '' : `<p class="entry-row__summary">${esc(item.summary || '')}</p>`}
+        ${detailsBlock(item)}
+        <div class="entry-row__actions">
           ${expandToggle(item, 'Leer más')}
           <div class="card-actions">
             ${renderSaveButton(item.id)}
@@ -569,7 +608,6 @@
           state.topic = null;
           state.query = '';
           state.category = 'all';
-          els.searchInput.value = '';
           if (els.heroSearchInput) els.heroSearchInput.value = '';
           syncNavAndTabs();
           render();
@@ -594,9 +632,8 @@
       const usedIds = new Set([lead?.id, thesisPick?.id, starterPick?.id].filter(Boolean));
       remaining = filtered.filter((i) => !usedIds.has(i.id));
 
-      const mediaBlock = lead.image
-        ? `<div class="lead-card__media"><img src="${esc(safeUrl(lead.image))}" alt="${esc(lead.title)}" loading="lazy" /></div>`
-        : '';
+      const leadImg = lead.image ? safeUrl(lead.image) : LOCAL_ART;
+      const mediaBlock = `<div class="lead-card__media${lead.image ? '' : ' is-fallback'}"><img src="${esc(leadImg)}" alt="${lead.image ? esc(lead.title) : ''}" loading="lazy" /></div>`;
 
       html += `
         <section class="featured-grid" aria-label="Destacados del día">
@@ -607,7 +644,7 @@
                 <span class="cat-badge cat-badge--emphasis">${esc(lead.category_label)} · Portada</span>
                 <span class="card-date">${esc(lead.published || lead.edition_date)}</span>
               </div>
-              <h3 class="lead-card__title" data-open-id="${esc(lead.id)}">${esc(lead.title)}</h3>
+              <h3 class="lead-card__title">${titleButton(lead)}</h3>
               <div class="card-source">${esc(lead.source)} · ${esc(lead.authors)}</div>
               ${isExpanded(lead) ? '' : `<p class="lead-card__summary">${esc(lead.summary)}</p>`}
               ${isExpanded(lead) ? '' : `<div class="card-tags">${tagLinks(lead)}</div>`}
@@ -629,7 +666,7 @@
                   <span class="cat-badge cat-badge--emphasis">Tesis Destacada</span>
                   <span class="card-date">${esc(thesisPick.published || '')}</span>
                 </div>
-                <h3 class="spotlight-card__title" data-open-id="${esc(thesisPick.id)}">${esc(thesisPick.title)}</h3>
+                <h3 class="spotlight-card__title">${titleButton(thesisPick)}</h3>
                 <div class="card-source">${esc(thesisPick.institution || thesisPick.source)}</div>
                 ${isExpanded(thesisPick) ? '' : `<p class="spotlight-card__desc">${esc(thesisPick.summary)}</p>`}
                 ${detailsBlock(thesisPick)}
@@ -646,7 +683,7 @@
                   <span class="cat-badge">${esc(starterPick.category_label)}</span>
                   <span class="card-date">${esc(starterPick.reading_minutes || 15)} min</span>
                 </div>
-                <h3 class="spotlight-card__title" data-open-id="${esc(starterPick.id)}">${esc(starterPick.title)}</h3>
+                <h3 class="spotlight-card__title">${titleButton(starterPick)}</h3>
                 <div class="card-source">${esc(starterPick.track || starterPick.source)}</div>
                 ${isExpanded(starterPick) ? '' : `<p class="spotlight-card__desc">${esc(starterPick.summary)}</p>`}
                 ${detailsBlock(starterPick)}
@@ -670,10 +707,20 @@
           <h3>${esc(label)}</h3>
           <span>${remaining.length} ${remaining.length === 1 ? 'documento' : 'documentos'}</span>
         </div>
-        <section class="cards-grid" aria-label="${esc(label)}">
-          ${remaining.map(renderEntryCard).join('')}
-        </section>
       `;
+      const papers = remaining.filter((i) => i.category === 'paper');
+      const others = remaining.filter((i) => i.category !== 'paper');
+      if (others.length) {
+        html += `<section class="cards-grid" aria-label="${esc(label)}">${others.map(renderEntryCard).join('')}</section>`;
+      }
+      if (papers.length) {
+        html += `
+          <section class="paper-list liquid-glass" data-glass aria-label="Papers y preprints">
+            <h4 class="paper-list__title">Papers &amp; preprints <span>${papers.length}</span></h4>
+            ${papers.map(renderEntryRow).join('')}
+          </section>
+        `;
+      }
     }
 
     els.appRoot.innerHTML = html;
@@ -713,7 +760,7 @@
               <span class="cat-badge">${esc(c.track)} · ${esc(c.level)}</span>
               <span class="card-date">#${String(idx + 1).padStart(2, '0')} · ${esc(c.reading_minutes || 15)} min</span>
             </div>
-            <h4 class="entry-card__title" data-open-id="${esc(c.id)}">${esc(c.title)}</h4>
+            <h4 class="entry-card__title">${titleButton(item)}</h4>
             <div class="card-source">${esc(c.authors)} · ${esc(c.source)} (${esc(c.year)})</div>
             ${isExpanded(item) ? '' : `<p class="entry-card__summary">${esc(c.summary)}</p>`}
             ${detailsBlock(item)}
@@ -868,9 +915,20 @@
     fresh.forEach((el) => revealObserver.observe(el));
   }
 
+  const LOCAL_ART = './assets/hero-biotech.webp';
   function guardImages() {
     els.appRoot.querySelectorAll('.lead-card__media img').forEach((img) => {
-      const fail = () => img.closest('.lead-card__media')?.classList.add('is-broken');
+      const fail = () => {
+        const media = img.closest('.lead-card__media');
+        if (!media || media.classList.contains('is-fallback')) {
+          media?.classList.add('is-broken');
+          return;
+        }
+        // The hotlinked cover failed: fall back to the site's own botanical art.
+        media.classList.add('is-fallback');
+        img.alt = '';
+        img.src = LOCAL_ART;
+      };
       if (img.complete && img.naturalWidth === 0) fail();
       else img.addEventListener('error', fail, { once: true });
     });
@@ -907,7 +965,7 @@
               <span class="cat-badge">${esc(item.category_label || item.category)}</span>
               <button type="button" class="mini-btn" data-save-id="${esc(item.id)}">Quitar</button>
             </div>
-            <h4 class="saved-item__title" data-open-id="${esc(item.id)}">${esc(item.title)}</h4>
+            <h4 class="saved-item__title"><button type="button" class="title-btn" data-open-id="${esc(item.id)}">${esc(item.title)}</button></h4>
             <div class="card-source">${esc(item.source || '')}</div>
             <a class="text-action" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">Abrir enlace ↗</a>
           </div>
@@ -955,7 +1013,7 @@
   function render() {
     if (!state.archive) return;
     renderPulse();
-    renderDatePills();
+    renderDateSelect();
     const pool = getActiveItemsPool();
     renderCountsAndTopics(pool);
 
@@ -984,7 +1042,7 @@
         e.preventDefault();
         const val = (els.heroSearchInput?.value || '').trim();
         state.query = val;
-        if (els.searchInput) els.searchInput.value = val;
+        state.expandedId = null;
         if (val) {
           state.selectedDate = '__ALL__';
           if (state.category === 'curriculum') {
@@ -998,14 +1056,11 @@
       });
     }
 
-    if (els.btnHeroToday) {
-      els.btnHeroToday.addEventListener('click', () => {
-        state.selectedDate = state.archive?.editions?.[0]?.date || '__ALL__';
+    if (els.btnClosingArchive) {
+      els.btnClosingArchive.addEventListener('click', () => {
+        state.selectedDate = '__ALL__';
         jumpToCategory('all');
       });
-    }
-    if (els.btnHeroCurriculum) {
-      els.btnHeroCurriculum.addEventListener('click', () => jumpToCategory('curriculum'));
     }
     if (els.btnClosingCurriculum) {
       els.btnClosingCurriculum.addEventListener('click', () => jumpToCategory('curriculum'));
@@ -1015,10 +1070,9 @@
       btn.addEventListener('click', () => jumpToCategory(btn.dataset.navCat));
     });
 
-    els.datePills.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-date]');
-      if (!btn) return;
-      state.selectedDate = btn.dataset.date;
+    els.dateSelect.addEventListener('change', () => {
+      state.selectedDate = els.dateSelect.value;
+      state.expandedId = null;
       state.topic = null;
       if (state.category === 'curriculum') {
         state.category = 'all';
@@ -1049,15 +1103,20 @@
     });
 
     els.topicStrip.addEventListener('click', (e) => {
+      if (e.target.closest('[data-topics-more]')) {
+        state.topicsExpanded = !state.topicsExpanded;
+        render();
+        return;
+      }
+      if (e.target.closest('[data-clear-query]')) {
+        state.query = '';
+        if (els.heroSearchInput) els.heroSearchInput.value = '';
+        render();
+        return;
+      }
       const btn = e.target.closest('[data-topic]');
       if (!btn) return;
       state.topic = btn.dataset.topic || null;
-      render();
-    });
-
-    els.searchInput.addEventListener('input', (e) => {
-      state.query = e.target.value;
-      if (els.heroSearchInput) els.heroSearchInput.value = e.target.value;
       render();
     });
 
@@ -1068,13 +1127,16 @@
         else if (state.expandedId) openEntry(state.expandedId);
       } else if (
         e.key === '/' &&
-        document.activeElement !== els.searchInput &&
-        document.activeElement !== els.heroSearchInput &&
+        !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') &&
         !e.metaKey &&
-        !e.ctrlKey
+        !e.ctrlKey &&
+        els.heroSearchInput
       ) {
+        // Single search: "/" brings the reader back to the hero search box.
         e.preventDefault();
-        els.searchInput.focus();
+        els.heroSearchInput.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+        els.heroSearchInput.focus({ preventScroll: true });
+        els.heroSearchInput.select();
       }
     });
 

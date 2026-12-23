@@ -94,11 +94,6 @@
         <button type="submit" class="btn-solid-pill">Explorar</button>
       </form>
 
-      <div class="hero__sub-cta fade-up">
-        <button type="button" class="hero__sub-link" id="btn-hero-today">Ver edición de hoy</button>
-        <span aria-hidden="true">•</span>
-        <button type="button" class="hero__sub-link" id="btn-hero-curriculum">Ruta Into BioTech (12)</button>
-      </div>
     </div>
   </section>
 
@@ -117,36 +112,34 @@
         </div>
       </div>
 
-      <div class="controls-panel" aria-label="Filtros del archivo">
-        <div class="controls-row">
-          <div id="date-pills" class="scroll-strip" role="tablist" aria-label="Ediciones por fecha"></div>
-          <div class="inline-search">
-            <label for="search-input" class="sr-only">Filtrar documentos</label>
-            <input id="search-input" type="search" placeholder="Filtrar edición…" autocomplete="off" />
-            <kbd aria-hidden="true">/</kbd>
+      <!-- Barra de filtros: edición + categorías (fija bajo la cabecera en móvil) -->
+      <div id="controls-bar" class="controls-bar" aria-label="Filtros del archivo">
+        <div class="controls-bar__row">
+          <label class="date-select-wrap">
+            <span class="sr-only">Edición</span>
+            <select id="date-select" class="date-select"></select>
+          </label>
+          <div id="category-tabs" class="scroll-strip scroll-strip--fade" role="tablist" aria-label="Categorías">
+            <button class="cat-tab is-active" data-cat="all" role="tab" aria-selected="true" type="button">
+              Todo <span class="tab-count" id="count-all">0</span>
+            </button>
+            <button class="cat-tab" data-cat="news" role="tab" aria-selected="false" type="button">
+              Noticias <span class="tab-count" id="count-news">0</span>
+            </button>
+            <button class="cat-tab" data-cat="paper" role="tab" aria-selected="false" type="button">
+              Papers <span class="tab-count" id="count-paper">0</span>
+            </button>
+            <button class="cat-tab" data-cat="thesis" role="tab" aria-selected="false" type="button">
+              Tesis <span class="tab-count" id="count-thesis">0</span>
+            </button>
+            <button class="cat-tab" data-cat="curriculum" role="tab" aria-selected="false" type="button">
+              Ruta BioTech <span class="tab-count" id="count-curriculum">0</span>
+            </button>
           </div>
         </div>
-
-        <div id="category-tabs" class="scroll-strip" role="tablist" aria-label="Categorías">
-          <button class="cat-tab is-active" data-cat="all" role="tab" aria-selected="true" type="button">
-            Todo <span class="tab-count" id="count-all">0</span>
-          </button>
-          <button class="cat-tab" data-cat="news" role="tab" aria-selected="false" type="button">
-            Noticias <span class="tab-count" id="count-news">0</span>
-          </button>
-          <button class="cat-tab" data-cat="paper" role="tab" aria-selected="false" type="button">
-            Papers &amp; Preprints <span class="tab-count" id="count-paper">0</span>
-          </button>
-          <button class="cat-tab" data-cat="thesis" role="tab" aria-selected="false" type="button">
-            Tesis <span class="tab-count" id="count-thesis">0</span>
-          </button>
-          <button class="cat-tab" data-cat="curriculum" role="tab" aria-selected="false" type="button">
-            Ruta Into BioTech <span class="tab-count" id="count-curriculum">0</span>
-          </button>
-        </div>
-
-        <div id="topic-strip" class="scroll-strip" aria-label="Filtrar por tema"></div>
       </div>
+
+      <div id="topic-strip" class="topic-strip" aria-label="Filtrar por tema"></div>
 
       <div id="app-root">
         <div class="empty-state">
@@ -178,7 +171,7 @@
       </p>
       <div class="cta-buttons">
         <button type="button" class="btn-cta-solid" id="btn-closing-curriculum">Abrir Ruta Into BioTech</button>
-        <a href="https://github.com/Marie-Lucy/biopulse-diario" target="_blank" rel="noopener noreferrer" class="btn-cta-glass liquid-glass" data-glass>Ver código en GitHub ↗</a>
+        <button type="button" class="btn-cta-glass liquid-glass" data-glass id="btn-closing-archive">Ver archivo completo</button>
       </div>
     </div>
   </section>
