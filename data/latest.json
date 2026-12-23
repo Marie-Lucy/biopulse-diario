@@ -2,9 +2,9 @@
   "meta": {
     "project": "BioPulse Diario",
     "subtitle": "Bitácora diaria de bioelectrónica, ingeniería biomédica, tesis y lecturas para entrar en BioTech",
-    "last_updated_utc": "2026-12-23T00:25:43+00:00",
+    "last_updated_utc": "2026-12-23T02:21:56+00:00",
     "total_editions": 5,
-    "total_items": 43,
+    "total_items": 51,
     "latest_date": "2026-12-22"
   },
   "edition": {
@@ -12,13 +12,50 @@
     "generated_at_utc": "2026-12-22T14:10:47+00:00",
     "focus_topic": "Microfluídica",
     "counts": {
-      "total": 8,
-      "news": 0,
+      "total": 10,
+      "news": 2,
       "paper": 5,
       "thesis": 2,
       "starter": 1
     },
     "items": [
+      {
+        "id": "news-f035aaee199a",
+        "category": "news",
+        "category_label": "Noticia BioTech",
+        "title": "The Top 5 Biomedical Stories of 2026",
+        "summary": "IEEE Spectrum ’s biomedical coverage this year spanned a wide range of technologies, all designed to help keep us healthy. In some stories, we explored the devices that can help people in daily life. Others dug into novel treatments that may deliver benefits more quickly and easily, or the testing that could make many…",
+        "full_abstract": "IEEE Spectrum ’s biomedical coverage this year spanned a wide range of technologies, all designed to help keep us healthy. In some stories, we explored the devices that can help people in daily life. Others dug into novel treatments that may deliver benefits more quickly and easily, or the testing that could make many more developments possible. 2027 is sure to see many exciting new stories in biomedical engineering, and many of them may follow from what we’ve covered this year. So read on to revisit 2026’s top articles, and keep an eye out for what’s next. 1. Cortisol Could Be the Next Frontier for Wearables Adaptyx Biosciences You’ve probably seen someone wearing a continuous glucose monitor, or even used one yourself. A new company is developing a device that similarly tracks a hormone in the body, but instead of glucose, it measures cortisol. Freelance contributor Elie Dolgin reported in July on proof-of-concept study results presented by Adaptyx Biosciences. The company’s matchbook-sized patch contains DNA sensors that track levels of the stress hormone in fluid just beneath the skin. And it’s not just tracking cortisol levels: Other startups are working to measure a host of…",
+        "authors": "Gwendolyn Rak",
+        "source": "IEEE Spectrum · Biomedical",
+        "published": "2026-12-22",
+        "url": "https://spectrum.ieee.org/top-biomedical-news-2026",
+        "image": "https://spectrum.ieee.org/media-library/illustration-of-a-doctor-surrounded-by-graphics-depicting-laboratory-analysis-digital-health-records-and-medication-planning.jpg?id=68958465&width=980",
+        "access": "free",
+        "open_access": false,
+        "tags": [
+          "BCI / Neurotech",
+          "Wearables"
+        ]
+      },
+      {
+        "id": "news-9854b3cbe0fd",
+        "category": "news",
+        "category_label": "Noticia BioTech",
+        "title": "Can Flashing Lights Slow Alzheimer’s? Only If You Start Early",
+        "summary": "Flashing lights and beeping tones may slow Alzheimer’s disease —but only if treatment starts early enough. That’s the upshot of the largest test yet of the idea that syncing brain activity to 40 hertz (Hz), or 40 cycles per second, can blunt the ravages of dementia. An hour a day of rhythmic light and sound, delivered…",
+        "full_abstract": "Flashing lights and beeping tones may slow Alzheimer’s disease —but only if treatment starts early enough. That’s the upshot of the largest test yet of the idea that syncing brain activity to 40 hertz (Hz), or 40 cycles per second, can blunt the ravages of dementia. An hour a day of rhythmic light and sound, delivered through a wearable device from Cognito Therapeutics , curbed cognitive decline in people still early in their illness, researchers reported Monday at the Clinical Trials on Alzheimer’s Disease conference in Boston. The benefits were biggest among those who stuck with the sessions on most days. In that group, the loss of everyday skills slowed by more than 80 percent on one standard measure, and on another, thinking ability held steady. Among people with more advanced disease, however, the 40-Hz strobe-and-sound therapy offered little benefit. And across the trial population as a whole the difference between the treatment and sham groups was not statistically significant. The data weren’t strong enough to rule out chance as an explanation. To some leading Alzheimer’s researchers, that’s the only result that matters. “It’s simply negative,” says Paul Aisen , a…",
+        "authors": "Elie Dolgin",
+        "source": "IEEE Spectrum · Biomedical",
+        "published": "2026-11-17",
+        "url": "https://spectrum.ieee.org/40-hz-therapy-alzheimers",
+        "image": "https://spectrum.ieee.org/media-library/a-senior-man-and-woman-sit-on-a-couch-the-woman-holds-a-remote-while-wearing-a-headset-that-includes-over-the-ear-headphones-an.jpg?id=68562342&width=980",
+        "access": "free",
+        "open_access": false,
+        "tags": [
+          "Ingeniería Biomédica"
+        ]
+      },
       {
         "id": "arxiv-1d98d81b89d9",
         "category": "paper",

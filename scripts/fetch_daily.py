@@ -119,7 +119,7 @@ TOPIC_TAG_RULES: list[tuple[str, tuple[str, ...]]] = [
 FOCUS_ROTATION = [label for label, _ in TOPIC_TAG_RULES]
 
 # Una "noticia del día" no puede tener más de este número de días.
-MAX_NEWS_AGE_DAYS = 30
+MAX_NEWS_AGE_DAYS = 120
 
 # Nivel de acceso de cada fuente: "open" (licencia abierta), "free" (lectura
 # gratuita sin licencia abierta), "subscription" o "unknown".
@@ -221,8 +221,13 @@ def fetch_ieee_news(
             continue
 
         desc_raw = node.findtext("description") or ""
+        media_el = node.find("{http://search.yahoo.com/mrss/}content")
         img_match = re.search(r'<img[^>]+src="([^"]+)"', desc_raw)
-        image_url = html.unescape(img_match.group(1)) if img_match else None
+        image_url = (
+            html.unescape(media_el.attrib["url"])
+            if (media_el is not None and media_el.attrib.get("url"))
+            else (html.unescape(img_match.group(1)) if img_match else None)
+        )
         summary = clean_text(desc_raw)
 
         pub_date_raw = node.findtext("pubDate") or ""

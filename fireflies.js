@@ -1,12 +1,11 @@
 /*!
- * BioPulse — Bioluminescent Fireflies & Multi-Layer Botanical Parallax.
+ * BioPulse — Hero-Scoped Bioluminescent Fireflies & 4-Layer Botanical Parallax.
  *
- * 1. Ambient drifting fireflies gently attracted to the cursor.
- * 2. Cursor-following luminous sparks & softly falling bioluminescent motes.
- * 3. Smooth damped pointer + scroll parallax across the 3 separated botanical
- *    hero layers (sky, moss, foreground bio-flora) and the closing garden.
- *
- * Respects prefers-reduced-motion and pauses automatically when tab is hidden.
+ * - Fireflies and cursor sparkles are strictly contained inside the Hero (#top)
+ *   so the reading/archive section below stays calm and unobstructed.
+ * - Drives smooth damped pointer + scroll parallax across all 4 separated hero
+ *   layers (sky, midground moss, left flora, right flora) + closing CTA garden.
+ * - Respects prefers-reduced-motion and pauses when tab or Hero is off-screen.
  */
 (() => {
   'use strict';
@@ -16,10 +15,12 @@
   const isCoarsePointer =
     window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
+  const heroEl = document.getElementById('top');
   const canvas = document.getElementById('firefly-canvas');
   const layerSky = document.getElementById('hero-layer-sky');
   const layerMoss = document.getElementById('hero-layer-moss');
-  const layerFlora = document.getElementById('hero-layer-flora');
+  const layerFloraLeft = document.getElementById('hero-layer-flora-left');
+  const layerFloraRight = document.getElementById('hero-layer-flora');
   const ctaGarden = document.getElementById('cta-garden-wrap');
 
   if (reducedMotion) {
@@ -31,13 +32,13 @@
      Multi-layer parallax state (damped pointer + scroll)
      ───────────────────────────────────────────────────────── */
   const pointer = {
-    x: window.innerWidth * 0.5,
-    y: window.innerHeight * 0.35,
+    x: 0,
+    y: 0,
     nx: 0,
     ny: 0,
     tx: 0,
     ty: 0,
-    active: false,
+    inHero: false,
     lastSpawnX: -999,
     lastSpawnY: -999,
   };
@@ -52,23 +53,30 @@
 
     if (layerSky) {
       const sy = Math.min(scrollY * 0.06, 65);
-      const px = pointer.nx * -8 * pScale;
-      const py = pointer.ny * -5 * pScale;
+      const px = pointer.nx * -7 * pScale;
+      const py = pointer.ny * -4 * pScale;
       layerSky.style.transform = `translate3d(${px.toFixed(2)}px, ${(sy + py).toFixed(2)}px, 0) scale(1.03)`;
     }
 
     if (layerMoss) {
-      const sy = Math.min(scrollY * 0.15, 110);
-      const px = pointer.nx * -15 * pScale;
-      const py = pointer.ny * -8 * pScale;
+      const sy = Math.min(scrollY * 0.14, 105);
+      const px = pointer.nx * -14 * pScale;
+      const py = pointer.ny * -7 * pScale;
       layerMoss.style.transform = `translate3d(${px.toFixed(2)}px, ${(sy + py).toFixed(2)}px, 0) scale(1.04)`;
     }
 
-    if (layerFlora) {
-      const sy = Math.min(scrollY * 0.25, 155);
-      const px = pointer.nx * -24 * pScale;
+    if (layerFloraLeft) {
+      const sy = Math.min(scrollY * 0.22, 145);
+      const px = pointer.nx * -21 * pScale;
+      const py = pointer.ny * -10 * pScale;
+      layerFloraLeft.style.transform = `translate3d(${px.toFixed(2)}px, ${(sy + py).toFixed(2)}px, 0) scale(1.04)`;
+    }
+
+    if (layerFloraRight) {
+      const sy = Math.min(scrollY * 0.26, 160);
+      const px = pointer.nx * -25 * pScale;
       const py = pointer.ny * -12 * pScale;
-      layerFlora.style.transform = `translate3d(${px.toFixed(2)}px, ${(sy + py).toFixed(2)}px, 0) scale(1.04)`;
+      layerFloraRight.style.transform = `translate3d(${px.toFixed(2)}px, ${(sy + py).toFixed(2)}px, 0) scale(1.04)`;
     }
 
     if (ctaGarden) {
@@ -83,14 +91,14 @@
   }
 
   /* ─────────────────────────────────────────────────────────
-     Bioluminescent Firefly Particle System
+     Hero-Scoped Bioluminescent Fireflies
      ───────────────────────────────────────────────────────── */
-  if (!canvas) {
-    function parallaxOnlyLoop() {
+  if (!canvas || !heroEl) {
+    function parallaxOnly() {
       updateParallax();
-      requestAnimationFrame(parallaxOnlyLoop);
+      requestAnimationFrame(parallaxOnly);
     }
-    requestAnimationFrame(parallaxOnlyLoop);
+    requestAnimationFrame(parallaxOnly);
     return;
   }
 
@@ -99,7 +107,6 @@
   let height = 0;
   let dpr = 1;
 
-  // Palette pulled directly from the nocturnal Bio-Tech botanical scene
   const PALETTE = [
     { core: '255, 245, 214', glow: '242, 198, 109' }, // warm marigold firefly
     { core: '245, 255, 238', glow: '166, 224, 158' }, // pale moss bioluminescence
@@ -108,11 +115,11 @@
 
   const ambientFlies = [];
   const trailSparks = [];
-  const MAX_SPARKS = isCoarsePointer ? 34 : 64;
+  const MAX_SPARKS = isCoarsePointer ? 28 : 54;
 
   function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
+    width = heroEl.offsetWidth || window.innerWidth;
+    height = heroEl.offsetHeight || window.innerHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
@@ -123,31 +130,30 @@
 
   function createAmbientFly(randomY = true) {
     const palette = PALETTE[Math.random() < 0.58 ? 0 : Math.random() < 0.72 ? 1 : 2];
-    // Favor the lower/side botanical zones while letting some drift through the sky
-    const edgeBias = Math.random() < 0.6;
+    const edgeBias = Math.random() < 0.62;
     let x = Math.random() * width;
     if (edgeBias) {
       x = Math.random() < 0.5 ? Math.random() * width * 0.34 : width * (0.66 + Math.random() * 0.34);
     }
-    const y = randomY ? Math.random() * height : height + 10;
+    const y = randomY ? Math.random() * height * 0.92 : height - 10;
     return {
       x,
       y,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: -0.08 - Math.random() * 0.22,
-      radius: 1.15 + Math.random() * 1.45,
+      vx: (Math.random() - 0.5) * 0.26,
+      vy: -0.08 - Math.random() * 0.2,
+      radius: 1.1 + Math.random() * 1.4,
       phase: Math.random() * Math.PI * 2,
       pulseSpeed: 0.015 + Math.random() * 0.022,
       wanderPhase: Math.random() * Math.PI * 2,
       wanderSpeed: 0.008 + Math.random() * 0.014,
-      maxAlpha: 0.42 + Math.random() * 0.44,
+      maxAlpha: 0.38 + Math.random() * 0.42,
       palette,
     };
   }
 
   function seedAmbient() {
     ambientFlies.length = 0;
-    const count = isCoarsePointer ? 13 : 24;
+    const count = isCoarsePointer ? 12 : 22;
     for (let i = 0; i < count; i++) {
       ambientFlies.push(createAmbientFly(true));
     }
@@ -160,7 +166,7 @@
     const palette = PALETTE[Math.random() < 0.62 ? 0 : Math.random() < 0.7 ? 1 : 2];
     const falling = !burst && Math.random() < 0.58;
     const angle = Math.random() * Math.PI * 2;
-    const speed = burst ? 0.55 + Math.random() * 1.15 : 0.18 + Math.random() * 0.45;
+    const speed = burst ? 0.55 + Math.random() * 1.1 : 0.18 + Math.random() * 0.42;
 
     trailSparks.push({
       x: x + (Math.random() - 0.5) * 10,
@@ -169,13 +175,13 @@
       vy: burst
         ? Math.sin(angle) * speed - 0.25
         : falling
-          ? 0.25 + Math.random() * 0.55  // softly falling sparkles
-          : -0.22 - Math.random() * 0.42, // gently rising firefly motes
+          ? 0.24 + Math.random() * 0.52
+          : -0.22 - Math.random() * 0.4,
       gravity: falling ? 0.014 : -0.004,
       drag: 0.985,
-      radius: burst ? 1.3 + Math.random() * 1.5 : 0.95 + Math.random() * 1.35,
+      radius: burst ? 1.25 + Math.random() * 1.4 : 0.95 + Math.random() * 1.3,
       life: 1,
-      decay: burst ? 0.014 + Math.random() * 0.01 : 0.011 + Math.random() * 0.012,
+      decay: burst ? 0.015 + Math.random() * 0.01 : 0.012 + Math.random() * 0.012,
       twinkle: Math.random() * Math.PI * 2,
       palette,
     });
@@ -183,10 +189,15 @@
 
   function drawFirefly(x, y, r, alpha, palette) {
     if (alpha <= 0.01) return;
-    const glowR = r * 5.8;
+    // Soft vertical fade near the very bottom of the Hero so fireflies dissolve cleanly before the cards begin
+    const bottomFade = y > height - 90 ? Math.max(0, (height - y) / 90) : 1;
+    const finalAlpha = alpha * bottomFade;
+    if (finalAlpha <= 0.01) return;
+
+    const glowR = r * 5.6;
     const grad = ctx.createRadialGradient(x, y, 0, x, y, glowR);
-    grad.addColorStop(0, `rgba(${palette.core}, ${Math.min(1, alpha * 0.95).toFixed(3)})`);
-    grad.addColorStop(0.28, `rgba(${palette.glow}, ${(alpha * 0.48).toFixed(3)})`);
+    grad.addColorStop(0, `rgba(${palette.core}, ${Math.min(1, finalAlpha * 0.95).toFixed(3)})`);
+    grad.addColorStop(0.28, `rgba(${palette.glow}, ${(finalAlpha * 0.46).toFixed(3)})`);
     grad.addColorStop(1, `rgba(${palette.glow}, 0)`);
 
     ctx.fillStyle = grad;
@@ -194,8 +205,7 @@
     ctx.arc(x, y, glowR, 0, Math.PI * 2);
     ctx.fill();
 
-    // Pinpoint crisp core
-    ctx.fillStyle = `rgba(${palette.core}, ${Math.min(1, alpha * 1.05).toFixed(3)})`;
+    ctx.fillStyle = `rgba(${palette.core}, ${Math.min(1, finalAlpha * 1.05).toFixed(3)})`;
     ctx.beginPath();
     ctx.arc(x, y, r * 0.72, 0, Math.PI * 2);
     ctx.fill();
@@ -208,10 +218,16 @@
     if (!running) return;
     updateParallax();
 
+    // Skip firefly drawing completely once Hero is scrolled off-screen
+    const heroRect = heroEl.getBoundingClientRect();
+    if (heroRect.bottom <= 0) {
+      rafId = requestAnimationFrame(frame);
+      return;
+    }
+
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = 'lighter';
 
-    // 1. Ambient fireflies
     for (let i = 0; i < ambientFlies.length; i++) {
       const f = ambientFlies[i];
       f.phase += f.pulseSpeed;
@@ -220,8 +236,7 @@
       f.vx += Math.cos(f.wanderPhase) * 0.012;
       f.vy += Math.sin(f.wanderPhase * 0.8) * 0.008;
 
-      // Gentle curiosity attraction toward active cursor
-      if (pointer.active && !isCoarsePointer) {
+      if (pointer.inHero && !isCoarsePointer) {
         const dx = pointer.x - f.x;
         const dy = pointer.y - f.y;
         const dist = Math.hypot(dx, dy);
@@ -232,27 +247,24 @@
         }
       }
 
-      // Soft speed limit
       f.vx *= 0.975;
       f.vy *= 0.975;
       f.x += f.vx;
       f.y += f.vy - 0.05;
 
-      // Wrap gracefully around viewport edges
-      if (f.y < -20) {
-        f.y = height + 16;
+      if (f.y < -16) {
+        f.y = height - 8;
         f.x = Math.random() * width;
-      } else if (f.y > height + 24) {
-        f.y = -14;
+      } else if (f.y > height + 16) {
+        f.y = 12;
       }
-      if (f.x < -20) f.x = width + 16;
-      if (f.x > width + 20) f.x = -16;
+      if (f.x < -16) f.x = width + 12;
+      if (f.x > width + 16) f.x = -12;
 
       const pulse = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(f.phase));
       drawFirefly(f.x, f.y, f.radius, f.maxAlpha * pulse, f.palette);
     }
 
-    // 2. Cursor trail fireflies & falling sparkles
     for (let i = trailSparks.length - 1; i >= 0; i--) {
       const s = trailSparks[i];
       s.twinkle += 0.16;
@@ -263,13 +275,13 @@
       s.y += s.vy;
       s.life -= s.decay;
 
-      if (s.life <= 0) {
+      if (s.life <= 0 || s.y > height + 12) {
         trailSparks.splice(i, 1);
         continue;
       }
 
       const flicker = 0.65 + 0.35 * Math.sin(s.twinkle);
-      const alpha = s.life * s.life * 0.85 * flicker;
+      const alpha = s.life * s.life * 0.84 * flicker;
       drawFirefly(s.x, s.y, s.radius * (0.55 + s.life * 0.45), alpha, s.palette);
     }
 
@@ -277,40 +289,54 @@
     rafId = requestAnimationFrame(frame);
   }
 
-  /* ─────────────────────────────────────────────────────────
-     Pointer & Lifecycle Listeners
-     ───────────────────────────────────────────────────────── */
-  function onPointerMove(e) {
-    pointer.x = e.clientX;
-    pointer.y = e.clientY;
-    pointer.active = true;
-    pointer.tx = (e.clientX / Math.max(width, 1) - 0.5) * 2;
-    pointer.ty = (e.clientY / Math.max(height, 1) - 0.5) * 2;
+  function toHeroCoords(e) {
+    const rect = heroEl.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const inside = x >= 0 && x <= rect.width && y >= 0 && y <= rect.height;
+    return { x, y, inside, w: rect.width, h: rect.height };
+  }
 
-    const dist = Math.hypot(e.clientX - pointer.lastSpawnX, e.clientY - pointer.lastSpawnY);
+  function onPointerMove(e) {
+    const pt = toHeroCoords(e);
+    pointer.inHero = pt.inside;
+    if (!pt.inside) {
+      pointer.tx = 0;
+      pointer.ty = 0;
+      return;
+    }
+
+    pointer.x = pt.x;
+    pointer.y = pt.y;
+    pointer.tx = (pt.x / Math.max(pt.w, 1) - 0.5) * 2;
+    pointer.ty = (pt.y / Math.max(pt.h, 1) - 0.5) * 2;
+
+    const dist = Math.hypot(pt.x - pointer.lastSpawnX, pt.y - pointer.lastSpawnY);
     const step = isCoarsePointer ? 22 : 13;
     if (dist >= step) {
-      pointer.lastSpawnX = e.clientX;
-      pointer.lastSpawnY = e.clientY;
-      spawnSpark(e.clientX, e.clientY, false);
+      pointer.lastSpawnX = pt.x;
+      pointer.lastSpawnY = pt.y;
+      spawnSpark(pt.x, pt.y, false);
       if (dist > step * 2.5) {
-        spawnSpark(e.clientX, e.clientY, false);
+        spawnSpark(pt.x, pt.y, false);
       }
     }
   }
 
   function onPointerDown(e) {
-    pointer.x = e.clientX;
-    pointer.y = e.clientY;
-    pointer.active = true;
+    const pt = toHeroCoords(e);
+    if (!pt.inside) return;
+    pointer.x = pt.x;
+    pointer.y = pt.y;
+    pointer.inHero = true;
     const count = isCoarsePointer ? 4 : 6;
     for (let i = 0; i < count; i++) {
-      spawnSpark(e.clientX, e.clientY, true);
+      spawnSpark(pt.x, pt.y, true);
     }
   }
 
   function onPointerLeave() {
-    pointer.active = false;
+    pointer.inHero = false;
     pointer.tx = 0;
     pointer.ty = 0;
   }

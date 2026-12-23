@@ -2,9 +2,9 @@
   "meta": {
     "project": "BioPulse Diario",
     "subtitle": "Bitácora diaria de bioelectrónica, ingeniería biomédica, tesis y lecturas para entrar en BioTech",
-    "last_updated_utc": "2026-12-23T00:25:43+00:00",
+    "last_updated_utc": "2026-12-23T02:21:56+00:00",
     "total_editions": 5,
-    "total_items": 43,
+    "total_items": 51,
     "latest_date": "2026-12-22"
   },
   "curriculum": [
@@ -245,13 +245,50 @@
       "generated_at_utc": "2026-12-22T14:10:47+00:00",
       "focus_topic": "Microfluídica",
       "counts": {
-        "total": 8,
-        "news": 0,
+        "total": 10,
+        "news": 2,
         "paper": 5,
         "thesis": 2,
         "starter": 1
       },
       "items": [
+        {
+          "id": "news-f035aaee199a",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "The Top 5 Biomedical Stories of 2026",
+          "summary": "IEEE Spectrum ’s biomedical coverage this year spanned a wide range of technologies, all designed to help keep us healthy. In some stories, we explored the devices that can help people in daily life. Others dug into novel treatments that may deliver benefits more quickly and easily, or the testing that could make many…",
+          "full_abstract": "IEEE Spectrum ’s biomedical coverage this year spanned a wide range of technologies, all designed to help keep us healthy. In some stories, we explored the devices that can help people in daily life. Others dug into novel treatments that may deliver benefits more quickly and easily, or the testing that could make many more developments possible. 2027 is sure to see many exciting new stories in biomedical engineering, and many of them may follow from what we’ve covered this year. So read on to revisit 2026’s top articles, and keep an eye out for what’s next. 1. Cortisol Could Be the Next Frontier for Wearables Adaptyx Biosciences You’ve probably seen someone wearing a continuous glucose monitor, or even used one yourself. A new company is developing a device that similarly tracks a hormone in the body, but instead of glucose, it measures cortisol. Freelance contributor Elie Dolgin reported in July on proof-of-concept study results presented by Adaptyx Biosciences. The company’s matchbook-sized patch contains DNA sensors that track levels of the stress hormone in fluid just beneath the skin. And it’s not just tracking cortisol levels: Other startups are working to measure a host of…",
+          "authors": "Gwendolyn Rak",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-12-22",
+          "url": "https://spectrum.ieee.org/top-biomedical-news-2026",
+          "image": "https://spectrum.ieee.org/media-library/illustration-of-a-doctor-surrounded-by-graphics-depicting-laboratory-analysis-digital-health-records-and-medication-planning.jpg?id=68958465&width=980",
+          "access": "free",
+          "open_access": false,
+          "tags": [
+            "BCI / Neurotech",
+            "Wearables"
+          ]
+        },
+        {
+          "id": "news-9854b3cbe0fd",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Can Flashing Lights Slow Alzheimer’s? Only If You Start Early",
+          "summary": "Flashing lights and beeping tones may slow Alzheimer’s disease —but only if treatment starts early enough. That’s the upshot of the largest test yet of the idea that syncing brain activity to 40 hertz (Hz), or 40 cycles per second, can blunt the ravages of dementia. An hour a day of rhythmic light and sound, delivered…",
+          "full_abstract": "Flashing lights and beeping tones may slow Alzheimer’s disease —but only if treatment starts early enough. That’s the upshot of the largest test yet of the idea that syncing brain activity to 40 hertz (Hz), or 40 cycles per second, can blunt the ravages of dementia. An hour a day of rhythmic light and sound, delivered through a wearable device from Cognito Therapeutics , curbed cognitive decline in people still early in their illness, researchers reported Monday at the Clinical Trials on Alzheimer’s Disease conference in Boston. The benefits were biggest among those who stuck with the sessions on most days. In that group, the loss of everyday skills slowed by more than 80 percent on one standard measure, and on another, thinking ability held steady. Among people with more advanced disease, however, the 40-Hz strobe-and-sound therapy offered little benefit. And across the trial population as a whole the difference between the treatment and sham groups was not statistically significant. The data weren’t strong enough to rule out chance as an explanation. To some leading Alzheimer’s researchers, that’s the only result that matters. “It’s simply negative,” says Paul Aisen , a…",
+          "authors": "Elie Dolgin",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-11-17",
+          "url": "https://spectrum.ieee.org/40-hz-therapy-alzheimers",
+          "image": "https://spectrum.ieee.org/media-library/a-senior-man-and-woman-sit-on-a-couch-the-woman-holds-a-remote-while-wearing-a-headset-that-includes-over-the-ear-headphones-an.jpg?id=68562342&width=980",
+          "access": "free",
+          "open_access": false,
+          "tags": [
+            "Ingeniería Biomédica"
+          ]
+        },
         {
           "id": "arxiv-1d98d81b89d9",
           "category": "paper",
@@ -648,13 +685,49 @@
       "generated_at_utc": "2026-12-21T19:20:06+00:00",
       "focus_topic": "BCI / Neurotech",
       "counts": {
-        "total": 8,
-        "news": 0,
+        "total": 10,
+        "news": 2,
         "paper": 5,
         "thesis": 2,
         "starter": 1
       },
       "items": [
+        {
+          "id": "news-5f4244f5edf2",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Can Robots Bring Stroke Surgery to Remote Hospitals?",
+          "summary": "I am practicing brain surgery on a patient lying 6 meters away, out of my sight and reach. I press a foot pedal, activating the controller in my hand, and carefully steer a thin flexible tube called a catheter up through the patient’s blood vessels. I head for what I believe to be the brain, tracking my progress on…",
+          "full_abstract": "I am practicing brain surgery on a patient lying 6 meters away, out of my sight and reach. I press a foot pedal, activating the controller in my hand, and carefully steer a thin flexible tube called a catheter up through the patient’s blood vessels. I head for what I believe to be the brain, tracking my progress on the live X-ray feed. As I imagine finding a blood clot, David Bell , the surgeon seated to my right, helpfully reminds me that every minute a stroke goes untreated, millions of brain cells suffocate, swell, and die . The patient under the X-ray in Bell’s office is not flesh and blood, but a plastic container holding long branches of silicone tubing. The controller I hold comes from an Xbox. But the surgical robot is real. The Remedy N1 is designed for emergency operations, including thrombectomies , the standard brain operation for acute ischemic strokes caused by blood clots. Ischemia, a restriction of blood flow, is the most common cause of stroke. “We want it to feel a bit like a video game—a bit easy,” Bell says. “But we don’t want to dehumanize it as if there’s just another ‘game over.’ ” Bell, a clinician and former cardiac-surgery trainee from Australia…",
+          "authors": "Max G. Levy",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-11-16",
+          "url": "https://spectrum.ieee.org/telesurgery-stroke",
+          "image": "https://spectrum.ieee.org/media-library/remedy-robotics-n1-prototype-console-lower-left-sits-ready-to-guide-a-catheter-through-blood-vessels-using-a-ct-scan-overlai.jpg?id=68671534&width=980",
+          "access": "free",
+          "open_access": false,
+          "tags": [
+            "Ingeniería Biomédica"
+          ]
+        },
+        {
+          "id": "news-dac178daec58",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Implant Zaps Excess Sugar Directly From Blood",
+          "summary": "For all the technological advances in diabetes care, the basic approach to treatment remains much the same: Use drugs (such as GLP-1 therapies) or hormones (such as insulin) to change how the body handles sugar. But what if, instead of altering the body’s metabolism , doctors could remove excess sugar directly? That’s…",
+          "full_abstract": "For all the technological advances in diabetes care, the basic approach to treatment remains much the same: Use drugs (such as GLP-1 therapies) or hormones (such as insulin) to change how the body handles sugar. But what if, instead of altering the body’s metabolism , doctors could remove excess sugar directly? That’s the idea behind a wirelessly powered implant that harnesses electricity to drive a chemical reaction that converts glucose into a more easily excreted by-product, which the kidneys can flush out in urine. The implant is built around gold flakes dotted with platinum particles—the electrodes that drive the reaction—and packed into a porous graphite matrix. It’s “a paradigm shift in the biomedical use of electrocatalysis—from sensing glucose to actively regulating it,” says Salvatore Pullano , an electronics engineer at the Magna Græcia University of Catanzaro in Italy who was not involved in the study. The technology builds on a growing class of diabetes devices known as closed-loop systems or bionic pancreases . These typically pair a continuous glucose monitor (CGM) with an insulin pump and software that adjusts insulin delivery in response to changing blood sugar…",
+          "authors": "Elie Dolgin",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-11-08",
+          "url": "https://spectrum.ieee.org/type-2-diabetes-electroceutical-implant",
+          "image": "https://spectrum.ieee.org/media-library/scanning-electron-micrograph-of-choppy-spherical-structures-covered-in-platinum-particles.jpg?id=68613818&width=980",
+          "access": "free",
+          "open_access": false,
+          "tags": [
+            "Implantes & IC"
+          ]
+        },
         {
           "id": "arxiv-c27294a32f49",
           "category": "paper",
@@ -822,13 +895,50 @@
       "generated_at_utc": "2026-12-21T19:20:01+00:00",
       "focus_topic": "Wearables",
       "counts": {
-        "total": 8,
-        "news": 0,
+        "total": 10,
+        "news": 2,
         "paper": 5,
         "thesis": 2,
         "starter": 1
       },
       "items": [
+        {
+          "id": "news-d9f4efd793c6",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Brain Stimulation Device Aims to Treat Women’s Health Conditions",
+          "summary": "Most women report menstruation-related pain or mood changes, and for around one in five women, strong symptoms disrupt daily life. Standard treatment options tend to focus on hormonal regulation, pharmaceuticals for mood stabilization and pain relief, or in extreme cases, hysterectomy. But there may be another…",
+          "full_abstract": "Most women report menstruation-related pain or mood changes, and for around one in five women, strong symptoms disrupt daily life. Standard treatment options tend to focus on hormonal regulation, pharmaceuticals for mood stabilization and pain relief, or in extreme cases, hysterectomy. But there may be another treatment avenue to treat period-related pain and mood disorders: neurotechnology. London-based Samphire Neuroscience produces a headband for at-home brain stimulation, or neuromodulation, which applies a gentle electric current, often compared to a 9-volt battery, to target brain regions through the scalp. The technique, called transcranial direct current stimulation (tDCS), has been used for decades by some as a DIY treatment for various ailments, as well as for its alleged brain-boosting advantages. The Samphire device is already approved in the United Kingdom and European Union to treat menstrual pain and premenstrual syndrome (PMS). On 5 November, the company announced it can now be used in the same regions for managing mood symptoms of premenstrual dysphoric disorder ( PMDD ), specifically anxiety symptoms. PMDD is sometimes described as a more severe form of PMS…",
+          "authors": "Greg Uyeno",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-11-05",
+          "url": "https://spectrum.ieee.org/samphire-neuroscience-tdcs-pmdd-treatment",
+          "image": "https://spectrum.ieee.org/media-library/a-woman-monitoring-a-female-subject-who-is-wearing-an-electric-headband-device.jpg?id=68593311&width=980",
+          "access": "free",
+          "open_access": false,
+          "tags": [
+            "BCI / Neurotech",
+            "Implantes & IC"
+          ]
+        },
+        {
+          "id": "news-144251d98b54",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Mesh Woven Into Heart Tissue Harvests Energy From Motion",
+          "summary": "Medical implants like pacemakers and deep brain stimulators now rely on batteries that are bulky, stiff, and eventually need replacing. But what if these devices could be powered by the body itself? Researchers at the University of Massachusetts Amherst have now built an ultrathin, flexible mesh that can be integrated…",
+          "full_abstract": "Medical implants like pacemakers and deep brain stimulators now rely on batteries that are bulky, stiff, and eventually need replacing. But what if these devices could be powered by the body itself? Researchers at the University of Massachusetts Amherst have now built an ultrathin, flexible mesh that can be integrated into living tissue and generate energy from its motion. Implanting large, rigid components into the body triggers an immediate reaction from the immune system, known as the foreign body response. This causes widespread inflammation followed by the buildup of scar tissue, which ultimately seals the device off from the rest of the body. In an effort to increase the biocompatibility of their implants, biomedical engineers are experimenting with soft and flexible electronics that don’t elicit such a strong reaction. However, batteries remain a major bottleneck, because efforts to make them smaller and more flexible reduce power capacity. One promising alternative is to instead harvest energy from the body itself by capturing mechanical energy generated by the contraction of muscles, such as heartbeats, or the movement of fluids. Existing approaches have typically relied…",
+          "authors": "Edd Gent",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-10-29",
+          "url": "https://spectrum.ieee.org/medical-implant-energy-harvesting-mesh",
+          "image": "https://spectrum.ieee.org/media-library/colorful-blue-green-and-orange-image-of-flexible-gridded-square-of-material.jpg?id=68537482&width=980",
+          "access": "free",
+          "open_access": false,
+          "tags": [
+            "Implantes & IC"
+          ]
+        },
         {
           "id": "arxiv-67e66e4812ee",
           "category": "paper",
@@ -996,13 +1106,52 @@
       "generated_at_utc": "2026-12-21T19:19:58+00:00",
       "focus_topic": "Biosensores",
       "counts": {
-        "total": 8,
-        "news": 0,
+        "total": 10,
+        "news": 2,
         "paper": 5,
         "thesis": 2,
         "starter": 1
       },
       "items": [
+        {
+          "id": "news-e958ba9a171a",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Under-Skin Implant Controls Prosthetic Arms",
+          "summary": "Two patients in Melbourne, Australia, recently became the first recipients of a novel type of implant for controlling prosthetic arms. The 2-by-10-centimeter device, produced by Phantom Neuro , wraps around the forearm underneath the skin, where it measures electrical signals in muscles, a process called…",
+          "full_abstract": "Two patients in Melbourne, Australia, recently became the first recipients of a novel type of implant for controlling prosthetic arms. The 2-by-10-centimeter device, produced by Phantom Neuro , wraps around the forearm underneath the skin, where it measures electrical signals in muscles, a process called electromyography (EMG). That signal is then processed and translated into robotic commands for third-party prostheses. Options to control powered prosthetic devices that are currently available or in development look for signals from the brain , peripheral nerves , or muscles. Some methods also use a form of EMG, but inject probes deep into muscle. Surgeries to implant brain-based sensors can be even more invasive. Non-invasive approaches are commonly used, but often have their own drawbacks in reliability, comfort, or convenience. “The goal with this tech is to give amazing control, but with outpatient [care] more like a cosmetic procedure than brain surgery,” says Connor Glass , founder and CEO of Phantom Neuro , which is based in Austin, Texas. He describes the surgery as creating a pocket under the skin, comparable to common cosmetic implant procedures. Removal, when needed…",
+          "authors": "Greg Uyeno",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-10-20",
+          "url": "https://spectrum.ieee.org/phantom-neuro-prosthetic-arm-implant",
+          "image": "https://spectrum.ieee.org/media-library/a-man-with-a-prosthetic-arm-resting-his-hand-on-a-wooden-table.jpg?id=68433845&width=980",
+          "access": "free",
+          "open_access": false,
+          "tags": [
+            "Implantes & IC",
+            "Bioseñales & IA",
+            "BCI / Neurotech"
+          ]
+        },
+        {
+          "id": "news-cc6f0df1fb3f",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "World’s First Fully Implanted Cochlear Implant Reaches Patients",
+          "summary": "Cochlear implants have transformed the lives of hundreds of thousands of people around the world by restoring lost hearing. But externally worn sound processors outside the ear have long been a source of friction, limiting daily activities and exposing users to stigma. A new, fully implanted cochlear implant from…",
+          "full_abstract": "Cochlear implants have transformed the lives of hundreds of thousands of people around the world by restoring lost hearing. But externally worn sound processors outside the ear have long been a source of friction, limiting daily activities and exposing users to stigma. A new, fully implanted cochlear implant from Austrian company Med-El now offers the prospect of round-the-clock hearing without any visible sign. Since the 1980s, cochlear implants have been used to bypass damaged parts of the ear in people with severe-to-profound hearing loss. Conventional devices feature an external unit worn on the back of the ear that houses a microphone, sound processor, and battery. This unit converts incoming sounds into electrical signals that are transmitted wirelessly through the scalp to an electrode array in the cochlea —a spiral shaped structure in the inner ear that converts sound waves into neural signals. Med-El CEO Ingeborg Hochmair , who developed one of the first multichannel cochlear implants in the 1970s in collaboration with her husband Erwin, says the ambition to create a fully implantable device dates back to the 1970s, but was held back by microphone and battery technology…",
+          "authors": "Edd Gent",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-09-30",
+          "url": "https://spectrum.ieee.org/fully-implantable-cochlear-implant",
+          "image": "https://spectrum.ieee.org/media-library/schematic-illustration-of-a-fully-internal-cochlear-implant.jpg?id=67959917&width=980",
+          "access": "free",
+          "open_access": false,
+          "tags": [
+            "Implantes & IC",
+            "BCI / Neurotech"
+          ]
+        },
         {
           "id": "arxiv-5737a86391ed",
           "category": "paper",

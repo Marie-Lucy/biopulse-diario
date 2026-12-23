@@ -622,17 +622,22 @@
     let remaining = filtered;
 
     if (isUnfilteredFullEdition) {
-      const lead = filtered.find((i) => i.category === 'news') || filtered[0];
+      const lead =
+        filtered.find((i) => i.category === 'news' && i.image && !/illustration/i.test(i.image)) ||
+        filtered.find((i) => i.category === 'news' && i.image) ||
+        filtered.find((i) => i.image) ||
+        filtered.find((i) => i.category === 'news') ||
+        filtered[0];
       const thesisPick = filtered.find((i) => i.category === 'thesis');
       const starterPick = filtered.find((i) => i.category === 'starter');
       const usedIds = new Set([lead?.id, thesisPick?.id, starterPick?.id].filter(Boolean));
       remaining = filtered.filter((i) => !usedIds.has(i.id));
 
-      // Cover: the news photo when there is one, otherwise an illustration of
-      // the item's topic (assets/topics/), and the hero art as a last resort.
-      const topicSrc = topicArt(lead, currentEdition?.focus_topic);
-      const chain = [lead.image ? safeUrl(lead.image) : null, topicSrc, LOCAL_ART].filter(Boolean);
-      const mediaBlock = `<div class="lead-card__media${lead.image ? '' : ' is-fallback'}" data-fallbacks="${esc(chain.slice(1).join('|'))}"><img src="${esc(chain[0])}" alt="${lead.image ? esc(lead.title) : ''}" loading="lazy" /></div>`;
+      // Portada: usa siempre fotografía periodística real del artículo (sin vectores genéricos).
+      const leadImgUrl = lead?.image ? safeUrl(lead.image) : null;
+      const mediaBlock = leadImgUrl && leadImgUrl !== '#'
+        ? `<div class="lead-card__media"><img src="${esc(leadImgUrl)}" alt="${esc(lead.title)}" loading="lazy" /></div>`
+        : '';
 
       html += `
         <section class="featured-grid" aria-label="Destacados del día">
@@ -914,36 +919,11 @@
     fresh.forEach((el) => revealObserver.observe(el));
   }
 
-  const LOCAL_ART = './assets/hero-biotech.webp';
-  const TOPIC_ART = {
-    'BCI / Neurotech': 'bci',
-    Biosensores: 'biosensores',
-    Wearables: 'wearables',
-    'Implantes & IC': 'implantes',
-    'Bioseñales & IA': 'biosenales',
-    Microfluídica: 'microfluidica',
-    Bioelectrónica: 'bioelectronica',
-  };
-
-  function topicArt(item, focus) {
-    const tag = (item.tags || []).find((t) => TOPIC_ART[t]) || (TOPIC_ART[focus] ? focus : null);
-    return tag ? `./assets/topics/${TOPIC_ART[tag]}.svg` : null;
-  }
-
   function guardImages() {
     els.appRoot.querySelectorAll('.lead-card__media img').forEach((img) => {
       const media = img.closest('.lead-card__media');
       const fail = () => {
-        const queue = (media?.dataset.fallbacks || '').split('|').filter(Boolean);
-        const next = queue.shift();
-        if (!media || !next) {
-          media?.classList.add('is-broken');
-          return;
-        }
-        media.dataset.fallbacks = queue.join('|');
-        media.classList.add('is-fallback');
-        img.alt = '';
-        img.src = next;
+        media?.classList.add('is-broken');
       };
       img.addEventListener('error', fail);
       if (img.complete && img.naturalWidth === 0) fail();

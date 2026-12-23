@@ -20,9 +20,6 @@
     <span class="ambient__blob ambient__blob--amber"></span>
   </div>
 
-  <!-- Luciérnagas ambientales y estela interactiva del cursor -->
-  <canvas id="firefly-canvas" class="firefly-canvas" aria-hidden="true"></canvas>
-
   <!-- 1. Navbar fija, transparente al inicio -->
   <header id="navbar" class="navbar">
     <div class="container navbar__inner">
@@ -54,7 +51,7 @@
     </div>
   </header>
 
-  <!-- 2. Hero con diorama botánico nocturno en 3 capas paralaje -->
+  <!-- 2. Hero con diorama botánico nocturno en 4 capas paralaje + luciérnagas limitadas al inicio -->
   <section id="top" class="hero">
     <div class="hero__diorama" aria-hidden="true">
       <div id="hero-layer-sky" class="hero__layer hero__layer--sky">
@@ -63,10 +60,14 @@
       <div id="hero-layer-moss" class="hero__layer hero__layer--moss">
         <img src="./assets/scene-moss.webp" alt="" width="1024" height="576" decoding="async" fetchpriority="high" />
       </div>
+      <div id="hero-layer-flora-left" class="hero__layer hero__layer--flora-left">
+        <img src="./assets/scene-flora-left.webp" alt="" width="1024" height="576" decoding="async" fetchpriority="high" />
+      </div>
       <div id="hero-layer-flora" class="hero__layer hero__layer--flora">
         <img src="./assets/scene-flora.webp" alt="" width="1024" height="576" decoding="async" fetchpriority="high" />
       </div>
     </div>
+    <canvas id="firefly-canvas" class="firefly-canvas" aria-hidden="true"></canvas>
     <div class="hero__glow" aria-hidden="true"></div>
 
     <div class="container hero__inner">

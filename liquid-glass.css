@@ -45,13 +45,12 @@
   --glass-modal-tint: rgba(6, 9, 8, 0.55);
   --glass-scrim: rgba(0, 0, 0, 0.55);
 
-  /* Page + ambient mesh, taken from the hero's botanical palette:
-     moss green, petrol teal and a warm firefly amber. */
+  /* Page + restrained ambient mesh for subtle glass refraction without washing out reading content */
   --glass-page-bg: #030504;
-  --mesh-moss: rgba(96, 156, 104, 0.26);
-  --mesh-teal: rgba(52, 140, 146, 0.22);
-  --mesh-amber: rgba(214, 150, 78, 0.13);
-  --mesh-corner: rgba(60, 110, 96, 0.22);
+  --mesh-moss: rgba(82, 138, 92, 0.14);
+  --mesh-teal: rgba(46, 124, 130, 0.12);
+  --mesh-amber: rgba(196, 138, 72, 0.07);
+  --mesh-corner: rgba(50, 96, 84, 0.12);
 }
 
 /* ─────────────────────────────────────────────────────────
@@ -1116,18 +1115,21 @@ body.liquid-glass-backdrop {
 }
 
 /* ─────────────────────────────────────────────────────────
-   Fireflies Canvas & 3-Layer Nocturnal Botanical Diorama
+   Fireflies Canvas (Hero-Scoped) & 4-Layer Botanical Diorama
    ───────────────────────────────────────────────────────── */
 .firefly-canvas {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 25;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
   pointer-events: none;
 }
 
 .hero {
   position: relative;
   min-height: min(94vh, 860px);
+  overflow: hidden;
 }
 
 .hero__diorama {
@@ -1185,8 +1187,18 @@ body.liquid-glass-backdrop {
   animation: moss-breathe 14s ease-in-out infinite alternate;
 }
 
-.hero__layer--flora {
+.hero__layer--flora-left {
   z-index: 3;
+}
+
+.hero__layer--flora-left img {
+  opacity: 0.96;
+  transform-origin: 18% 100%;
+  animation: flora-sway-left 12.5s ease-in-out infinite alternate;
+}
+
+.hero__layer--flora {
+  z-index: 4;
 }
 
 .hero__layer--flora img {
@@ -1200,7 +1212,7 @@ body.liquid-glass-backdrop {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: 5;
   background: radial-gradient(ellipse 56% 52% at 50% 42%, rgba(3, 5, 4, 0.58) 0%, rgba(3, 5, 4, 0.22) 60%, transparent 100%);
 }
 
@@ -1212,6 +1224,12 @@ body.liquid-glass-backdrop {
 @keyframes moss-breathe {
   from { transform: translateY(0) scale(1); }
   to { transform: translateY(-4px) scale(1.015); }
+}
+
+@keyframes flora-sway-left {
+  0% { transform: rotate(0.75deg) translateX(0px); }
+  50% { transform: rotate(-0.6deg) translateX(-3px); }
+  100% { transform: rotate(0.4deg) translateX(2px); }
 }
 
 @keyframes flora-sway {
@@ -1283,6 +1301,10 @@ body.liquid-glass-backdrop {
   }
   .hero__diorama::after {
     background: radial-gradient(ellipse 85% 65% at 50% 45%, rgba(3, 5, 4, 0.76) 0%, rgba(3, 5, 4, 0.44) 68%, rgba(3, 5, 4, 0.18) 100%);
+  }
+  .hero__layer--flora-left img {
+    object-position: 18% bottom;
+    opacity: 0.72;
   }
   .hero__layer--flora img {
     object-position: 82% bottom;
