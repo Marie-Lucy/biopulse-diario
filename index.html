@@ -11,15 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="liquid-glass.css" />
-  <script>
-    /* Set the theme before first paint so the glass never flashes the wrong one. */
-    (function () {
-      try {
-        var t = localStorage.getItem('biopulse_theme_v4');
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body class="liquid-glass-backdrop">
   <!-- Malla ambiental: lo que el vidrio refracta -->
@@ -55,9 +46,6 @@
         <button id="btn-open-saved" class="glass-pill-btn liquid-glass" data-glass type="button" aria-label="Abrir mi lista de lectura">
           <span>Mi lista</span>
           <span id="saved-count" class="count-chip">0</span>
-        </button>
-        <button id="btn-theme" class="glass-circle-btn liquid-glass" data-glass type="button" aria-label="Cambiar entre tema oscuro y claro">
-          <span id="theme-icon" aria-hidden="true">☀</span>
         </button>
       </div>
     </div>

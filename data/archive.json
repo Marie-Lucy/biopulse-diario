@@ -2,9 +2,9 @@
   "meta": {
     "project": "BioPulse Diario",
     "subtitle": "Bitácora diaria de bioelectrónica, ingeniería biomédica, tesis y lecturas para entrar en BioTech",
-    "last_updated_utc": "2026-12-22T14:10:47+00:00",
+    "last_updated_utc": "2026-12-23T00:25:43+00:00",
     "total_editions": 5,
-    "total_items": 55,
+    "total_items": 43,
     "latest_date": "2026-12-22"
   },
   "curriculum": [
@@ -12,8 +12,8 @@
       "id": "starter-bioelectronics-fundamentals",
       "track": "Fundamentos de Bioelectrónica",
       "level": "Inicial",
-      "title": "Organic Bioelectronics: Bridging Electronic Circuits and Biological Tissue",
-      "source": "Europe PMC · Revisión Open Access",
+      "title": "Organic Bioelectronics: Bridging the Signaling Gap between Biology and Technology",
+      "source": "Chemical Reviews · Revisión",
       "authors": "Simon, D. T., Gabrielsson, E. O., Tybrandt, K., & Berggren, M.",
       "year": 2016,
       "url": "https://doi.org/10.1021/acs.chemrev.6b00146",
@@ -23,49 +23,55 @@
         "PEDOT:PSS",
         "Electrónica Orgánica"
       ],
-      "reading_minutes": 18
+      "reading_minutes": 18,
+      "identifier": "DOI:10.1021/acs.chemrev.6b00146",
+      "access": "free"
     },
     {
       "id": "starter-biosignals-eeg-ecg",
       "track": "Procesamiento de Bioseñales",
       "level": "Inicial",
-      "title": "Introduction to Biomedical Signal Processing: ECG, EEG & EMG Acquisition",
-      "source": "MIT OpenCourseWare / PhysioNet",
-      "authors": "Moody, G. B., & Mark, R. G. (PhysioNet Resource)",
-      "year": 2023,
-      "url": "https://physionet.org/about/database/",
-      "summary": "Puerta de entrada práctica a bases de datos reales de electrocardiogramas (ECG), electroencefalogramas (EEG) y señales fisiológicas. Ideal para practicar filtrado de ruido de 50/60 Hz, detección de picos R y extracción de características en Python.",
+      "title": "PhysioBank, PhysioToolkit, and PhysioNet",
+      "source": "PhysioNet (MIT LCP) · Circulation",
+      "authors": "Goldberger, A. L., Amaral, L. A. N., Glass, L., Hausdorff, J. M., Ivanov, P. Ch., Mark, R. G., et al.",
+      "year": 2000,
+      "url": "https://physionet.org/",
+      "summary": "Repositorio abierto de bases de datos reales de ECG, EEG y otras señales fisiológicas, descrito en el artículo de Goldberger et al. (2000). Ideal para practicar filtrado de ruido de 50/60 Hz, detección de picos R y extracción de características en Python.",
       "tags": [
         "Bioseñales",
         "ECG",
         "EEG",
         "Python"
       ],
-      "reading_minutes": 12
+      "reading_minutes": 12,
+      "identifier": "DOI:10.1161/01.CIR.101.23.e215",
+      "access": "open"
     },
     {
       "id": "starter-wearable-biosensors",
       "track": "Biosensores & Wearables",
       "level": "Inicial",
-      "title": "Wearable Biosensors for Non-Invasive Healthcare Monitoring",
-      "source": "Nature Biotechnology · Review",
-      "authors": "Kim, J., Campbell, A. S., de Ávila, B. E., & Wang, J.",
+      "title": "Wearable biosensors for healthcare monitoring",
+      "source": "Nature Biotechnology · Revisión (manuscrito en PMC)",
+      "authors": "Kim, J., Campbell, A. S., de Ávila, B. E.-F., & Wang, J.",
       "year": 2019,
-      "url": "https://doi.org/10.1038/s41587-019-0045-y",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183422/",
       "summary": "Recorrido claro sobre sensores electroquímicos no invasivos capaces de medir glucosa, lactato y electrolitos en sudor, saliva o lágrimas. Detalla retos de calibración, bioensuciamiento y miniaturización de hardware.",
       "tags": [
         "Biosensores",
         "Wearables",
         "Electroquímica"
       ],
-      "reading_minutes": 15
+      "reading_minutes": 15,
+      "identifier": "DOI:10.1038/s41587-019-0045-y",
+      "access": "free"
     },
     {
       "id": "starter-neural-interfaces",
       "track": "Neurotecnología & BCI",
       "level": "Intermedio",
-      "title": "Brain–Computer Interfaces in Medicine: From Signal Acquisition to Decoding",
-      "source": "Europe PMC · Revisión Open Access",
+      "title": "Brain-Computer Interfaces in Medicine",
+      "source": "Mayo Clinic Proceedings · Revisión (PMC)",
       "authors": "Shih, J. J., Krusienski, D. J., & Wolpaw, J. R.",
       "year": 2012,
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3497935/",
@@ -75,66 +81,74 @@
         "Neurotecnología",
         "Electrofisiología"
       ],
-      "reading_minutes": 14
+      "reading_minutes": 14,
+      "identifier": "DOI:10.1016/j.mayocp.2011.12.008",
+      "access": "free"
     },
     {
       "id": "starter-biomedical-instrumentation",
       "track": "Hardware Biomédico",
       "level": "Inicial",
-      "title": "Analog Front-Ends for Biopotential Measurement: Instrumentation Amplifiers & Safety",
-      "source": "Open Textbook / Analog Devices Lab",
-      "authors": "Webster, J. G. — Referencia de Instrumentación Médica",
-      "year": 2022,
+      "title": "Vital Signs Monitoring: soluciones y notas técnicas de front-ends analógicos",
+      "source": "Analog Devices · Recursos técnicos",
+      "authors": "Analog Devices",
+      "year": 2024,
       "url": "https://www.analog.com/en/solutions/healthcare/vital-signs-monitoring.html",
-      "summary": "Cómo diseñar etapas analógicas seguras para captar microvoltios del cuerpo humano: amplificadores de instrumentación, rechazo en modo común (CMRR), circuito Driven Right Leg (DRL) y aislamiento galvánico para seguridad eléctrica del paciente.",
+      "summary": "Notas técnicas y diseños de referencia para captar microvoltios del cuerpo humano con seguridad: amplificadores de instrumentación, rechazo en modo común (CMRR), circuito Driven Right Leg (DRL) y aislamiento. Para la teoría completa, el texto clásico es Medical Instrumentation de J. G. Webster (Wiley).",
       "tags": [
         "Instrumentación",
         "AFE",
         "Seguridad Eléctrica"
       ],
-      "reading_minutes": 16
+      "reading_minutes": 16,
+      "identifier": "",
+      "access": "free"
     },
     {
       "id": "starter-microfluidics-lab-on-chip",
       "track": "Microfluídica & Diagnóstico",
       "level": "Intermedio",
-      "title": "Point-of-Care Diagnostics and Lab-on-a-Chip Systems",
-      "source": "Europe PMC · Revisión Open Access",
+      "title": "Point-of-Care Diagnostics for Global Health",
+      "source": "Annual Review of Biomedical Engineering · Revisión",
       "authors": "Yager, P., Domingo, G. J., & Gerdes, J.",
-      "year": 2020,
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7120029/",
+      "year": 2008,
+      "url": "https://doi.org/10.1146/annurev.bioeng.10.061807.160524",
       "summary": "Explica cómo miniaturizar análisis de laboratorio en chips microfluídicos de bajo costo para diagnóstico rápido en campo. Conecta física de fluidos a microescala, sensores ópticos/eléctricos y manufactura accesible.",
       "tags": [
         "Microfluídica",
         "Lab-on-a-Chip",
         "Diagnóstico"
       ],
-      "reading_minutes": 15
+      "reading_minutes": 15,
+      "identifier": "DOI:10.1146/annurev.bioeng.10.061807.160524",
+      "access": "subscription"
     },
     {
       "id": "starter-medical-device-regulation",
       "track": "De Prototipo a Dispositivo Médico",
       "level": "Inicial",
-      "title": "ISO 13485, IEC 60601 y Ruta Regulatoria para Dispositivos Biomédicos",
-      "source": "FDA Center for Devices and Radiological Health (CDRH)",
-      "authors": "FDA — Device Advice: Comprehensive Regulatory Assistance",
+      "title": "Device Advice: Comprehensive Regulatory Assistance",
+      "source": "FDA · Center for Devices and Radiological Health (CDRH)",
+      "authors": "U.S. Food and Drug Administration",
       "year": 2024,
       "url": "https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance",
-      "summary": "Lo que todo ingeniero que entra en BioTech debe conocer desde el día uno: clasificación de riesgo (Clase I, II, III), gestión de riesgos (ISO 14971), seguridad eléctrica médica (IEC 60601) y software como dispositivo médico (SaMD).",
+      "summary": "Guía oficial de la FDA para entender cómo se regula un dispositivo médico en EE. UU.: clasificación por riesgo (Clase I, II, III), vías de aprobación previa y software como dispositivo médico (SaMD). Complementa con las normas ISO 14971 (gestión de riesgos) e IEC 60601 (seguridad eléctrica), que la FDA reconoce pero no reproduce.",
       "tags": [
         "Regulación",
         "IEC 60601",
         "SaMD",
         "Carrera BioTech"
       ],
-      "reading_minutes": 10
+      "reading_minutes": 10,
+      "identifier": "",
+      "access": "free"
     },
     {
       "id": "starter-open-hardware-biomed",
       "track": "Proyectos Prácticos Open Source",
       "level": "Inicial",
-      "title": "OpenBCI & Backyard Brains: Cómo Construir tus Primeros Experimentos de Bioseñales",
-      "source": "Documentación Open Hardware",
+      "title": "Documentación de OpenBCI: primeros registros de EEG, EMG y ECG",
+      "source": "OpenBCI · Documentación de hardware abierto",
       "authors": "Comunidad OpenBCI",
       "year": 2024,
       "url": "https://docs.openbci.com/",
@@ -144,15 +158,17 @@
         "OpenBCI",
         "Proyectos Prácticos"
       ],
-      "reading_minutes": 12
+      "reading_minutes": 12,
+      "identifier": "",
+      "access": "open"
     },
     {
       "id": "starter-flexible-epidermal-electronics",
       "track": "Electrónica Epidérmica",
       "level": "Intermedio",
-      "title": "Epidermal Electronics: Ultrathin, Skin-Like Circuits for Continuous Monitoring",
-      "source": "Science / Northwestern Bioelectronics",
-      "authors": "Kim, D.-H., Lu, N., Ma, R., & Rogers, J. A.",
+      "title": "Epidermal Electronics",
+      "source": "Science · Artículo de investigación",
+      "authors": "Kim, D.-H., Lu, N., Ma, R., Kim, Y.-S., Kim, R.-H., Wang, S., et al. (Rogers, J. A.)",
       "year": 2011,
       "url": "https://doi.org/10.1126/science.1206157",
       "summary": "Artículo seminal que inauguró los parches electrónicos ultrafinos con propiedades mecánicas equivalentes a la epidermis humana. Imprescindible para comprender el futuro de los monitores neonatales y sensores adhesivos sin cables.",
@@ -161,128 +177,81 @@
         "Parches Inteligentes",
         "Bioelectrónica"
       ],
-      "reading_minutes": 14
+      "reading_minutes": 14,
+      "identifier": "DOI:10.1126/science.1206157",
+      "access": "subscription"
     },
     {
       "id": "starter-implantable-power-telemetry",
       "track": "Implantes & Telemetría",
       "level": "Avanzado",
-      "title": "Wireless Power Transfer and Telemetry for Biomedical Implants",
-      "source": "Europe PMC · Revisión Open Access",
+      "title": "Wireless Power Transfer Techniques for Implantable Medical Devices: A Review",
+      "source": "Sensors · Revisión de acceso abierto",
       "authors": "Khan, S. R., Pavuluri, S. K., Cummins, G., & Desmulliez, M. P. Y.",
       "year": 2020,
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7070941/",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7349694/",
       "summary": "Analiza cómo alimentar y comunicar implantes médicos sin cables (acoplamiento inductivo, ultrasonido, RF) respetando límites de calentamiento tisular (SAR) y eficiencia energética en marcapasos, implantes cocleares y estimuladores neurales.",
       "tags": [
         "Implantes",
         "Energía Inalámbrica",
         "Telemetría"
       ],
-      "reading_minutes": 20
+      "reading_minutes": 20,
+      "identifier": "DOI:10.3390/s20123487",
+      "access": "open"
     },
     {
       "id": "starter-ai-biomedical-signals",
       "track": "IA en Bioseñales & Salud",
       "level": "Intermedio",
-      "title": "Deep Learning for Electrocardiogram & Physiological Time-Series Analysis",
-      "source": "Europe PMC · Revisión Open Access",
+      "title": "Opportunities and challenges of deep learning methods for electrocardiogram data: A systematic review",
+      "source": "Computers in Biology and Medicine · Revisión sistemática",
       "authors": "Hong, S., Zhou, Y., Shang, J., Xiao, C., & Sun, J.",
       "year": 2020,
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7399546/",
-      "summary": "Revisión estructurada de arquitecturas CNN, RNN y Transformers aplicadas a señales biomédicas, explicando errores comunes (fuga de datos por paciente, desbalance de clases y necesidad de interpretabilidad clínica).",
+      "url": "https://doi.org/10.1016/j.compbiomed.2020.103801",
+      "summary": "Revisión sistemática de métodos de aprendizaje profundo (CNN, RNN y modelos híbridos) aplicados al electrocardiograma: detección de arritmias, predicción de eventos y retos abiertos como el desbalance de clases, la generalización entre pacientes y la interpretabilidad clínica.",
       "tags": [
         "IA Biomédica",
         "Deep Learning",
         "Series Temporales"
       ],
-      "reading_minutes": 16
+      "reading_minutes": 16,
+      "identifier": "DOI:10.1016/j.compbiomed.2020.103801",
+      "access": "subscription"
     },
     {
       "id": "starter-electroceuticals",
       "track": "Medicina Bioelectrónica",
       "level": "Inicial",
-      "title": "Bioelectronic Medicine: Neuromodulation as a New Therapeutic Modality",
-      "source": "Europe PMC · Revisión Open Access",
+      "title": "Bioelectronic medicine: updates, challenges and paths forward",
+      "source": "Bioelectronic Medicine · Revisión de acceso abierto",
       "authors": "Pavlov, V. A., & Tracey, K. J.",
       "year": 2019,
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6657369/",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7098260/",
       "summary": "Introduce el concepto de «electroceúticos»: modular circuitos nerviosos periféricos (como el nervio vago) mediante pulsos eléctricos precisos para tratar inflamación y enfermedades crónicas como alternativa o complemento a fármacos.",
       "tags": [
         "Medicina Bioelectrónica",
         "Neuromodulación",
         "Nervio Vago"
       ],
-      "reading_minutes": 13
+      "reading_minutes": 13,
+      "identifier": "DOI:10.1186/s42234-019-0018-y",
+      "access": "open"
     }
   ],
   "editions": [
     {
       "date": "2026-12-22",
       "generated_at_utc": "2026-12-22T14:10:47+00:00",
-      "focus_topic": "Biosensores",
+      "focus_topic": "Microfluídica",
       "counts": {
-        "total": 11,
-        "news": 3,
+        "total": 8,
+        "news": 0,
         "paper": 5,
         "thesis": 2,
         "starter": 1
       },
       "items": [
-        {
-          "id": "news-d5f86e1f1fa3",
-          "category": "news",
-          "category_label": "Noticia BioTech",
-          "title": "Ingestible Paper Battery Powers Biodegradable Medical Devices",
-          "summary": "Typically, if you swallow a battery, it’s a mistake that calls for a trip to the hospital. But that’s not the case with a new ingestible paper battery developed by scientists at MIT. The battery could be used to power medical devices inside the body before safely breaking down. In tests in live pigs, the paper battery…",
-          "full_abstract": "Typically, if you swallow a battery, it’s a mistake that calls for a trip to the hospital. But that’s not the case with a new ingestible paper battery developed by scientists at MIT. The battery could be used to power medical devices inside the body before safely breaking down. In tests in live pigs, the paper battery “generated sufficient power to perform meaningful functions inside the gastrointestinal tract, including meter-scale wireless communication and continuous electrical stimulation over several days,” says Giovanni Traverso , a professor of mechanical engineering at MIT. Smart Pills and Ingestible Electronics There is a broader trend in healthcare to develop smart pills . These ingestible electronics can analyze and treat the body from within in real time. However, ingestible electronics need a safe and reliable source of power. Conventional alkaline or lithium-ion batteries can prove deadly if their protective casings leak inside a person. Previous research has sought to develop energy-harvesting techniques for ingestible electronics , but these usually generate low and inconsistent levels of power. Scientists have also designed biodegradable batteries, but these often…",
-          "authors": "Charles Q. Choi",
-          "source": "IEEE Spectrum · Biomedical",
-          "published": "2026-09-23",
-          "url": "https://spectrum.ieee.org/smart-pills-ingestible-biodegradable-battery",
-          "image": "https://spectrum.ieee.org/media-library/close-up-of-a-translucent-gelatin-capsule-containing-electrodes.jpg?id=67813480&width=1245&height=700&coordinates=0%2C469%2C0%2C469",
-          "open_access": true,
-          "tags": [
-            "Biosensores",
-            "Bioseñales & IA",
-            "Bioelectrónica"
-          ]
-        },
-        {
-          "id": "news-728e5923a256",
-          "category": "news",
-          "category_label": "Noticia BioTech",
-          "title": "This Prosthetic Armband Senses Muscles With Light",
-          "summary": "Prosthetic arms and hands often stop working when wearers start to sweat. A New Zealand team of engineers and assistive technologists argues that a small change—using light-based sensors on the skin instead of electrical sensors that pick up nerve activity—could fix the problem. For decades, electrical muscle sensors…",
-          "full_abstract": "Prosthetic arms and hands often stop working when wearers start to sweat. A New Zealand team of engineers and assistive technologists argues that a small change—using light-based sensors on the skin instead of electrical sensors that pick up nerve activity—could fix the problem. For decades, electrical muscle sensors have been the default way for a device to infer the user’s desired hand, wrist, and finger motions. By placing electrodes on a prosthetic-wearer’s arm near key muscle groups, the sensors can read tiny electrical signals from the muscles. However, despite decades of refinement, electrical sensor-controlled prosthetics still face fundamental limitations, including sweat weakening the connection and the prosthetic causing discomfort and requiring frequent readjustment. For more than a decade, scientists have experimented with infrared and visible- light sensors to detect a prosthetic user’s muscle activity and use that activity to guide the prosthetic device. Last month, researchers at the University of Waikato in Hamilton, New Zealand presented new research on a light-sensor-based prosthetic. “We’ve got these papers and data out there now that say those who require…",
-          "authors": "Jason Hahr",
-          "source": "IEEE Spectrum · Biomedical",
-          "published": "2026-09-17",
-          "url": "https://spectrum.ieee.org/prosthetic-arm-electrodes-for-light",
-          "image": "https://spectrum.ieee.org/media-library/a-harness-equipped-with-various-colored-optical-and-infrared-sensing-units.jpg?id=67778078&width=1245&height=700&coordinates=0%2C187%2C0%2C188",
-          "open_access": true,
-          "tags": [
-            "Biosensores",
-            "Wearables",
-            "Implantes & IC"
-          ]
-        },
-        {
-          "id": "news-d76497334b22",
-          "category": "news",
-          "category_label": "Noticia BioTech",
-          "title": "Google DeepMind Maps 9 Billion Possible DNA Variants",
-          "summary": "DNA is often explained as a codebook or set of instructions for producing proteins, and ultimately, life. Some stretches of DNA, called genes, code for proteins, but the vast majority of DNA is considered “noncoding.” Some of it has no known function, while other segments are critical to regulating gene activity…",
-          "full_abstract": "DNA is often explained as a codebook or set of instructions for producing proteins, and ultimately, life. Some stretches of DNA, called genes, code for proteins, but the vast majority of DNA is considered “noncoding.” Some of it has no known function, while other segments are critical to regulating gene activity. These regulatory elements can interact in complicated ways, and their effects can vary across different cells and tissues. Some also influence genes located far away in the genome. Understanding how changes in DNA affect this regulation “is fundamental to understanding most disease,” says Carl de Boer , a genomicist at the University of British Columbia. That’s why researchers are working to understand what every imaginable small variation in human DNA across the entire genome might mean for gene regulation. A recent AI tool built for that purpose from Google DeepMind, AlphaGenome , was originally announced in 2025 . In January, a paper published in Nature provided more details, and the model was released for public noncommercial use. The AI model can compare an original DNA sequence with an altered one and predict how the change might affect gene expression and other…",
-          "authors": "Greg Uyeno",
-          "source": "IEEE Spectrum · Biomedical",
-          "published": "2026-09-08",
-          "url": "https://spectrum.ieee.org/alphagenome-atlas",
-          "image": "https://spectrum.ieee.org/media-library/a-glowing-blue-digital-dna-helix-with-data-patterns.jpg?id=67719885&width=1245&height=700&coordinates=0%2C62%2C0%2C63",
-          "open_access": true,
-          "tags": [
-            "Ingeniería Biomédica"
-          ]
-        },
         {
           "id": "arxiv-1d98d81b89d9",
           "category": "paper",
@@ -298,9 +267,9 @@
           "pdf_url": "http://arxiv.org/pdf/2612.35404v1",
           "open_access": true,
           "tags": [
-            "BCI / Neurotech",
-            "Bioseñales & IA"
-          ]
+            "BCI / Neurotech"
+          ],
+          "access": "open"
         },
         {
           "id": "arxiv-36884d15026e",
@@ -319,7 +288,8 @@
           "tags": [
             "BCI / Neurotech",
             "Bioseñales & IA"
-          ]
+          ],
+          "access": "open"
         },
         {
           "id": "arxiv-fbe8891f2838",
@@ -337,7 +307,8 @@
           "open_access": true,
           "tags": [
             "Bioseñales & IA"
-          ]
+          ],
+          "access": "open"
         },
         {
           "id": "epmc-fdea65ae1f4a",
@@ -354,10 +325,10 @@
           "url": "https://europepmc.org/article/PMC/PMC13838058",
           "open_access": true,
           "tags": [
-            "BCI / Neurotech",
-            "Biosensores",
-            "Wearables"
-          ]
+            "Wearables",
+            "Bioseñales & IA"
+          ],
+          "access": "open"
         },
         {
           "id": "epmc-3cc0ad45c1fe",
@@ -374,15 +345,14 @@
           "url": "https://europepmc.org/article/PMC/PMC13821261",
           "open_access": true,
           "tags": [
-            "Biosensores",
-            "Wearables",
-            "Bioseñales & IA"
-          ]
+            "Wearables"
+          ],
+          "access": "open"
         },
         {
           "id": "thesis-1cc6b211ef5d",
           "category": "thesis",
-          "category_label": "Tesis Recomendada",
+          "category_label": "Tesis",
           "title": "Vascularization of connective tissue in Organ-on-Chip",
           "summary": "Οι καλλιέργειες κυττάρων in vitro έχουν αποδειχθεί πολύτιμο εργαλείο για την προώθηση της κατανόησης της λειτουργείας και των βιολογικών μηχανισμών που διέπουν την κυτταρική συμπεριφορά in vivo και να αποκρυπτογραφήσουν τους μηχανισμούς που ενέχονται στην νόσο. Για παράδειγμα, οι διδιαστατες (2D) κυτταρικές καλλιέργειες έχουν…",
           "full_abstract": "Οι καλλιέργειες κυττάρων in vitro έχουν αποδειχθεί πολύτιμο εργαλείο για την προώθηση της κατανόησης της λειτουργείας και των βιολογικών μηχανισμών που διέπουν την κυτταρική συμπεριφορά in vivo και να αποκρυπτογραφήσουν τους μηχανισμούς που ενέχονται στην νόσο. Για παράδειγμα, οι διδιαστατες (2D) κυτταρικές καλλιέργειες έχουν χρησιμοποιηθεί στην ανακάλυψη φαρμάκων για τη μελέτη των κυτταρικών αποκρίσεων σε βιοφυσικές και βιοχημικές διεγέρσεις για πάνω από έναν αιώνα. Ωστόσο, παρά το γεγονός ότι είναι καλά αποδεκτά και έχουν συμβάλει σημαντικά στην προώθηση της κατανόησής μας για την κυτταρική βιολογία, αυξανόμενες ενδείξεις δείχνουν ότι η κυτταρική συμπεριφορά σε συστήματα 2D αποκλίνει σημαντικά από το in vivo και προβλέπουν τη φυσική κυτταρική απόκριση μόνο υπό συγκεκριμένες συνθήκες. Λόγω αυτών των περιορισμών, έχει γίνει προσπάθεια διερεύνησης εναλλακτικών τρόπων καλλιέργειας και παρατήρησης των βιολογικών ιστών. Ωστόσο, η αναδημιουργία των συνθηκών για την μίμηση βιολογικών λειτουργιών σε επίπεδο οργάνου ή η αναπαραγωγή της φυσικής και παθοφυσιολογικής απόκρισης in vitro είναι δύσκολη, εν μέρει λόγω της περιορισμένης κατανόησης της πολυπλοκότητας του βιολογικού μικροπεριβάλλοντος και της συνολικής μικροαρχιτεκτονικής του ιστού, αλλά και λόγω της περιορισμένης ικανότητάς μας να αναπαράγουμε το συγκεκριμένο όργανο-ιστό ex vivo. Ως αποτέλεσμα, χρησιμοποιούνται συνήθως τα ζωικά μοντέλα για την ανάλυση συστημικού επιπέδου σε μελέτες για τους μηχανισμούς της ανθρώπινης νόσου. Τα ζωικά μοντέλα έχουν συμβάλει σε σημαντικά ευρήματα και ανακαλύψεις στην κατανόηση των υποκείμενων μηχανισμών διαφόρων ασθενειών, ωστόσο η προγνωστική τους αξία είναι συχνά χαμηλή, οδηγώντας σε μεταφραστική στον άνθρωπο αποτυχία, εκτός από το ότι είναι κοστοβόρα και εγείρουν πολλά ζητήματα βιοηθικής Είναι πλέον γνωστό ότι περισσότερο από το 90% των φαρμάκων που εισέρχονται σε κλινικές δοκιμές αποτυγχάνουν, παρά τα θετικά αποτελέσματα σε προκλινικές δοκιμές σε πειραματοζώα. Η αποτυχία στην ανάπτυξη νέων θεραπευτικών έχει δείξει επανειλημμένα ότι τα ζωικά μοντέλα δεν μιμούνται με ακρίβεια τις ανθρώπινες φυσιολογικές αποκρίσεις ή δεν προβλέπουν με ακρίβεια την αποτελεσματικότητα και την τοξικότητα του φαρμάκου στον άνθρωπο λόγω των εγγενών βιολογικών διαφορών που υπάρχουν μεταξύ των διαφόρων ειδών σε γενετικό και ανατομικό επίπεδο. Πρόσφατες μελέτες έδειξαν ότι η τρισδιάστατη βιομιμητική καλλιέργεια που προσομοιώνει το φυσικό κυτταρικό μικροπεριβάλλον μπορεί να πετύχει τα κύτταρα να συμπεριφέρονται φυσιολογικά και ως εκ τούτου να χρησιμοποιηθεί για τη βελτίωση της προκλινικής αποτελεσματικότητας και τοξικότητας των φαρμάκων καθώς και της δοκιμής αποτελεσματικότητας in vitro, προσφέροντας μια εναλλακτική λύση στη χρήση ζωικών μοντέλων. Στοιχεία της φυσικής αρχιτεκτονικής μικροπεριβάλλοντος, συμπεριλαμβανομένων της κυτταρικής και διακυτταρικης σύνθεσης και τοπογραφίας του ιστού, η τριών διαστατική δομική γεωμετρία του καθώς και οι μηχανικές δυνάμεις όπως η διακυτταρικη τάση η κυτταρικη διάταση αντιπροσωπεύουν βασικά συστατικά για την προσομοίωση των φυσιολογικών και παθολογικών λειτουργιών των οργάνων. Τα τρισδιάστατα συστήματα κυτταροκαλλιέργειας που επιτρέπουν την προσομοίωση της in vivo πολυπλοκότητας θα μπορούσαν να γεφυρώσουν το χάσμα μεταξύ πειραματοζώων και ανθρώπων στις προκλινικές μελέτες. Μεταξύ όλων των μοντέλων in vitro οι 3D κυτταροκαλλιέργειας, που είναι γνωστές ως Organ-on-a-Chip κέρδισαν πρόσφατα δυναμική επειδή κατάφεραν να προσομοιάσουν τα επίπεδα της κυτταρικής διαφοροποίησης και της οργάνωσης των ιστών που δεν επιτυγχάνεται σε συμβατικά συστήματα δύο διαστάσεων (2D) ή τρισδιάστατων (3D) καλλιεργειών. Ο Δρ Dongeun Dan Huh, ο οποίος θεωρείται ο εφευρέτης της τεχνολογίας Organ-on-a-Chip, ανέφερε στη περίφημη δημοσίευση του: «Η ανασύσταση των λειτουργιών των πνευμόνων σε επίπεδο οργάνου σε ένα τσιπ» ότι η αναπαραγωγή της αρχιτεκτονικής των οργάνων είναι απαραίτητη για την προσομοίωση των λειτουργιών των ιστών. Στοιχεία όπως παροχή οξυγόνου, χωροχρονικές βιολογικές αποκρίσεις, τα θρεπτικά συστατικά, τα κυτταρικά συστατικά του τοπικού μικροπεριβάλλοντος, η γεωμετρία της διεπαφής μεταξύ των διαφόρων ιστών (π.χ. μεταξύ επιθηλίου και αγγειακού ενδοθηλίου) και οι μηχανικές δυνάμεις που δρουν στα κύτταρα (π.χ. μηχανικές ιστιδικης διάτασης, ροή αέρα στο κυψελιδικό επιθήλιο και ροή υγρού στο ενδοθήλιο) παίζουν καθοριστικό ρόλο στη συμπεριφορά των κυττάρων και στην ικανότητα να εκφράζουν τις φυσικές τους λειτουργίες. Επομένως, απαιτείται πρόοδος στα βιοϋλικά και την μηχανική των ιστών για την ακριβέστερη προσομοίωση των ανθρωπίνων ιστών σε ένα ελεγχόμενο μικροπεριβάλλον συγκεκριμένων πτυχών της ανθρώπινης φυσιολογίας και για την προώθηση του τομέα της μηχανικής των ανθρωπίνων ιστών και της αναγεννητικής ιατρικής. Η προσομοίωση υγιών ή ασθενών πρωτογενών κυψελιδικών φυσιολογικών ανθρώπινων κυττάρων in vitro είναι πολύ περίπλοκη και υπήρξε ιστορικά ανεπιτυχής διότι τα πρωτογενή ανθρώπινα κυψελιδικά κύτταρα είναι πολύ ευαίσθητα στο μικροπεριβάλλον και δεν έχουμε γνώση σχετικά με τις συγκεκριμένες οδούς σηματοδότησης που συμβάλλουν κυρίως στην κυτταρική επιβίωση, διαφοροποίηση και ωρίμανση στο κυψελιδικό μικροπεριβάλλον. Μια κατάσταση που έχει εκ των πραγμάτων περιορίσει έντονα την ικανότητά μας να κατασκευάσουμε in vitro μοντέλα κυψελίδων στα οποία τα πρωτογενή ανθρώπινα κυψελιδικά κύτταρα διατηρούν φαινοτύπους διαφοροποιημένους για ενήλικες, κυτταρικές λειτουργίες και συνθέτουν πρωτεΐνη επιφανειοδραστικού παράγοντα C. Κατά συνέπεια, οι παραδοσιακές in vitro 2D και 3D κυψελιδικές μέθοδοι καλλιέργειας απέτυχαν πλήρως να αναπαραγάγουν τη δομική και λειτουργική φυσιογνωμία του φυσικού κυψελιδικού ιστού και κατέληξαν σε ένα υπερ-απλουστευμένο μοντέλο του ανθρώπινου πνεύμονα, όπου τα περισσότερα από τα βασικά στοιχεία του φυσικού περιβάλλοντος είναι απόντα. Στις προσπάθειές μας να αντιμετωπίσουμε αυτόν τον περιορισμό, αναπτύξαμε μια πιο ολοκληρωμένη πλατφόρμα για την καλλιέργεια τρισδιάστατων μοντέλων ανθρώπινου επιθήλιου συνδυάζοντας τα πλεονεκτήματα που προσφέρει η τεχνολογία Organ-on-a-Chip με πλεονεκτήματα που προσφέρονται από οργανοτυπικές καλλιέργειες, οι οποίες είναι τρισδιάστατα συστήματα καλλιέργειας όπου τα κύτταρα αναπτύσσονται χρησιμοποιώντας ικριώματα κατασκευασμένα από φυσική εξωκυτταρική μήτρα (ECM) για τη διατήρηση μέρους της αρχιτεκτονικής στρώματος-επιθηλίου και των περισσότερων κυτταρικών αλληλεπιδράσεων εντός του καλλιεργημένου οργάνου. Συγκεκριμένα, αξιοποιώντας τεχνολογίες μικροκατασκευής που προέρχονται από τη βιομηχανία των μικροτσίπ, κατασκευάσαμε ένα μικρορευστό τσιπ που ενσωματώνει μια υδρογέλη με το φυσικό συστατικό του τσιπ. Αναπαράγει τα περισσότερα από τα δομικά στοιχεία της διατομής του κυψελιδικού τοιχώματος και προσομοιώνει τις μηχανικές δυνάμεις που συνήθως δρουν στα κυψελιδικά μικροπεριβάλλοντα όπως μηχανική έκταση. Ένα in vitro μοντέλο του ανθρώπινου αναπνευστικού επιθηλίου που παρέχει επαρκή μίμηση του μικροπεριβάλλοντος του πνεύμονα θα μπορούσε να διευκολύνει την ανακάλυψη φαρμάκων και να δώσει νέα εικόνα σχετικά με τους μηχανισμούς της πνευμονικής νόσου της χρόνιας αποφρακτικής πνευμονικής νόσου (ΧΑΠ), του άσθματος και της ιδιοπαθούς πνευμονικής ίνωσης (IPF) ή οξύς τραυματισμός όπως πνευμονική βλάβη που σχετίζεται με αναπνευστήρα (VALI) για την οποία δεν υπάρχουν διαθέσιμα ολοκληρωμένα μοντέλα. Τα περισσότερα από τα υπάρχοντα μοντέλα κυψελίδων δεν διαθέτουν τη βιολογική αρχιτεκτονική, την κυτταρική πολυπλοκότητα και τα μηχανικά ερεθίσματα του μικροπεριβάλλοντος που είναι απαραίτητα για την προσομοίωση των μηχανισμών της νόσου. Στην ερευνητική μας εργασία περιγράφουμε την ανάπτυξη ενός τρισδιάστατου ανθρώπινου αναπνευστικού «Alveolus-Chip» που ενσωματώνει ένα διάμεσο διαμέρισμα περιέχον ινοβλάστες πνευμόνων επενδυμένους με επιθηκθακα πνευμονικά κύτταρα και μικροαγγειακά πνευμονικά ενδοθηλιακά κύτταρα. Το διάμεσο διαμέρισμα παρέχει δομική και λειτουργική υποστήριξη στο κυψελιδικό επιθήλιο και προάγει την ωρίμανση των ειδικών για τον ιστό βιοδείκτες. Δείχνουμε για πρώτη φορά ότι πρωτογενή ανθρώπινα κυψελιδικά κύτταρα συν-καλλιεργούμενα με πρωτογενείς ανθρώπινους πνευμονικούς ινοβλάστες και μικροαγγειακά ενδοθηλιακά κύτταρα, εκτεθειμένα σε κινήσεις αέρα και αναπνοής, εκφράζουν συγκεκριμένους βιοδείκτες του ιστού και εκκρίνουν τις σχετικές διαλυτές επιφανειοδραστικές πρωτεΐνες. Τα μοντέλα συν-καλλιέργειας που χρησιμοποιούν ανθρώπινα πρωτογενή επιθηλιακά, μεσεγχυματικά και ενδοθηλιακά κύτταρα είναι ιδιαίτερα σημαντικά στην προσπάθεια της ανακάλυψης φαρμάκων και της δοκιμής φαρμάκων, επειδή ο μεταβολισμός φαρμάκων είναι μια ειδική για κάθε είδος διαδικασία. Το μοντέλο Alveolus-Chip χρησιμοποιήθηκε για να προσομοιώσει μερικές από τις βασικές πτυχές της οξείας και χρόνιας πνευμονικής βλάβης που προκαλείται από οξειδωτικό στρες, συμπεριλαμβανομένης της απώλειας διεπαφής αέρα-υγρού, απελευθέρωση προφλεγμονωδών κυτοκινών και σχηματισμός θρόμβων αιμοπεταλίων. Δείχνουμε ότι η αγγειακή χορήγηση θεραπευτικών ενώσεων με στόχευση της οδού Nrf2 προστατεύει το Alveolus-Chip από οξείες βλάβες οξειδωτικού στρες και μειώνει τη φλεγμονώδη απόκριση. Η προσέγγισή μας βασίστηκε στην καλύτερη μίμηση του φυσικού μικροπεριβάλλοντος των ανθρώπινων πνευμονικών ιστών που υποστήριξε τη διαφοροποίηση των κυψελιδικών κυττάρων και εν μέρει τις λειτουργίες του κυψελίδας. Το μοντέλο Alveolus-Chip, θα μπορούσε να συμβάλει στη βελτίωση της λειτουργικότητας και άλλων μοντέλων οργάνων, να βοηθήσει στην προσομοίωση της συστημικής απόκρισης του ανθρώπινου σώματος, συνδυάζοντας και συνδέοντας πολλαπλά μοντέλα τσιπ οργάνων μέσω ενός ολοκληρωμένου μικρορευστικού κυκλοφορικού συστήματος που θα χρησίμευε στο μέλλον στην αντικατάσταση των πειραματόζωων.",
@@ -392,37 +362,40 @@
           "identifier": "DOI:10.12681/eadd/49978",
           "published": "2021-11-11",
           "url": "https://doi.org/10.12681/eadd/49978",
-          "open_access": true,
+          "open_access": false,
           "tags": [
             "Microfluídica"
-          ]
+          ],
+          "access": "unknown"
         },
         {
           "id": "thesis-e47ad1aa30ef",
           "category": "thesis",
-          "category_label": "Tesis Recomendada",
+          "category_label": "Tesis",
           "title": "Lab-on-a-chip surface plasmon resonance biosensor for multiplex bioassays",
-          "summary": "Tesis académica en el área de Organ-on-Chip publicada por University of Twente. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
-          "full_abstract": "Tesis académica en el área de Organ-on-Chip publicada por University of Twente. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Organ-on-Chip. Institución: University of Twente.",
+          "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Organ-on-Chip. Institución: University of Twente.",
           "authors": "G. Krishnamoorthy",
           "institution": "University of Twente",
           "source": "University of Twente",
           "identifier": "DOI:10.3990/1.9789036529952",
           "published": "2010-02-05",
           "url": "https://doi.org/10.3990/1.9789036529952",
-          "open_access": true,
+          "open_access": false,
           "tags": [
             "Biosensores",
             "Microfluídica"
-          ]
+          ],
+          "has_abstract": false,
+          "access": "unknown"
         },
         {
           "id": "starter-flexible-epidermal-electronics",
           "track": "Electrónica Epidérmica",
           "level": "Intermedio",
-          "title": "Epidermal Electronics: Ultrathin, Skin-Like Circuits for Continuous Monitoring",
-          "source": "Science / Northwestern Bioelectronics",
-          "authors": "Kim, D.-H., Lu, N., Ma, R., & Rogers, J. A.",
+          "title": "Epidermal Electronics",
+          "source": "Science · Artículo de investigación",
+          "authors": "Kim, D.-H., Lu, N., Ma, R., Kim, Y.-S., Kim, R.-H., Wang, S., et al. (Rogers, J. A.)",
           "year": 2011,
           "url": "https://doi.org/10.1126/science.1206157",
           "summary": "Artículo seminal que inauguró los parches electrónicos ultrafinos con propiedades mecánicas equivalentes a la epidermis humana. Imprescindible para comprender el futuro de los monitores neonatales y sensores adhesivos sin cables.",
@@ -432,18 +405,20 @@
             "Bioelectrónica"
           ],
           "reading_minutes": 14,
+          "identifier": "DOI:10.1126/science.1206157",
+          "access": "subscription",
           "category": "starter",
           "category_label": "Ruta Into BioTech · Intermedio",
           "full_abstract": "Artículo seminal que inauguró los parches electrónicos ultrafinos con propiedades mecánicas equivalentes a la epidermis humana. Imprescindible para comprender el futuro de los monitores neonatales y sensores adhesivos sin cables.",
           "published": "2011",
-          "open_access": true
+          "open_access": false
         }
       ]
     },
     {
       "date": "2026-12-21",
       "generated_at_utc": "2026-12-22T01:15:47+00:00",
-      "focus_topic": "BCI / Neurotech",
+      "focus_topic": "Bioseñales & IA",
       "counts": {
         "total": 11,
         "news": 3,
@@ -464,12 +439,12 @@
           "published": "2026-12-21",
           "url": "https://spectrum.ieee.org/fully-implantable-cochlear-implant-device",
           "image": "https://spectrum.ieee.org/media-library/a-man-sitting-in-a-living-room-holds-a-toddler-on-his-lap-while-a-woman-sits-next-to-him.jpg?id=68908679&width=1245&height=700&coordinates=0%2C350%2C0%2C350",
-          "open_access": true,
+          "open_access": false,
           "tags": [
             "BCI / Neurotech",
-            "Biosensores",
-            "Wearables"
-          ]
+            "Implantes & IC"
+          ],
+          "access": "free"
         },
         {
           "id": "news-a046ba0d9cac",
@@ -483,12 +458,11 @@
           "published": "2026-11-27",
           "url": "https://spectrum.ieee.org/clinical-ai-engineer-dinesh-rai",
           "image": "https://spectrum.ieee.org/media-library/smiling-man-in-glasses-sits-at-a-desk-surrounded-by-computer-monitors-and-gadgets.png?id=68731256&width=1245&height=700&coordinates=0%2C106%2C0%2C106",
-          "open_access": true,
+          "open_access": false,
           "tags": [
-            "BCI / Neurotech",
-            "Wearables",
-            "Bioseñales & IA"
-          ]
+            "BCI / Neurotech"
+          ],
+          "access": "free"
         },
         {
           "id": "news-8d14b9d68f86",
@@ -502,12 +476,11 @@
           "published": "2026-11-25",
           "url": "https://spectrum.ieee.org/hair-dye-eeg-electroencephalography",
           "image": "https://spectrum.ieee.org/media-library/scattered-ink-spots-surrounding-a-diagram-of-hair-follicles-growing-from-a-layer-of-skin.jpg?id=68754329&width=1245&height=700&coordinates=0%2C367%2C0%2C367",
-          "open_access": true,
+          "open_access": false,
           "tags": [
-            "BCI / Neurotech",
-            "Biosensores",
-            "Wearables"
-          ]
+            "BCI / Neurotech"
+          ],
+          "access": "free"
         },
         {
           "id": "arxiv-459763cd3500",
@@ -524,9 +497,9 @@
           "pdf_url": "http://arxiv.org/pdf/2612.31108v1",
           "open_access": true,
           "tags": [
-            "BCI / Neurotech",
-            "Bioseñales & IA"
-          ]
+            "BCI / Neurotech"
+          ],
+          "access": "open"
         },
         {
           "id": "arxiv-e042f1bbfaa5",
@@ -545,7 +518,8 @@
           "tags": [
             "BCI / Neurotech",
             "Bioseñales & IA"
-          ]
+          ],
+          "access": "open"
         },
         {
           "id": "arxiv-54ed1712c8e3",
@@ -562,9 +536,9 @@
           "pdf_url": "http://arxiv.org/pdf/2612.29797v1",
           "open_access": true,
           "tags": [
-            "Biosensores",
             "Wearables"
-          ]
+          ],
+          "access": "open"
         },
         {
           "id": "epmc-c15e4b280e82",
@@ -581,10 +555,9 @@
           "url": "https://europepmc.org/article/PMC/PMC13887238",
           "open_access": true,
           "tags": [
-            "BCI / Neurotech",
-            "Bioseñales & IA",
-            "Bioelectrónica"
-          ]
+            "BCI / Neurotech"
+          ],
+          "access": "open"
         },
         {
           "id": "epmc-4b3f18c9635e",
@@ -601,32 +574,34 @@
           "url": "https://europepmc.org/article/PMC/PMC13884223",
           "open_access": true,
           "tags": [
-            "Biosensores",
-            "Wearables"
-          ]
+            "Biosensores"
+          ],
+          "access": "open"
         },
         {
           "id": "thesis-846eaabfd8cd",
           "category": "thesis",
-          "category_label": "Tesis Recomendada",
+          "category_label": "Tesis",
           "title": "Wireless power acquisition and regulation : power management integrated circuits for biomedical implantable devices",
-          "summary": "Tesis académica en el área de Implantes Biomédicos publicada por The Hong Kong University of Science and Technology. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
-          "full_abstract": "Tesis académica en el área de Implantes Biomédicos publicada por The Hong Kong University of Science and Technology. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Implantes Biomédicos. Institución: The Hong Kong University of Science and Technology.",
+          "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Implantes Biomédicos. Institución: The Hong Kong University of Science and Technology.",
           "authors": "Yan Lu",
           "institution": "The Hong Kong University of Science and Technology",
           "source": "The Hong Kong University of Science and Technology",
           "identifier": "DOI:10.14711/thesis-b1266570",
           "published": "2014-12-23",
           "url": "https://doi.org/10.14711/thesis-b1266570",
-          "open_access": true,
+          "open_access": false,
           "tags": [
             "Implantes & IC"
-          ]
+          ],
+          "has_abstract": false,
+          "access": "unknown"
         },
         {
           "id": "thesis-30dce15e3265",
           "category": "thesis",
-          "category_label": "Tesis Recomendada",
+          "category_label": "Tesis",
           "title": "Design of a Power-Efficient Radiative Wireless System for Autonomous Biomedical Implants",
           "summary": "Conception d'un système de transmission d'énergie sans fils pour les implants autonomes biomédicaux Ce travail est destiné à concevoir un système de transmission d’énergie sans fil complet, qui est constitué par les éléments suivants : une antenne externe pour fournir la puissance ; une antenne bi-bande circulaire miniaturisée implantée…",
           "full_abstract": "Conception d'un système de transmission d'énergie sans fils pour les implants autonomes biomédicaux Ce travail est destiné à concevoir un système de transmission d’énergie sans fil complet, qui est constitué par les éléments suivants : une antenne externe pour fournir la puissance ; une antenne bi-bande circulaire miniaturisée implantée pour la réception d’énergie et un circuit de redressement—doubleur de tension. Quelques capteurs issus de la littérature sont aussi mentionnés et discutés. Le scénario complet garantit l’intégrité du système et donc valide sa faisabilité. En comparant avec des publications récentes, le système proposé dans cette thèse possède la taille électrique la plus petite. Même si l’efficacité de transmission peut être considérée comme basse, le travail montre que le système est capable d’alimenter plusieurs types de capteur sans difficulté.La partie d’antenne, afin de maximiser la puissance transmise, fonctionne à 915 MHz selon la contrainte internationale de puissance de transmission. L’antenne est circulaire et a un diamètre de 11 mm. Plusieurs améliorations ont été réalisées pendant la procédure de conception, par exemple, réduire la taille du patch ou augmenter le rayon de la fente d’antenne. En plus, dans l’intention d’envisager toutes les améliorations possibles de l’antenne, le rôle et l’influence de chaque paramètre sont détaillés. Plusieurs résultats numériques importants sont présentés et le scénario de la transmission est évalué. Quelques éléments annexes du système, comme l’antenne externe et le réflecteur sont aussi étudiés et la composition l optimisée est déterminée. Les contraintes de sécurité sont également satisfaites. Le rendement de l’antenne dans le corps humain peut atteindre -35 dB pour une distance de 400mm. Enfin, une méthode mathématique récente est présentée. Elle est capable d’analyser la sensibilité et d’estimer des résultats de simulation à moindre coût.Pour la partie de circuit, plusieurs idées sont proposées et comparées afin d’atteindre la meilleure performance. Les caractéristiques électromagnétiques de tous les éléments du circuit sont prises en compte afin d’obtenir des valeurs optimales. Une simulation totale (antenne et circuit ensemble) est également réalisée. Avec l’analyse antenne-circuit, le système complet est capable de recevoir 56.9 μW pour une distance de transmission de 400 mm et 233.6 μW pour 200 mm avec la configuration optimisée. Le scénario a été finalisé tout en présentant des capteurs de basse consommation.Finalement, plusieurs mesures ont été réalisées pour valider le comportement du système. Pendant la première mesure, un certain nombre de problème ont été diagnostiqués et certaines hypothèses ont été étudiées. Ensuite, elles ont été prouvées correctes et la deuxième mesure s’est avérée une réussite. Différents environnements de simulation ont été comparés et les résultats ont été discutés. Le circuit a également été mesuré.",
@@ -636,17 +611,18 @@
           "identifier": "DOI:10.70675/0c5ca627z4892z4460z8c67z4ae1f406c3df",
           "published": "2026-04-04",
           "url": "https://doi.org/10.70675/0c5ca627z4892z4460z8c67z4ae1f406c3df",
-          "open_access": true,
+          "open_access": false,
           "tags": [
             "Implantes & IC"
-          ]
+          ],
+          "access": "unknown"
         },
         {
           "id": "starter-open-hardware-biomed",
           "track": "Proyectos Prácticos Open Source",
           "level": "Inicial",
-          "title": "OpenBCI & Backyard Brains: Cómo Construir tus Primeros Experimentos de Bioseñales",
-          "source": "Documentación Open Hardware",
+          "title": "Documentación de OpenBCI: primeros registros de EEG, EMG y ECG",
+          "source": "OpenBCI · Documentación de hardware abierto",
           "authors": "Comunidad OpenBCI",
           "year": 2024,
           "url": "https://docs.openbci.com/",
@@ -657,6 +633,8 @@
             "Proyectos Prácticos"
           ],
           "reading_minutes": 12,
+          "identifier": "",
+          "access": "open",
           "category": "starter",
           "category_label": "Ruta Into BioTech · Inicial",
           "full_abstract": "Documentación abierta para empezar a registrar señales reales de EMG (músculo), ECG (corazón) y EEG (cerebro) con hardware asequible, esquemáticos públicos y librerías en Python (BrainFlow / MNE-Python).",
@@ -670,70 +648,13 @@
       "generated_at_utc": "2026-12-21T19:20:06+00:00",
       "focus_topic": "BCI / Neurotech",
       "counts": {
-        "total": 11,
-        "news": 3,
+        "total": 8,
+        "news": 0,
         "paper": 5,
         "thesis": 2,
         "starter": 1
       },
       "items": [
-        {
-          "id": "news-9854b3cbe0fd",
-          "category": "news",
-          "category_label": "Noticia BioTech",
-          "title": "Can Flashing Lights Slow Alzheimer’s? Only If You Start Early",
-          "summary": "Flashing lights and beeping tones may slow Alzheimer’s disease —but only if treatment starts early enough. That’s the upshot of the largest test yet of the idea that syncing brain activity to 40 hertz (Hz), or 40 cycles per second, can blunt the ravages of dementia. An hour a day of rhythmic light and sound, delivered…",
-          "full_abstract": "Flashing lights and beeping tones may slow Alzheimer’s disease —but only if treatment starts early enough. That’s the upshot of the largest test yet of the idea that syncing brain activity to 40 hertz (Hz), or 40 cycles per second, can blunt the ravages of dementia. An hour a day of rhythmic light and sound, delivered through a wearable device from Cognito Therapeutics , curbed cognitive decline in people still early in their illness, researchers reported Monday at the Clinical Trials on Alzheimer’s Disease conference in Boston. The benefits were biggest among those who stuck with the sessions on most days. In that group, the loss of everyday skills slowed by more than 80 percent on one standard measure, and on another, thinking ability held steady. Among people with more advanced disease, however, the 40-Hz strobe-and-sound therapy offered little benefit. And across the trial population as a whole the difference between the treatment and sham groups was not statistically significant. The data weren’t strong enough to rule out chance as an explanation. To some leading Alzheimer’s researchers, that’s the only result that matters. “It’s simply negative,” says Paul Aisen , a…",
-          "authors": "Elie Dolgin",
-          "source": "IEEE Spectrum · Biomedical",
-          "published": "2026-11-17",
-          "url": "https://spectrum.ieee.org/40-hz-therapy-alzheimers",
-          "image": "https://spectrum.ieee.org/media-library/a-senior-man-and-woman-sit-on-a-couch-the-woman-holds-a-remote-while-wearing-a-headset-that-includes-over-the-ear-headphones-an.jpg?id=68562342&width=1245&height=700&coordinates=0%2C256%2C0%2C256",
-          "open_access": true,
-          "tags": [
-            "BCI / Neurotech",
-            "Wearables",
-            "Bioseñales & IA"
-          ]
-        },
-        {
-          "id": "news-5f4244f5edf2",
-          "category": "news",
-          "category_label": "Noticia BioTech",
-          "title": "Can Robots Bring Stroke Surgery to Remote Hospitals?",
-          "summary": "I am practicing brain surgery on a patient lying 6 meters away, out of my sight and reach. I press a foot pedal, activating the controller in my hand, and carefully steer a thin flexible tube called a catheter up through the patient’s blood vessels. I head for what I believe to be the brain, tracking my progress on…",
-          "full_abstract": "I am practicing brain surgery on a patient lying 6 meters away, out of my sight and reach. I press a foot pedal, activating the controller in my hand, and carefully steer a thin flexible tube called a catheter up through the patient’s blood vessels. I head for what I believe to be the brain, tracking my progress on the live X-ray feed. As I imagine finding a blood clot, David Bell , the surgeon seated to my right, helpfully reminds me that every minute a stroke goes untreated, millions of brain cells suffocate, swell, and die . The patient under the X-ray in Bell’s office is not flesh and blood, but a plastic container holding long branches of silicone tubing. The controller I hold comes from an Xbox. But the surgical robot is real. The Remedy N1 is designed for emergency operations, including thrombectomies , the standard brain operation for acute ischemic strokes caused by blood clots. Ischemia, a restriction of blood flow, is the most common cause of stroke. “We want it to feel a bit like a video game—a bit easy,” Bell says. “But we don’t want to dehumanize it as if there’s just another ‘game over.’ ” Bell, a clinician and former cardiac-surgery trainee from Australia…",
-          "authors": "Max G. Levy",
-          "source": "IEEE Spectrum · Biomedical",
-          "published": "2026-11-16",
-          "url": "https://spectrum.ieee.org/telesurgery-stroke",
-          "image": "https://spectrum.ieee.org/media-library/remedy-robotics-n1-prototype-console-lower-left-sits-ready-to-guide-a-catheter-through-blood-vessels-using-a-ct-scan-overlai.jpg?id=68671534&width=1245&height=700&coordinates=0%2C2%2C0%2C2",
-          "open_access": true,
-          "tags": [
-            "BCI / Neurotech",
-            "Wearables",
-            "Implantes & IC"
-          ]
-        },
-        {
-          "id": "news-dac178daec58",
-          "category": "news",
-          "category_label": "Noticia BioTech",
-          "title": "Implant Zaps Excess Sugar Directly From Blood",
-          "summary": "For all the technological advances in diabetes care, the basic approach to treatment remains much the same: Use drugs (such as GLP-1 therapies) or hormones (such as insulin) to change how the body handles sugar. But what if, instead of altering the body’s metabolism , doctors could remove excess sugar directly? That’s…",
-          "full_abstract": "For all the technological advances in diabetes care, the basic approach to treatment remains much the same: Use drugs (such as GLP-1 therapies) or hormones (such as insulin) to change how the body handles sugar. But what if, instead of altering the body’s metabolism , doctors could remove excess sugar directly? That’s the idea behind a wirelessly powered implant that harnesses electricity to drive a chemical reaction that converts glucose into a more easily excreted by-product, which the kidneys can flush out in urine. The implant is built around gold flakes dotted with platinum particles—the electrodes that drive the reaction—and packed into a porous graphite matrix. It’s “a paradigm shift in the biomedical use of electrocatalysis—from sensing glucose to actively regulating it,” says Salvatore Pullano , an electronics engineer at the Magna Græcia University of Catanzaro in Italy who was not involved in the study. The technology builds on a growing class of diabetes devices known as closed-loop systems or bionic pancreases . These typically pair a continuous glucose monitor (CGM) with an insulin pump and software that adjusts insulin delivery in response to changing blood sugar…",
-          "authors": "Elie Dolgin",
-          "source": "IEEE Spectrum · Biomedical",
-          "published": "2026-11-08",
-          "url": "https://spectrum.ieee.org/type-2-diabetes-electroceutical-implant",
-          "image": "https://spectrum.ieee.org/media-library/scanning-electron-micrograph-of-choppy-spherical-structures-covered-in-platinum-particles.jpg?id=68613818&width=1245&height=700&coordinates=0%2C135%2C0%2C136",
-          "open_access": true,
-          "tags": [
-            "Biosensores",
-            "Wearables",
-            "Implantes & IC"
-          ]
-        },
         {
           "id": "arxiv-c27294a32f49",
           "category": "paper",
@@ -749,9 +670,9 @@
           "pdf_url": "http://arxiv.org/pdf/2612.28615v1",
           "open_access": true,
           "tags": [
-            "BCI / Neurotech",
-            "Bioseñales & IA"
-          ]
+            "BCI / Neurotech"
+          ],
+          "access": "open"
         },
         {
           "id": "arxiv-65e407ac7a76",
@@ -768,9 +689,9 @@
           "pdf_url": "http://arxiv.org/pdf/2612.28299v1",
           "open_access": true,
           "tags": [
-            "BCI / Neurotech",
-            "Bioseñales & IA"
-          ]
+            "BCI / Neurotech"
+          ],
+          "access": "open"
         },
         {
           "id": "arxiv-793cd9bd7aca",
@@ -787,9 +708,9 @@
           "pdf_url": "http://arxiv.org/pdf/2612.27976v1",
           "open_access": true,
           "tags": [
-            "BCI / Neurotech",
-            "Bioseñales & IA"
-          ]
+            "BCI / Neurotech"
+          ],
+          "access": "open"
         },
         {
           "id": "epmc-18ec9844875b",
@@ -807,7 +728,8 @@
           "open_access": true,
           "tags": [
             "Biosensores"
-          ]
+          ],
+          "access": "open"
         },
         {
           "id": "epmc-64ff05d9f106",
@@ -824,58 +746,60 @@
           "url": "https://europepmc.org/article/PMC/PMC13864099",
           "open_access": true,
           "tags": [
-            "BCI / Neurotech",
-            "Biosensores",
-            "Wearables"
-          ]
+            "BCI / Neurotech"
+          ],
+          "access": "open"
         },
         {
           "id": "thesis-c87f35ef5ea5",
           "category": "thesis",
-          "category_label": "Tesis Recomendada",
+          "category_label": "Tesis",
           "title": "Programmable nanomaterials for health-related flexible sensing electronics",
-          "summary": "Tesis académica en el área de Electrónica Flexible publicada por Nanyang Technological University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
-          "full_abstract": "Tesis académica en el área de Electrónica Flexible publicada por Nanyang Technological University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Electrónica Flexible. Institución: Nanyang Technological University.",
+          "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Electrónica Flexible. Institución: Nanyang Technological University.",
           "authors": "Xuewen Wang",
           "institution": "Nanyang Technological University",
           "source": "Nanyang Technological University",
           "identifier": "DOI:10.32657/10356/72694",
           "published": "2020-10-28",
           "url": "https://doi.org/10.32657/10356/72694",
-          "open_access": true,
+          "open_access": false,
           "tags": [
             "Wearables"
-          ]
+          ],
+          "has_abstract": false,
+          "access": "unknown"
         },
         {
           "id": "thesis-5ce03fbe8e64",
           "category": "thesis",
-          "category_label": "Tesis Recomendada",
+          "category_label": "Tesis",
           "title": "Flexible and stretchable pressure sensor for wearable electronics and health monitoring",
-          "summary": "Tesis académica en el área de Electrónica Flexible publicada por The Hong Kong University of Science and Technology. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
-          "full_abstract": "Tesis académica en el área de Electrónica Flexible publicada por The Hong Kong University of Science and Technology. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Electrónica Flexible. Institución: The Hong Kong University of Science and Technology.",
+          "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Electrónica Flexible. Institución: The Hong Kong University of Science and Technology.",
           "authors": "Zhibo Chen",
           "institution": "The Hong Kong University of Science and Technology",
           "source": "The Hong Kong University of Science and Technology",
           "identifier": "DOI:10.14711/thesis-b1781027",
           "published": "2017-09-13",
           "url": "https://doi.org/10.14711/thesis-b1781027",
-          "open_access": true,
+          "open_access": false,
           "tags": [
-            "Biosensores",
             "Wearables"
-          ]
+          ],
+          "has_abstract": false,
+          "access": "unknown"
         },
         {
           "id": "starter-medical-device-regulation",
           "track": "De Prototipo a Dispositivo Médico",
           "level": "Inicial",
-          "title": "ISO 13485, IEC 60601 y Ruta Regulatoria para Dispositivos Biomédicos",
-          "source": "FDA Center for Devices and Radiological Health (CDRH)",
-          "authors": "FDA — Device Advice: Comprehensive Regulatory Assistance",
+          "title": "Device Advice: Comprehensive Regulatory Assistance",
+          "source": "FDA · Center for Devices and Radiological Health (CDRH)",
+          "authors": "U.S. Food and Drug Administration",
           "year": 2024,
           "url": "https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance",
-          "summary": "Lo que todo ingeniero que entra en BioTech debe conocer desde el día uno: clasificación de riesgo (Clase I, II, III), gestión de riesgos (ISO 14971), seguridad eléctrica médica (IEC 60601) y software como dispositivo médico (SaMD).",
+          "summary": "Guía oficial de la FDA para entender cómo se regula un dispositivo médico en EE. UU.: clasificación por riesgo (Clase I, II, III), vías de aprobación previa y software como dispositivo médico (SaMD). Complementa con las normas ISO 14971 (gestión de riesgos) e IEC 60601 (seguridad eléctrica), que la FDA reconoce pero no reproduce.",
           "tags": [
             "Regulación",
             "IEC 60601",
@@ -883,83 +807,28 @@
             "Carrera BioTech"
           ],
           "reading_minutes": 10,
+          "identifier": "",
+          "access": "free",
           "category": "starter",
           "category_label": "Ruta Into BioTech · Inicial",
-          "full_abstract": "Lo que todo ingeniero que entra en BioTech debe conocer desde el día uno: clasificación de riesgo (Clase I, II, III), gestión de riesgos (ISO 14971), seguridad eléctrica médica (IEC 60601) y software como dispositivo médico (SaMD).",
+          "full_abstract": "Guía oficial de la FDA para entender cómo se regula un dispositivo médico en EE. UU.: clasificación por riesgo (Clase I, II, III), vías de aprobación previa y software como dispositivo médico (SaMD). Complementa con las normas ISO 14971 (gestión de riesgos) e IEC 60601 (seguridad eléctrica), que la FDA reconoce pero no reproduce.",
           "published": "2024",
-          "open_access": true
+          "open_access": false
         }
       ]
     },
     {
       "date": "2026-12-19",
       "generated_at_utc": "2026-12-21T19:20:01+00:00",
-      "focus_topic": "BCI / Neurotech",
+      "focus_topic": "Wearables",
       "counts": {
-        "total": 11,
-        "news": 3,
+        "total": 8,
+        "news": 0,
         "paper": 5,
         "thesis": 2,
         "starter": 1
       },
       "items": [
-        {
-          "id": "news-d9f4efd793c6",
-          "category": "news",
-          "category_label": "Noticia BioTech",
-          "title": "Brain Stimulation Device Aims to Treat Women’s Health Conditions",
-          "summary": "Most women report menstruation-related pain or mood changes, and for around one in five women, strong symptoms disrupt daily life. Standard treatment options tend to focus on hormonal regulation, pharmaceuticals for mood stabilization and pain relief, or in extreme cases, hysterectomy. But there may be another…",
-          "full_abstract": "Most women report menstruation-related pain or mood changes, and for around one in five women, strong symptoms disrupt daily life. Standard treatment options tend to focus on hormonal regulation, pharmaceuticals for mood stabilization and pain relief, or in extreme cases, hysterectomy. But there may be another treatment avenue to treat period-related pain and mood disorders: neurotechnology. London-based Samphire Neuroscience produces a headband for at-home brain stimulation, or neuromodulation, which applies a gentle electric current, often compared to a 9-volt battery, to target brain regions through the scalp. The technique, called transcranial direct current stimulation (tDCS), has been used for decades by some as a DIY treatment for various ailments, as well as for its alleged brain-boosting advantages. The Samphire device is already approved in the United Kingdom and European Union to treat menstrual pain and premenstrual syndrome (PMS). On 5 November, the company announced it can now be used in the same regions for managing mood symptoms of premenstrual dysphoric disorder ( PMDD ), specifically anxiety symptoms. PMDD is sometimes described as a more severe form of PMS…",
-          "authors": "Greg Uyeno",
-          "source": "IEEE Spectrum · Biomedical",
-          "published": "2026-11-05",
-          "url": "https://spectrum.ieee.org/samphire-neuroscience-tdcs-pmdd-treatment",
-          "image": "https://spectrum.ieee.org/media-library/a-woman-monitoring-a-female-subject-who-is-wearing-an-electric-headband-device.jpg?id=68593311&width=1245&height=700&coordinates=0%2C156%2C0%2C157",
-          "open_access": true,
-          "tags": [
-            "BCI / Neurotech",
-            "Implantes & IC",
-            "Bioelectrónica"
-          ]
-        },
-        {
-          "id": "news-144251d98b54",
-          "category": "news",
-          "category_label": "Noticia BioTech",
-          "title": "Mesh Woven Into Heart Tissue Harvests Energy From Motion",
-          "summary": "Medical implants like pacemakers and deep brain stimulators now rely on batteries that are bulky, stiff, and eventually need replacing. But what if these devices could be powered by the body itself? Researchers at the University of Massachusetts Amherst have now built an ultrathin, flexible mesh that can be integrated…",
-          "full_abstract": "Medical implants like pacemakers and deep brain stimulators now rely on batteries that are bulky, stiff, and eventually need replacing. But what if these devices could be powered by the body itself? Researchers at the University of Massachusetts Amherst have now built an ultrathin, flexible mesh that can be integrated into living tissue and generate energy from its motion. Implanting large, rigid components into the body triggers an immediate reaction from the immune system, known as the foreign body response. This causes widespread inflammation followed by the buildup of scar tissue, which ultimately seals the device off from the rest of the body. In an effort to increase the biocompatibility of their implants, biomedical engineers are experimenting with soft and flexible electronics that don’t elicit such a strong reaction. However, batteries remain a major bottleneck, because efforts to make them smaller and more flexible reduce power capacity. One promising alternative is to instead harvest energy from the body itself by capturing mechanical energy generated by the contraction of muscles, such as heartbeats, or the movement of fluids. Existing approaches have typically relied…",
-          "authors": "Edd Gent",
-          "source": "IEEE Spectrum · Biomedical",
-          "published": "2026-10-29",
-          "url": "https://spectrum.ieee.org/medical-implant-energy-harvesting-mesh",
-          "image": "https://spectrum.ieee.org/media-library/colorful-blue-green-and-orange-image-of-flexible-gridded-square-of-material.jpg?id=68537482&width=1245&height=700&coordinates=0%2C368%2C0%2C368",
-          "open_access": true,
-          "tags": [
-            "BCI / Neurotech",
-            "Biosensores",
-            "Wearables"
-          ]
-        },
-        {
-          "id": "news-e958ba9a171a",
-          "category": "news",
-          "category_label": "Noticia BioTech",
-          "title": "Under-Skin Implant Controls Prosthetic Arms",
-          "summary": "Two patients in Melbourne, Australia, recently became the first recipients of a novel type of implant for controlling prosthetic arms. The 2-by-10-centimeter device, produced by Phantom Neuro , wraps around the forearm underneath the skin, where it measures electrical signals in muscles, a process called…",
-          "full_abstract": "Two patients in Melbourne, Australia, recently became the first recipients of a novel type of implant for controlling prosthetic arms. The 2-by-10-centimeter device, produced by Phantom Neuro , wraps around the forearm underneath the skin, where it measures electrical signals in muscles, a process called electromyography (EMG). That signal is then processed and translated into robotic commands for third-party prostheses. Options to control powered prosthetic devices that are currently available or in development look for signals from the brain , peripheral nerves , or muscles. Some methods also use a form of EMG, but inject probes deep into muscle. Surgeries to implant brain-based sensors can be even more invasive. Non-invasive approaches are commonly used, but often have their own drawbacks in reliability, comfort, or convenience. “The goal with this tech is to give amazing control, but with outpatient [care] more like a cosmetic procedure than brain surgery,” says Connor Glass , founder and CEO of Phantom Neuro , which is based in Austin, Texas. He describes the surgery as creating a pocket under the skin, comparable to common cosmetic implant procedures. Removal, when needed…",
-          "authors": "Greg Uyeno",
-          "source": "IEEE Spectrum · Biomedical",
-          "published": "2026-10-20",
-          "url": "https://spectrum.ieee.org/phantom-neuro-prosthetic-arm-implant",
-          "image": "https://spectrum.ieee.org/media-library/a-man-with-a-prosthetic-arm-resting-his-hand-on-a-wooden-table.jpg?id=68433845&width=1245&height=700&coordinates=0%2C120%2C0%2C120",
-          "open_access": true,
-          "tags": [
-            "BCI / Neurotech",
-            "Biosensores",
-            "Wearables"
-          ]
-        },
         {
           "id": "arxiv-67e66e4812ee",
           "category": "paper",
@@ -975,9 +844,9 @@
           "pdf_url": "http://arxiv.org/pdf/2612.27764v1",
           "open_access": true,
           "tags": [
-            "Biosensores",
             "Wearables"
-          ]
+          ],
+          "access": "open"
         },
         {
           "id": "arxiv-99d592e77021",
@@ -995,7 +864,8 @@
           "open_access": true,
           "tags": [
             "Bioseñales & IA"
-          ]
+          ],
+          "access": "open"
         },
         {
           "id": "arxiv-7fc188b05d48",
@@ -1012,10 +882,9 @@
           "pdf_url": "http://arxiv.org/pdf/2612.27497v1",
           "open_access": true,
           "tags": [
-            "Biosensores",
-            "Wearables",
-            "Bioseñales & IA"
-          ]
+            "Wearables"
+          ],
+          "access": "open"
         },
         {
           "id": "epmc-71659c00062a",
@@ -1034,7 +903,8 @@
           "tags": [
             "Implantes & IC",
             "Bioelectrónica"
-          ]
+          ],
+          "access": "open"
         },
         {
           "id": "epmc-4c0cc1ea05db",
@@ -1052,55 +922,58 @@
           "open_access": true,
           "tags": [
             "Biosensores"
-          ]
+          ],
+          "access": "open"
         },
         {
           "id": "thesis-e1a580299c93",
           "category": "thesis",
-          "category_label": "Tesis Recomendada",
+          "category_label": "Tesis",
           "title": "Electroencephalography (EEG) brain computer interface (BCI) for mental states detection",
-          "summary": "Tesis académica en el área de BCI & EEG publicada por Nanyang Technological University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
-          "full_abstract": "Tesis académica en el área de BCI & EEG publicada por Nanyang Technological University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: BCI & EEG. Institución: Nanyang Technological University.",
+          "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: BCI & EEG. Institución: Nanyang Technological University.",
           "authors": "Aung Phyo Wai Aung",
           "institution": "Nanyang Technological University",
           "source": "Nanyang Technological University",
           "identifier": "DOI:10.32657/10356/166652",
           "published": "2023-06-01",
           "url": "https://doi.org/10.32657/10356/166652",
-          "open_access": true,
+          "open_access": false,
           "tags": [
-            "BCI / Neurotech",
-            "Bioseñales & IA"
-          ]
+            "BCI / Neurotech"
+          ],
+          "has_abstract": false,
+          "access": "unknown"
         },
         {
           "id": "thesis-39e1bcd2f048",
           "category": "thesis",
-          "category_label": "Tesis Recomendada",
+          "category_label": "Tesis",
           "title": "Language model assisted EEG-based brain computer interface for typing",
-          "summary": "Tesis académica en el área de BCI & EEG publicada por Northeastern University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
-          "full_abstract": "Tesis académica en el área de BCI & EEG publicada por Northeastern University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: BCI & EEG. Institución: Northeastern University.",
+          "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: BCI & EEG. Institución: Northeastern University.",
           "authors": "Mohammad Moghadamfalahi",
           "institution": "Northeastern University",
           "source": "Northeastern University",
           "identifier": "DOI:10.17760/d20238346",
           "published": "2021-05-10",
           "url": "https://doi.org/10.17760/d20238346",
-          "open_access": true,
+          "open_access": false,
           "tags": [
-            "BCI / Neurotech",
-            "Bioseñales & IA"
-          ]
+            "BCI / Neurotech"
+          ],
+          "has_abstract": false,
+          "access": "unknown"
         },
         {
           "id": "starter-microfluidics-lab-on-chip",
           "track": "Microfluídica & Diagnóstico",
           "level": "Intermedio",
-          "title": "Point-of-Care Diagnostics and Lab-on-a-Chip Systems",
-          "source": "Europe PMC · Revisión Open Access",
+          "title": "Point-of-Care Diagnostics for Global Health",
+          "source": "Annual Review of Biomedical Engineering · Revisión",
           "authors": "Yager, P., Domingo, G. J., & Gerdes, J.",
-          "year": 2020,
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7120029/",
+          "year": 2008,
+          "url": "https://doi.org/10.1146/annurev.bioeng.10.061807.160524",
           "summary": "Explica cómo miniaturizar análisis de laboratorio en chips microfluídicos de bajo costo para diagnóstico rápido en campo. Conecta física de fluidos a microescala, sensores ópticos/eléctricos y manufactura accesible.",
           "tags": [
             "Microfluídica",
@@ -1108,83 +981,28 @@
             "Diagnóstico"
           ],
           "reading_minutes": 15,
+          "identifier": "DOI:10.1146/annurev.bioeng.10.061807.160524",
+          "access": "subscription",
           "category": "starter",
           "category_label": "Ruta Into BioTech · Intermedio",
           "full_abstract": "Explica cómo miniaturizar análisis de laboratorio en chips microfluídicos de bajo costo para diagnóstico rápido en campo. Conecta física de fluidos a microescala, sensores ópticos/eléctricos y manufactura accesible.",
-          "published": "2020",
-          "open_access": true
+          "published": "2008",
+          "open_access": false
         }
       ]
     },
     {
       "date": "2026-12-18",
       "generated_at_utc": "2026-12-21T19:19:58+00:00",
-      "focus_topic": "BCI / Neurotech",
+      "focus_topic": "Biosensores",
       "counts": {
-        "total": 11,
-        "news": 3,
+        "total": 8,
+        "news": 0,
         "paper": 5,
         "thesis": 2,
         "starter": 1
       },
       "items": [
-        {
-          "id": "news-cc6f0df1fb3f",
-          "category": "news",
-          "category_label": "Noticia BioTech",
-          "title": "World’s First Fully Implanted Cochlear Implant Reaches Patients",
-          "summary": "Cochlear implants have transformed the lives of hundreds of thousands of people around the world by restoring lost hearing. But externally worn sound processors outside the ear have long been a source of friction, limiting daily activities and exposing users to stigma. A new, fully implanted cochlear implant from…",
-          "full_abstract": "Cochlear implants have transformed the lives of hundreds of thousands of people around the world by restoring lost hearing. But externally worn sound processors outside the ear have long been a source of friction, limiting daily activities and exposing users to stigma. A new, fully implanted cochlear implant from Austrian company Med-El now offers the prospect of round-the-clock hearing without any visible sign. Since the 1980s, cochlear implants have been used to bypass damaged parts of the ear in people with severe-to-profound hearing loss. Conventional devices feature an external unit worn on the back of the ear that houses a microphone, sound processor, and battery. This unit converts incoming sounds into electrical signals that are transmitted wirelessly through the scalp to an electrode array in the cochlea —a spiral shaped structure in the inner ear that converts sound waves into neural signals. Med-El CEO Ingeborg Hochmair , who developed one of the first multichannel cochlear implants in the 1970s in collaboration with her husband Erwin, says the ambition to create a fully implantable device dates back to the 1970s, but was held back by microphone and battery technology…",
-          "authors": "Edd Gent",
-          "source": "IEEE Spectrum · Biomedical",
-          "published": "2026-09-30",
-          "url": "https://spectrum.ieee.org/fully-implantable-cochlear-implant",
-          "image": "https://spectrum.ieee.org/media-library/schematic-illustration-of-a-fully-internal-cochlear-implant.jpg?id=67959917&width=1245&height=700&coordinates=0%2C187%2C0%2C188",
-          "open_access": true,
-          "tags": [
-            "BCI / Neurotech",
-            "Wearables",
-            "Implantes & IC"
-          ]
-        },
-        {
-          "id": "news-a8e036c9038b",
-          "category": "news",
-          "category_label": "Noticia BioTech",
-          "title": "Tech to Replace Animal Testing Is Almost Ready. Scientists Are Not",
-          "summary": "Seventeen years ago, cell biologist Donald Ingber and his colleagues at Harvard University’s Wyss Institute for Biologically Inspired Engineering submitted a paper to the journal Science describing their model human lung. It was smaller than a USB stick and made of a clear polymer slab containing narrow channels…",
-          "full_abstract": "Seventeen years ago, cell biologist Donald Ingber and his colleagues at Harvard University’s Wyss Institute for Biologically Inspired Engineering submitted a paper to the journal Science describing their model human lung. It was smaller than a USB stick and made of a clear polymer slab containing narrow channels, which were lined with the type of cells that line a lung’s air sacs and blood vessels. When air was pumped through hollow chambers beside the channels, the device rhythmically expanded and contracted—it “breathed.” This lifelike movement was a dramatic change from previous generations of lung models, which typically used static cultures of lung tissue that were unable to simulate the movements essential to lung function. When exposed to inflammatory proteins and bacteria, Ingber’s artificial lung reacted much as living lungs would. And exposure to silica nanoparticles used to model the effects of ultrafine particulates revealed that movement affected how tissues absorbed them. Donald Ingber led the team that developed the first human lung-on-a-chip at Harvard University’s Wyss Institute. Sam Ogden It was a powerful proof-of-principle demonstration of a system that could…",
-          "authors": "Brandon Keim",
-          "source": "IEEE Spectrum · Biomedical",
-          "published": "2026-09-29",
-          "url": "https://spectrum.ieee.org/alternatives-to-animal-testing",
-          "image": "https://spectrum.ieee.org/media-library/a-photo-shows-a-hand-holding-a-small-clear-plastic-device-with-red-and-blue-lines-inside-it.jpg?id=67819184&width=2000&height=2488&coordinates=0%2C180%2C0%2C0",
-          "open_access": true,
-          "tags": [
-            "BCI / Neurotech",
-            "Biosensores",
-            "Bioseñales & IA"
-          ]
-        },
-        {
-          "id": "news-c03329bed3d2",
-          "category": "news",
-          "category_label": "Noticia BioTech",
-          "title": "Lab on a Contact Lens Can Measure Stress Through Serotonin",
-          "summary": "A “lab on a contact lens” can measure the neurotransmitter serotonin in tears, potentially offering a novel wearable method to noninvasively analyze levels of stress, a new study finds. “Tears could become a practical, noninvasive source of biochemical information that can be measured repeatedly over time,” says…",
-          "full_abstract": "A “lab on a contact lens” can measure the neurotransmitter serotonin in tears, potentially offering a novel wearable method to noninvasively analyze levels of stress, a new study finds. “Tears could become a practical, noninvasive source of biochemical information that can be measured repeatedly over time,” says Yangzhi Zhu , director of the biomedical device center at the Terasaki Institute for Biomedical Innovation in Los Angeles. “Most biomarker testing today still relies on blood draws or isolated laboratory measurements, which provide only snapshots. A wearable platform based on a contact lens could eventually make it possible to follow biochemical changes more continuously and in everyday settings.” Stress is linked to the development of many disorders, such as depression and schizophrenia. Currently, doctors often measure stress using questionnaires or diaries, but these are highly subjective, complicating accurate evaluations. In the new study, researchers sought to create a device that measured serotonin for a potentially objective method to gauge stress. Serotonin, often called a “feel-good” hormone , plays a central role in regulating mood. It’s found mostly in the…",
-          "authors": "Charles Q. Choi",
-          "source": "IEEE Spectrum · Biomedical",
-          "published": "2026-09-24",
-          "url": "https://spectrum.ieee.org/serotonin-stress-smart-contact-lens",
-          "image": "https://spectrum.ieee.org/media-library/3d-rendering-of-a-contact-lens-equipped-with-a-squiggly-electrochemical-sensor-along-the-outer-edge-of-the-iris.jpg?id=67820733&width=1245&height=700&coordinates=0%2C62%2C0%2C63",
-          "open_access": true,
-          "tags": [
-            "BCI / Neurotech",
-            "Biosensores",
-            "Wearables"
-          ]
-        },
         {
           "id": "arxiv-5737a86391ed",
           "category": "paper",
@@ -1200,10 +1018,9 @@
           "pdf_url": "http://arxiv.org/pdf/2612.26612v1",
           "open_access": true,
           "tags": [
-            "BCI / Neurotech",
-            "Biosensores",
-            "Bioseñales & IA"
-          ]
+            "BCI / Neurotech"
+          ],
+          "access": "open"
         },
         {
           "id": "arxiv-e8a2248798fd",
@@ -1220,9 +1037,9 @@
           "pdf_url": "http://arxiv.org/pdf/2612.26484v1",
           "open_access": true,
           "tags": [
-            "BCI / Neurotech",
-            "Bioseñales & IA"
-          ]
+            "BCI / Neurotech"
+          ],
+          "access": "open"
         },
         {
           "id": "arxiv-875f5021442c",
@@ -1239,9 +1056,9 @@
           "pdf_url": "http://arxiv.org/pdf/2612.26384v1",
           "open_access": true,
           "tags": [
-            "Wearables",
-            "Bioseñales & IA"
-          ]
+            "Wearables"
+          ],
+          "access": "open"
         },
         {
           "id": "epmc-074fcc9573ef",
@@ -1258,9 +1075,9 @@
           "url": "https://europepmc.org/article/PMC/PMC13842648",
           "open_access": true,
           "tags": [
-            "Biosensores",
-            "Bioseñales & IA"
-          ]
+            "Biosensores"
+          ],
+          "access": "open"
         },
         {
           "id": "epmc-04ce471c1d24",
@@ -1277,67 +1094,73 @@
           "url": "https://europepmc.org/article/PMC/PMC13841964",
           "open_access": true,
           "tags": [
-            "Biosensores",
-            "Bioelectrónica"
-          ]
+            "Biosensores"
+          ],
+          "access": "open"
         },
         {
           "id": "thesis-f12fe034d72b",
           "category": "thesis",
-          "category_label": "Tesis Recomendada",
+          "category_label": "Tesis",
           "title": "Scalable manufacturing methods for biomedical microfluidics",
-          "summary": "Tesis académica en el área de Microfluídica Biomédica publicada por Northeastern University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
-          "full_abstract": "Tesis académica en el área de Microfluídica Biomédica publicada por Northeastern University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Microfluídica Biomédica. Institución: Northeastern University.",
+          "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Microfluídica Biomédica. Institución: Northeastern University.",
           "authors": "David Ignatius Walsh",
           "institution": "Northeastern University",
           "source": "Northeastern University",
           "identifier": "DOI:10.17760/d20213212",
           "published": "2021-05-10",
           "url": "https://doi.org/10.17760/d20213212",
-          "open_access": true,
+          "open_access": false,
           "tags": [
             "Microfluídica"
-          ]
+          ],
+          "has_abstract": false,
+          "access": "unknown"
         },
         {
           "id": "thesis-e694afa577ba",
           "category": "thesis",
-          "category_label": "Tesis Recomendada",
+          "category_label": "Tesis",
           "title": "3D printed magnetic digital microfluidics for biomedical applications",
-          "summary": "Tesis académica en el área de Microfluídica Biomédica publicada por Nanyang Technological University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
-          "full_abstract": "Tesis académica en el área de Microfluídica Biomédica publicada por Nanyang Technological University. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+          "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Microfluídica Biomédica. Institución: Nanyang Technological University.",
+          "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Microfluídica Biomédica. Institución: Nanyang Technological University.",
           "authors": "Pojchanun Kanitthamniyom",
           "institution": "Nanyang Technological University",
           "source": "Nanyang Technological University",
           "identifier": "DOI:10.32657/10356/146729",
           "published": "2021-04-19",
           "url": "https://doi.org/10.32657/10356/146729",
-          "open_access": true,
+          "open_access": false,
           "tags": [
             "Microfluídica"
-          ]
+          ],
+          "has_abstract": false,
+          "access": "unknown"
         },
         {
           "id": "starter-biomedical-instrumentation",
           "track": "Hardware Biomédico",
           "level": "Inicial",
-          "title": "Analog Front-Ends for Biopotential Measurement: Instrumentation Amplifiers & Safety",
-          "source": "Open Textbook / Analog Devices Lab",
-          "authors": "Webster, J. G. — Referencia de Instrumentación Médica",
-          "year": 2022,
+          "title": "Vital Signs Monitoring: soluciones y notas técnicas de front-ends analógicos",
+          "source": "Analog Devices · Recursos técnicos",
+          "authors": "Analog Devices",
+          "year": 2024,
           "url": "https://www.analog.com/en/solutions/healthcare/vital-signs-monitoring.html",
-          "summary": "Cómo diseñar etapas analógicas seguras para captar microvoltios del cuerpo humano: amplificadores de instrumentación, rechazo en modo común (CMRR), circuito Driven Right Leg (DRL) y aislamiento galvánico para seguridad eléctrica del paciente.",
+          "summary": "Notas técnicas y diseños de referencia para captar microvoltios del cuerpo humano con seguridad: amplificadores de instrumentación, rechazo en modo común (CMRR), circuito Driven Right Leg (DRL) y aislamiento. Para la teoría completa, el texto clásico es Medical Instrumentation de J. G. Webster (Wiley).",
           "tags": [
             "Instrumentación",
             "AFE",
             "Seguridad Eléctrica"
           ],
           "reading_minutes": 16,
+          "identifier": "",
+          "access": "free",
           "category": "starter",
           "category_label": "Ruta Into BioTech · Inicial",
-          "full_abstract": "Cómo diseñar etapas analógicas seguras para captar microvoltios del cuerpo humano: amplificadores de instrumentación, rechazo en modo común (CMRR), circuito Driven Right Leg (DRL) y aislamiento galvánico para seguridad eléctrica del paciente.",
-          "published": "2022",
-          "open_access": true
+          "full_abstract": "Notas técnicas y diseños de referencia para captar microvoltios del cuerpo humano con seguridad: amplificadores de instrumentación, rechazo en modo común (CMRR), circuito Driven Right Leg (DRL) y aislamiento. Para la teoría completa, el texto clásico es Medical Instrumentation de J. G. Webster (Wiley).",
+          "published": "2024",
+          "open_access": false
         }
       ]
     }

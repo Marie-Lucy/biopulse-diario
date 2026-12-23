@@ -2,78 +2,23 @@
   "meta": {
     "project": "BioPulse Diario",
     "subtitle": "Bitácora diaria de bioelectrónica, ingeniería biomédica, tesis y lecturas para entrar en BioTech",
-    "last_updated_utc": "2026-12-22T14:10:47+00:00",
+    "last_updated_utc": "2026-12-23T00:25:43+00:00",
     "total_editions": 5,
-    "total_items": 55,
+    "total_items": 43,
     "latest_date": "2026-12-22"
   },
   "edition": {
     "date": "2026-12-22",
     "generated_at_utc": "2026-12-22T14:10:47+00:00",
-    "focus_topic": "Biosensores",
+    "focus_topic": "Microfluídica",
     "counts": {
-      "total": 11,
-      "news": 3,
+      "total": 8,
+      "news": 0,
       "paper": 5,
       "thesis": 2,
       "starter": 1
     },
     "items": [
-      {
-        "id": "news-d5f86e1f1fa3",
-        "category": "news",
-        "category_label": "Noticia BioTech",
-        "title": "Ingestible Paper Battery Powers Biodegradable Medical Devices",
-        "summary": "Typically, if you swallow a battery, it’s a mistake that calls for a trip to the hospital. But that’s not the case with a new ingestible paper battery developed by scientists at MIT. The battery could be used to power medical devices inside the body before safely breaking down. In tests in live pigs, the paper battery…",
-        "full_abstract": "Typically, if you swallow a battery, it’s a mistake that calls for a trip to the hospital. But that’s not the case with a new ingestible paper battery developed by scientists at MIT. The battery could be used to power medical devices inside the body before safely breaking down. In tests in live pigs, the paper battery “generated sufficient power to perform meaningful functions inside the gastrointestinal tract, including meter-scale wireless communication and continuous electrical stimulation over several days,” says Giovanni Traverso , a professor of mechanical engineering at MIT. Smart Pills and Ingestible Electronics There is a broader trend in healthcare to develop smart pills . These ingestible electronics can analyze and treat the body from within in real time. However, ingestible electronics need a safe and reliable source of power. Conventional alkaline or lithium-ion batteries can prove deadly if their protective casings leak inside a person. Previous research has sought to develop energy-harvesting techniques for ingestible electronics , but these usually generate low and inconsistent levels of power. Scientists have also designed biodegradable batteries, but these often…",
-        "authors": "Charles Q. Choi",
-        "source": "IEEE Spectrum · Biomedical",
-        "published": "2026-09-23",
-        "url": "https://spectrum.ieee.org/smart-pills-ingestible-biodegradable-battery",
-        "image": "https://spectrum.ieee.org/media-library/close-up-of-a-translucent-gelatin-capsule-containing-electrodes.jpg?id=67813480&width=1245&height=700&coordinates=0%2C469%2C0%2C469",
-        "open_access": true,
-        "tags": [
-          "Biosensores",
-          "Bioseñales & IA",
-          "Bioelectrónica"
-        ]
-      },
-      {
-        "id": "news-728e5923a256",
-        "category": "news",
-        "category_label": "Noticia BioTech",
-        "title": "This Prosthetic Armband Senses Muscles With Light",
-        "summary": "Prosthetic arms and hands often stop working when wearers start to sweat. A New Zealand team of engineers and assistive technologists argues that a small change—using light-based sensors on the skin instead of electrical sensors that pick up nerve activity—could fix the problem. For decades, electrical muscle sensors…",
-        "full_abstract": "Prosthetic arms and hands often stop working when wearers start to sweat. A New Zealand team of engineers and assistive technologists argues that a small change—using light-based sensors on the skin instead of electrical sensors that pick up nerve activity—could fix the problem. For decades, electrical muscle sensors have been the default way for a device to infer the user’s desired hand, wrist, and finger motions. By placing electrodes on a prosthetic-wearer’s arm near key muscle groups, the sensors can read tiny electrical signals from the muscles. However, despite decades of refinement, electrical sensor-controlled prosthetics still face fundamental limitations, including sweat weakening the connection and the prosthetic causing discomfort and requiring frequent readjustment. For more than a decade, scientists have experimented with infrared and visible- light sensors to detect a prosthetic user’s muscle activity and use that activity to guide the prosthetic device. Last month, researchers at the University of Waikato in Hamilton, New Zealand presented new research on a light-sensor-based prosthetic. “We’ve got these papers and data out there now that say those who require…",
-        "authors": "Jason Hahr",
-        "source": "IEEE Spectrum · Biomedical",
-        "published": "2026-09-17",
-        "url": "https://spectrum.ieee.org/prosthetic-arm-electrodes-for-light",
-        "image": "https://spectrum.ieee.org/media-library/a-harness-equipped-with-various-colored-optical-and-infrared-sensing-units.jpg?id=67778078&width=1245&height=700&coordinates=0%2C187%2C0%2C188",
-        "open_access": true,
-        "tags": [
-          "Biosensores",
-          "Wearables",
-          "Implantes & IC"
-        ]
-      },
-      {
-        "id": "news-d76497334b22",
-        "category": "news",
-        "category_label": "Noticia BioTech",
-        "title": "Google DeepMind Maps 9 Billion Possible DNA Variants",
-        "summary": "DNA is often explained as a codebook or set of instructions for producing proteins, and ultimately, life. Some stretches of DNA, called genes, code for proteins, but the vast majority of DNA is considered “noncoding.” Some of it has no known function, while other segments are critical to regulating gene activity…",
-        "full_abstract": "DNA is often explained as a codebook or set of instructions for producing proteins, and ultimately, life. Some stretches of DNA, called genes, code for proteins, but the vast majority of DNA is considered “noncoding.” Some of it has no known function, while other segments are critical to regulating gene activity. These regulatory elements can interact in complicated ways, and their effects can vary across different cells and tissues. Some also influence genes located far away in the genome. Understanding how changes in DNA affect this regulation “is fundamental to understanding most disease,” says Carl de Boer , a genomicist at the University of British Columbia. That’s why researchers are working to understand what every imaginable small variation in human DNA across the entire genome might mean for gene regulation. A recent AI tool built for that purpose from Google DeepMind, AlphaGenome , was originally announced in 2025 . In January, a paper published in Nature provided more details, and the model was released for public noncommercial use. The AI model can compare an original DNA sequence with an altered one and predict how the change might affect gene expression and other…",
-        "authors": "Greg Uyeno",
-        "source": "IEEE Spectrum · Biomedical",
-        "published": "2026-09-08",
-        "url": "https://spectrum.ieee.org/alphagenome-atlas",
-        "image": "https://spectrum.ieee.org/media-library/a-glowing-blue-digital-dna-helix-with-data-patterns.jpg?id=67719885&width=1245&height=700&coordinates=0%2C62%2C0%2C63",
-        "open_access": true,
-        "tags": [
-          "Ingeniería Biomédica"
-        ]
-      },
       {
         "id": "arxiv-1d98d81b89d9",
         "category": "paper",
@@ -89,9 +34,9 @@
         "pdf_url": "http://arxiv.org/pdf/2612.35404v1",
         "open_access": true,
         "tags": [
-          "BCI / Neurotech",
-          "Bioseñales & IA"
-        ]
+          "BCI / Neurotech"
+        ],
+        "access": "open"
       },
       {
         "id": "arxiv-36884d15026e",
@@ -110,7 +55,8 @@
         "tags": [
           "BCI / Neurotech",
           "Bioseñales & IA"
-        ]
+        ],
+        "access": "open"
       },
       {
         "id": "arxiv-fbe8891f2838",
@@ -128,7 +74,8 @@
         "open_access": true,
         "tags": [
           "Bioseñales & IA"
-        ]
+        ],
+        "access": "open"
       },
       {
         "id": "epmc-fdea65ae1f4a",
@@ -145,10 +92,10 @@
         "url": "https://europepmc.org/article/PMC/PMC13838058",
         "open_access": true,
         "tags": [
-          "BCI / Neurotech",
-          "Biosensores",
-          "Wearables"
-        ]
+          "Wearables",
+          "Bioseñales & IA"
+        ],
+        "access": "open"
       },
       {
         "id": "epmc-3cc0ad45c1fe",
@@ -165,15 +112,14 @@
         "url": "https://europepmc.org/article/PMC/PMC13821261",
         "open_access": true,
         "tags": [
-          "Biosensores",
-          "Wearables",
-          "Bioseñales & IA"
-        ]
+          "Wearables"
+        ],
+        "access": "open"
       },
       {
         "id": "thesis-1cc6b211ef5d",
         "category": "thesis",
-        "category_label": "Tesis Recomendada",
+        "category_label": "Tesis",
         "title": "Vascularization of connective tissue in Organ-on-Chip",
         "summary": "Οι καλλιέργειες κυττάρων in vitro έχουν αποδειχθεί πολύτιμο εργαλείο για την προώθηση της κατανόησης της λειτουργείας και των βιολογικών μηχανισμών που διέπουν την κυτταρική συμπεριφορά in vivo και να αποκρυπτογραφήσουν τους μηχανισμούς που ενέχονται στην νόσο. Για παράδειγμα, οι διδιαστατες (2D) κυτταρικές καλλιέργειες έχουν…",
         "full_abstract": "Οι καλλιέργειες κυττάρων in vitro έχουν αποδειχθεί πολύτιμο εργαλείο για την προώθηση της κατανόησης της λειτουργείας και των βιολογικών μηχανισμών που διέπουν την κυτταρική συμπεριφορά in vivo και να αποκρυπτογραφήσουν τους μηχανισμούς που ενέχονται στην νόσο. Για παράδειγμα, οι διδιαστατες (2D) κυτταρικές καλλιέργειες έχουν χρησιμοποιηθεί στην ανακάλυψη φαρμάκων για τη μελέτη των κυτταρικών αποκρίσεων σε βιοφυσικές και βιοχημικές διεγέρσεις για πάνω από έναν αιώνα. Ωστόσο, παρά το γεγονός ότι είναι καλά αποδεκτά και έχουν συμβάλει σημαντικά στην προώθηση της κατανόησής μας για την κυτταρική βιολογία, αυξανόμενες ενδείξεις δείχνουν ότι η κυτταρική συμπεριφορά σε συστήματα 2D αποκλίνει σημαντικά από το in vivo και προβλέπουν τη φυσική κυτταρική απόκριση μόνο υπό συγκεκριμένες συνθήκες. Λόγω αυτών των περιορισμών, έχει γίνει προσπάθεια διερεύνησης εναλλακτικών τρόπων καλλιέργειας και παρατήρησης των βιολογικών ιστών. Ωστόσο, η αναδημιουργία των συνθηκών για την μίμηση βιολογικών λειτουργιών σε επίπεδο οργάνου ή η αναπαραγωγή της φυσικής και παθοφυσιολογικής απόκρισης in vitro είναι δύσκολη, εν μέρει λόγω της περιορισμένης κατανόησης της πολυπλοκότητας του βιολογικού μικροπεριβάλλοντος και της συνολικής μικροαρχιτεκτονικής του ιστού, αλλά και λόγω της περιορισμένης ικανότητάς μας να αναπαράγουμε το συγκεκριμένο όργανο-ιστό ex vivo. Ως αποτέλεσμα, χρησιμοποιούνται συνήθως τα ζωικά μοντέλα για την ανάλυση συστημικού επιπέδου σε μελέτες για τους μηχανισμούς της ανθρώπινης νόσου. Τα ζωικά μοντέλα έχουν συμβάλει σε σημαντικά ευρήματα και ανακαλύψεις στην κατανόηση των υποκείμενων μηχανισμών διαφόρων ασθενειών, ωστόσο η προγνωστική τους αξία είναι συχνά χαμηλή, οδηγώντας σε μεταφραστική στον άνθρωπο αποτυχία, εκτός από το ότι είναι κοστοβόρα και εγείρουν πολλά ζητήματα βιοηθικής Είναι πλέον γνωστό ότι περισσότερο από το 90% των φαρμάκων που εισέρχονται σε κλινικές δοκιμές αποτυγχάνουν, παρά τα θετικά αποτελέσματα σε προκλινικές δοκιμές σε πειραματοζώα. Η αποτυχία στην ανάπτυξη νέων θεραπευτικών έχει δείξει επανειλημμένα ότι τα ζωικά μοντέλα δεν μιμούνται με ακρίβεια τις ανθρώπινες φυσιολογικές αποκρίσεις ή δεν προβλέπουν με ακρίβεια την αποτελεσματικότητα και την τοξικότητα του φαρμάκου στον άνθρωπο λόγω των εγγενών βιολογικών διαφορών που υπάρχουν μεταξύ των διαφόρων ειδών σε γενετικό και ανατομικό επίπεδο. Πρόσφατες μελέτες έδειξαν ότι η τρισδιάστατη βιομιμητική καλλιέργεια που προσομοιώνει το φυσικό κυτταρικό μικροπεριβάλλον μπορεί να πετύχει τα κύτταρα να συμπεριφέρονται φυσιολογικά και ως εκ τούτου να χρησιμοποιηθεί για τη βελτίωση της προκλινικής αποτελεσματικότητας και τοξικότητας των φαρμάκων καθώς και της δοκιμής αποτελεσματικότητας in vitro, προσφέροντας μια εναλλακτική λύση στη χρήση ζωικών μοντέλων. Στοιχεία της φυσικής αρχιτεκτονικής μικροπεριβάλλοντος, συμπεριλαμβανομένων της κυτταρικής και διακυτταρικης σύνθεσης και τοπογραφίας του ιστού, η τριών διαστατική δομική γεωμετρία του καθώς και οι μηχανικές δυνάμεις όπως η διακυτταρικη τάση η κυτταρικη διάταση αντιπροσωπεύουν βασικά συστατικά για την προσομοίωση των φυσιολογικών και παθολογικών λειτουργιών των οργάνων. Τα τρισδιάστατα συστήματα κυτταροκαλλιέργειας που επιτρέπουν την προσομοίωση της in vivo πολυπλοκότητας θα μπορούσαν να γεφυρώσουν το χάσμα μεταξύ πειραματοζώων και ανθρώπων στις προκλινικές μελέτες. Μεταξύ όλων των μοντέλων in vitro οι 3D κυτταροκαλλιέργειας, που είναι γνωστές ως Organ-on-a-Chip κέρδισαν πρόσφατα δυναμική επειδή κατάφεραν να προσομοιάσουν τα επίπεδα της κυτταρικής διαφοροποίησης και της οργάνωσης των ιστών που δεν επιτυγχάνεται σε συμβατικά συστήματα δύο διαστάσεων (2D) ή τρισδιάστατων (3D) καλλιεργειών. Ο Δρ Dongeun Dan Huh, ο οποίος θεωρείται ο εφευρέτης της τεχνολογίας Organ-on-a-Chip, ανέφερε στη περίφημη δημοσίευση του: «Η ανασύσταση των λειτουργιών των πνευμόνων σε επίπεδο οργάνου σε ένα τσιπ» ότι η αναπαραγωγή της αρχιτεκτονικής των οργάνων είναι απαραίτητη για την προσομοίωση των λειτουργιών των ιστών. Στοιχεία όπως παροχή οξυγόνου, χωροχρονικές βιολογικές αποκρίσεις, τα θρεπτικά συστατικά, τα κυτταρικά συστατικά του τοπικού μικροπεριβάλλοντος, η γεωμετρία της διεπαφής μεταξύ των διαφόρων ιστών (π.χ. μεταξύ επιθηλίου και αγγειακού ενδοθηλίου) και οι μηχανικές δυνάμεις που δρουν στα κύτταρα (π.χ. μηχανικές ιστιδικης διάτασης, ροή αέρα στο κυψελιδικό επιθήλιο και ροή υγρού στο ενδοθήλιο) παίζουν καθοριστικό ρόλο στη συμπεριφορά των κυττάρων και στην ικανότητα να εκφράζουν τις φυσικές τους λειτουργίες. Επομένως, απαιτείται πρόοδος στα βιοϋλικά και την μηχανική των ιστών για την ακριβέστερη προσομοίωση των ανθρωπίνων ιστών σε ένα ελεγχόμενο μικροπεριβάλλον συγκεκριμένων πτυχών της ανθρώπινης φυσιολογίας και για την προώθηση του τομέα της μηχανικής των ανθρωπίνων ιστών και της αναγεννητικής ιατρικής. Η προσομοίωση υγιών ή ασθενών πρωτογενών κυψελιδικών φυσιολογικών ανθρώπινων κυττάρων in vitro είναι πολύ περίπλοκη και υπήρξε ιστορικά ανεπιτυχής διότι τα πρωτογενή ανθρώπινα κυψελιδικά κύτταρα είναι πολύ ευαίσθητα στο μικροπεριβάλλον και δεν έχουμε γνώση σχετικά με τις συγκεκριμένες οδούς σηματοδότησης που συμβάλλουν κυρίως στην κυτταρική επιβίωση, διαφοροποίηση και ωρίμανση στο κυψελιδικό μικροπεριβάλλον. Μια κατάσταση που έχει εκ των πραγμάτων περιορίσει έντονα την ικανότητά μας να κατασκευάσουμε in vitro μοντέλα κυψελίδων στα οποία τα πρωτογενή ανθρώπινα κυψελιδικά κύτταρα διατηρούν φαινοτύπους διαφοροποιημένους για ενήλικες, κυτταρικές λειτουργίες και συνθέτουν πρωτεΐνη επιφανειοδραστικού παράγοντα C. Κατά συνέπεια, οι παραδοσιακές in vitro 2D και 3D κυψελιδικές μέθοδοι καλλιέργειας απέτυχαν πλήρως να αναπαραγάγουν τη δομική και λειτουργική φυσιογνωμία του φυσικού κυψελιδικού ιστού και κατέληξαν σε ένα υπερ-απλουστευμένο μοντέλο του ανθρώπινου πνεύμονα, όπου τα περισσότερα από τα βασικά στοιχεία του φυσικού περιβάλλοντος είναι απόντα. Στις προσπάθειές μας να αντιμετωπίσουμε αυτόν τον περιορισμό, αναπτύξαμε μια πιο ολοκληρωμένη πλατφόρμα για την καλλιέργεια τρισδιάστατων μοντέλων ανθρώπινου επιθήλιου συνδυάζοντας τα πλεονεκτήματα που προσφέρει η τεχνολογία Organ-on-a-Chip με πλεονεκτήματα που προσφέρονται από οργανοτυπικές καλλιέργειες, οι οποίες είναι τρισδιάστατα συστήματα καλλιέργειας όπου τα κύτταρα αναπτύσσονται χρησιμοποιώντας ικριώματα κατασκευασμένα από φυσική εξωκυτταρική μήτρα (ECM) για τη διατήρηση μέρους της αρχιτεκτονικής στρώματος-επιθηλίου και των περισσότερων κυτταρικών αλληλεπιδράσεων εντός του καλλιεργημένου οργάνου. Συγκεκριμένα, αξιοποιώντας τεχνολογίες μικροκατασκευής που προέρχονται από τη βιομηχανία των μικροτσίπ, κατασκευάσαμε ένα μικρορευστό τσιπ που ενσωματώνει μια υδρογέλη με το φυσικό συστατικό του τσιπ. Αναπαράγει τα περισσότερα από τα δομικά στοιχεία της διατομής του κυψελιδικού τοιχώματος και προσομοιώνει τις μηχανικές δυνάμεις που συνήθως δρουν στα κυψελιδικά μικροπεριβάλλοντα όπως μηχανική έκταση. Ένα in vitro μοντέλο του ανθρώπινου αναπνευστικού επιθηλίου που παρέχει επαρκή μίμηση του μικροπεριβάλλοντος του πνεύμονα θα μπορούσε να διευκολύνει την ανακάλυψη φαρμάκων και να δώσει νέα εικόνα σχετικά με τους μηχανισμούς της πνευμονικής νόσου της χρόνιας αποφρακτικής πνευμονικής νόσου (ΧΑΠ), του άσθματος και της ιδιοπαθούς πνευμονικής ίνωσης (IPF) ή οξύς τραυματισμός όπως πνευμονική βλάβη που σχετίζεται με αναπνευστήρα (VALI) για την οποία δεν υπάρχουν διαθέσιμα ολοκληρωμένα μοντέλα. Τα περισσότερα από τα υπάρχοντα μοντέλα κυψελίδων δεν διαθέτουν τη βιολογική αρχιτεκτονική, την κυτταρική πολυπλοκότητα και τα μηχανικά ερεθίσματα του μικροπεριβάλλοντος που είναι απαραίτητα για την προσομοίωση των μηχανισμών της νόσου. Στην ερευνητική μας εργασία περιγράφουμε την ανάπτυξη ενός τρισδιάστατου ανθρώπινου αναπνευστικού «Alveolus-Chip» που ενσωματώνει ένα διάμεσο διαμέρισμα περιέχον ινοβλάστες πνευμόνων επενδυμένους με επιθηκθακα πνευμονικά κύτταρα και μικροαγγειακά πνευμονικά ενδοθηλιακά κύτταρα. Το διάμεσο διαμέρισμα παρέχει δομική και λειτουργική υποστήριξη στο κυψελιδικό επιθήλιο και προάγει την ωρίμανση των ειδικών για τον ιστό βιοδείκτες. Δείχνουμε για πρώτη φορά ότι πρωτογενή ανθρώπινα κυψελιδικά κύτταρα συν-καλλιεργούμενα με πρωτογενείς ανθρώπινους πνευμονικούς ινοβλάστες και μικροαγγειακά ενδοθηλιακά κύτταρα, εκτεθειμένα σε κινήσεις αέρα και αναπνοής, εκφράζουν συγκεκριμένους βιοδείκτες του ιστού και εκκρίνουν τις σχετικές διαλυτές επιφανειοδραστικές πρωτεΐνες. Τα μοντέλα συν-καλλιέργειας που χρησιμοποιούν ανθρώπινα πρωτογενή επιθηλιακά, μεσεγχυματικά και ενδοθηλιακά κύτταρα είναι ιδιαίτερα σημαντικά στην προσπάθεια της ανακάλυψης φαρμάκων και της δοκιμής φαρμάκων, επειδή ο μεταβολισμός φαρμάκων είναι μια ειδική για κάθε είδος διαδικασία. Το μοντέλο Alveolus-Chip χρησιμοποιήθηκε για να προσομοιώσει μερικές από τις βασικές πτυχές της οξείας και χρόνιας πνευμονικής βλάβης που προκαλείται από οξειδωτικό στρες, συμπεριλαμβανομένης της απώλειας διεπαφής αέρα-υγρού, απελευθέρωση προφλεγμονωδών κυτοκινών και σχηματισμός θρόμβων αιμοπεταλίων. Δείχνουμε ότι η αγγειακή χορήγηση θεραπευτικών ενώσεων με στόχευση της οδού Nrf2 προστατεύει το Alveolus-Chip από οξείες βλάβες οξειδωτικού στρες και μειώνει τη φλεγμονώδη απόκριση. Η προσέγγισή μας βασίστηκε στην καλύτερη μίμηση του φυσικού μικροπεριβάλλοντος των ανθρώπινων πνευμονικών ιστών που υποστήριξε τη διαφοροποίηση των κυψελιδικών κυττάρων και εν μέρει τις λειτουργίες του κυψελίδας. Το μοντέλο Alveolus-Chip, θα μπορούσε να συμβάλει στη βελτίωση της λειτουργικότητας και άλλων μοντέλων οργάνων, να βοηθήσει στην προσομοίωση της συστημικής απόκρισης του ανθρώπινου σώματος, συνδυάζοντας και συνδέοντας πολλαπλά μοντέλα τσιπ οργάνων μέσω ενός ολοκληρωμένου μικρορευστικού κυκλοφορικού συστήματος που θα χρησίμευε στο μέλλον στην αντικατάσταση των πειραματόζωων.",
@@ -183,37 +129,40 @@
         "identifier": "DOI:10.12681/eadd/49978",
         "published": "2021-11-11",
         "url": "https://doi.org/10.12681/eadd/49978",
-        "open_access": true,
+        "open_access": false,
         "tags": [
           "Microfluídica"
-        ]
+        ],
+        "access": "unknown"
       },
       {
         "id": "thesis-e47ad1aa30ef",
         "category": "thesis",
-        "category_label": "Tesis Recomendada",
+        "category_label": "Tesis",
         "title": "Lab-on-a-chip surface plasmon resonance biosensor for multiplex bioassays",
-        "summary": "Tesis académica en el área de Organ-on-Chip publicada por University of Twente. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
-        "full_abstract": "Tesis académica en el área de Organ-on-Chip publicada por University of Twente. Documento recomendado para profundizar en metodología experimental, estado del arte y diseño técnico en ingeniería biomédica y bioelectrónica.",
+        "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Organ-on-Chip. Institución: University of Twente.",
+        "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Organ-on-Chip. Institución: University of Twente.",
         "authors": "G. Krishnamoorthy",
         "institution": "University of Twente",
         "source": "University of Twente",
         "identifier": "DOI:10.3990/1.9789036529952",
         "published": "2010-02-05",
         "url": "https://doi.org/10.3990/1.9789036529952",
-        "open_access": true,
+        "open_access": false,
         "tags": [
           "Biosensores",
           "Microfluídica"
-        ]
+        ],
+        "has_abstract": false,
+        "access": "unknown"
       },
       {
         "id": "starter-flexible-epidermal-electronics",
         "track": "Electrónica Epidérmica",
         "level": "Intermedio",
-        "title": "Epidermal Electronics: Ultrathin, Skin-Like Circuits for Continuous Monitoring",
-        "source": "Science / Northwestern Bioelectronics",
-        "authors": "Kim, D.-H., Lu, N., Ma, R., & Rogers, J. A.",
+        "title": "Epidermal Electronics",
+        "source": "Science · Artículo de investigación",
+        "authors": "Kim, D.-H., Lu, N., Ma, R., Kim, Y.-S., Kim, R.-H., Wang, S., et al. (Rogers, J. A.)",
         "year": 2011,
         "url": "https://doi.org/10.1126/science.1206157",
         "summary": "Artículo seminal que inauguró los parches electrónicos ultrafinos con propiedades mecánicas equivalentes a la epidermis humana. Imprescindible para comprender el futuro de los monitores neonatales y sensores adhesivos sin cables.",
@@ -223,11 +172,13 @@
           "Bioelectrónica"
         ],
         "reading_minutes": 14,
+        "identifier": "DOI:10.1126/science.1206157",
+        "access": "subscription",
         "category": "starter",
         "category_label": "Ruta Into BioTech · Intermedio",
         "full_abstract": "Artículo seminal que inauguró los parches electrónicos ultrafinos con propiedades mecánicas equivalentes a la epidermis humana. Imprescindible para comprender el futuro de los monitores neonatales y sensores adhesivos sin cables.",
         "published": "2011",
-        "open_access": true
+        "open_access": false
       }
     ]
   }

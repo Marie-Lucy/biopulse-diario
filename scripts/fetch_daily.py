@@ -95,15 +95,37 @@ REQUIRED_BIOMED_KEYWORDS = (
     "tissue",
 )
 
-TOPIC_TAG_RULES = [
-    ("BCI / Neurotech", ("brain-computer", "neural", "eeg", "neuro", "cortex", "cochlear", "bci", "optogenetic", "intracortical")),
-    ("Biosensores", ("biosensor", "sensor", "sweat", "glucose", "electrochemical", "aptamer", "biomarker", "lactate", "biomolecule")),
-    ("Wearables", ("wearable", "epidermal", "skin", "patch", "flexible", "stretchable", "smartwatch", "textile")),
-    ("Implantes & IC", ("implant", "pacemaker", "cmos", "65 nm", "mote", "wireless power", "telemetry", "prosthe", "cochlear")),
-    ("Bioseñales & IA", ("ecg", "emg", "ppg", "eeg", "decoding", "clinical", "stroke", "signal")),
-    ("Microfluídica", ("microfluidic", "lab-on-a-chip", "organ-on-chip", "point-of-care", "droplet")),
-    ("Bioelectrónica", ("bioelectronic", "pedot", "organic", "transistor", "oect", "electrode", "hydrogel")),
+# Etiquetas temáticas por puntaje: una coincidencia en el título vale 3 y en el
+# resumen vale 1; una etiqueta necesita al menos 2 puntos. Los patrones usan
+# límites de palabra para no confundir "sensor" genérico con un biosensor.
+TOPIC_TAG_RULES: list[tuple[str, tuple[str, ...]]] = [
+    ("BCI / Neurotech", (r"brain[- ]computer", r"\bbci\b", r"\beeg\b", r"electroencephalog", r"neural (?:interface|decoding|recording|implant)",
+                         r"intracortical", r"\bcortex\b", r"cochlear", r"optogenetic", r"neurotech", r"neuroprosthe", r"\bfnirs\b")),
+    ("Biosensores", (r"biosensor", r"electrochemical sens", r"\bglucose\b", r"\bsweat\b", r"\blactate\b", r"aptamer",
+                     r"biomarker detection", r"surface plasmon", r"\bspr\b", r"immunosensor", r"\bbiomolecule detection")),
+    ("Wearables", (r"wearable", r"epidermal", r"smartwatch", r"e-textile", r"skin[- ]mounted", r"\bpatch(?:es)?\b",
+                   r"armband", r"on-body")),
+    ("Implantes & IC", (r"implant", r"pacemaker", r"\bcmos\b", r"ingestible", r"wireless power", r"telemetry",
+                        r"\bprosthe", r"battery", r"\bmote\b", r"integrated circuit", r"\basic\b")),
+    ("Bioseñales & IA", (r"\becg\b", r"electrocardiog", r"\bemg\b", r"electromyog", r"\bppg\b", r"photoplethysmog",
+                         r"signal processing", r"deep learning", r"machine learning", r"\bdecoding\b")),
+    ("Microfluídica", (r"microfluidic", r"lab[- ]on[- ]a[- ]chip", r"organ[- ]on[- ](?:a[- ])?chip", r"point[- ]of[- ]care", r"droplet")),
+    ("Bioelectrónica", (r"bioelectronic", r"\bpedot", r"organic electrochemical", r"\boect\b", r"\bhydrogel electrode",
+                        r"neuromodulat", r"vagus nerve", r"electroceutical")),
 ]
+
+# Rotación editorial del "foco del día" (antes salía casi siempre la etiqueta
+# más frecuente, BCI / Neurotech).
+FOCUS_ROTATION = [label for label, _ in TOPIC_TAG_RULES]
+
+# Una "noticia del día" no puede tener más de este número de días.
+MAX_NEWS_AGE_DAYS = 30
+
+# Nivel de acceso de cada fuente: "open" (licencia abierta), "free" (lectura
+# gratuita sin licencia abierta), "subscription" o "unknown".
+ACCESS_LEVELS = ("open", "free", "subscription", "unknown")
+
+THESIS_NO_ABSTRACT = "Crossref no incluye resumen para esta tesis."
 
 
 def http_get(url: str, timeout: int = 18) -> bytes:
@@ -139,17 +161,39 @@ def stable_id(prefix: str, seed: str) -> str:
     return f"{prefix}-{digest}"
 
 
-def infer_tags(text: str, fallback: str = "Bioelectrónica") -> list[str]:
-    lower = text.lower()
-    tags: list[str] = []
-    for label, keywords in TOPIC_TAG_RULES:
-        if any(kw in lower for kw in keywords):
-            tags.append(label)
-        if len(tags) == 3:
-            break
-    if not tags:
-        tags.append(fallback)
-    return tags
+def infer_tags(title: str, body: str = "", fallback: str = "Bioelectrónica") -> list[str]:
+    title_l = (title or "").lower()
+    body_l = (body or "").lower()
+    scored: list[tuple[int, int, str]] = []
+    for order, (label, patterns) in enumerate(TOPIC_TAG_RULES):
+        score = 0
+        for pat in patterns:
+            if re.search(pat, title_l):
+                score += 3
+            elif re.search(pat, body_l):
+                score += 1
+        if score >= 2:
+            scored.append((-score, order, label))
+    scored.sort()
+    tags = [label for _, _, label in scored[:3]]
+    return tags or [fallback]
+
+
+def is_stale_news(published: str, edition_date: dt.date) -> bool:
+    try:
+        pub = dt.date.fromisoformat(published[:10])
+    except (TypeError, ValueError):
+        return True  # sin fecha fiable no se publica como noticia del día
+    return (edition_date - pub).days > MAX_NEWS_AGE_DAYS
+
+
+def pick_focus_topic(items: list[dict[str, Any]], day_index: int) -> str:
+    present = {t for it in items for t in it.get("tags", [])}
+    for shift in range(len(FOCUS_ROTATION)):
+        label = FOCUS_ROTATION[(day_index + shift) % len(FOCUS_ROTATION)]
+        if label in present:
+            return label
+    return FOCUS_ROTATION[day_index % len(FOCUS_ROTATION)]
 
 
 def is_biomed_relevant(text: str) -> bool:
@@ -157,7 +201,9 @@ def is_biomed_relevant(text: str) -> bool:
     return any(kw in lower for kw in REQUIRED_BIOMED_KEYWORDS)
 
 
-def fetch_ieee_news(seen_urls: set[str], limit: int = 3, start_offset: int = 0) -> list[dict[str, Any]]:
+def fetch_ieee_news(
+    seen_urls: set[str], edition_date: dt.date, limit: int = 3, start_offset: int = 0
+) -> list[dict[str, Any]]:
     url = "https://spectrum.ieee.org/feeds/topic/biomedical.rss"
     items: list[dict[str, Any]] = []
     try:
@@ -185,6 +231,8 @@ def fetch_ieee_news(seen_urls: set[str], limit: int = 3, start_offset: int = 0) 
             published = parsedate_to_datetime(pub_date_raw).date().isoformat()
         except Exception:
             published = ""
+        if is_stale_news(published, edition_date):
+            continue
 
         creator = clean_text(
             node.findtext("{http://purl.org/dc/elements/1.1/}creator")
@@ -205,8 +253,9 @@ def fetch_ieee_news(seen_urls: set[str], limit: int = 3, start_offset: int = 0) 
                 "published": published,
                 "url": link,
                 "image": image_url,
-                "open_access": True,
-                "tags": infer_tags(f"{title} {summary}", "Ingeniería Biomédica"),
+                "access": "free",
+                "open_access": False,
+                "tags": infer_tags(title, summary, "Ingeniería Biomédica"),
             }
         )
         if len(items) >= limit:
@@ -276,8 +325,9 @@ def fetch_arxiv_papers(seen_urls: set[str], limit: int = 3, start_offset: int = 
                 "published": published,
                 "url": entry_url,
                 "pdf_url": pdf_url,
+                "access": "open",
                 "open_access": True,
-                "tags": infer_tags(f"{title} {abstract}", "Preprint BioTech"),
+                "tags": infer_tags(title, abstract, "Preprint BioTech"),
             }
         )
         if len(items) >= limit:
@@ -356,8 +406,9 @@ def fetch_europepmc_papers(seen_urls: set[str], limit: int = 3, page: int = 1) -
                 "published": published,
                 "cited_by": cited,
                 "url": link,
+                "access": "open",
                 "open_access": True,
-                "tags": infer_tags(f"{title} {abstract}", "Investigación Biomédica"),
+                "tags": infer_tags(title, abstract, "Investigación Biomédica"),
             }
         )
         if len(items) >= limit:
@@ -420,12 +471,11 @@ def fetch_crossref_theses(
             authors_str = ", ".join(author_names) if author_names else inst_name
 
             abstract = clean_text(work.get("abstract"))
-            if not abstract:
-                abstract = (
-                    f"Tesis académica en el área de {topic_es} publicada por {inst_name}. "
-                    f"Documento recomendado para profundizar en metodología experimental, estado del arte "
-                    f"y diseño técnico en ingeniería biomédica y bioelectrónica."
-                )
+            has_abstract = bool(abstract)
+            if not has_abstract:
+                abstract = f"{THESIS_NO_ABSTRACT} Tema de búsqueda: {topic_es}. Institución: {inst_name}."
+            licenses = " ".join(lic.get("URL", "") for lic in (work.get("license") or []))
+            access = "open" if "creativecommons.org" in licenses else "unknown"
 
             doi = work.get("DOI", "")
             published = extract_crossref_year(work)
@@ -434,7 +484,7 @@ def fetch_crossref_theses(
                 {
                     "id": stable_id("thesis", link),
                     "category": "thesis",
-                    "category_label": "Tesis Recomendada",
+                    "category_label": "Tesis",
                     "title": title,
                     "summary": truncate(abstract, 340),
                     "full_abstract": abstract,
@@ -444,8 +494,10 @@ def fetch_crossref_theses(
                     "identifier": f"DOI:{doi}" if doi else "",
                     "published": published,
                     "url": link,
-                    "open_access": True,
-                    "tags": infer_tags(f"{title} {topic_es}", topic_es),
+                    "access": access,
+                    "open_access": access == "open",
+                    "has_abstract": has_abstract,
+                    "tags": infer_tags(title, abstract if has_abstract else topic_es, topic_es),
                 }
             )
             seen_urls.add(link)
@@ -468,7 +520,8 @@ def pick_starter_reading(curriculum: list[dict[str, Any]], day_index: int) -> di
     pick["category_label"] = f"Ruta Into BioTech · {pick.get('level', 'Inicial')}"
     pick["full_abstract"] = pick.get("summary", "")
     pick["published"] = str(pick.get("year", ""))
-    pick["open_access"] = True
+    pick["access"] = pick.get("access", "unknown")
+    pick["open_access"] = pick["access"] == "open"
     return pick
 
 
@@ -487,9 +540,9 @@ def build_edition(
     curriculum: list[dict[str, Any]],
     batch_offset: int = 0,
 ) -> dict[str, Any]:
-    day_index = edition_date.timetuple().tm_yday + edition_date.year * 366
+    day_index = edition_day_index(edition_date)
 
-    news = fetch_ieee_news(seen_urls, limit=3, start_offset=batch_offset * 3)
+    news = fetch_ieee_news(seen_urls, edition_date, limit=3, start_offset=batch_offset * 3)
     for it in news:
         seen_urls.add(it["url"])
 
@@ -512,12 +565,7 @@ def build_edition(
     if starter:
         all_items.append(starter)
 
-    # Elegir tema editorial del día según la etiqueta más frecuente
-    tag_counts: dict[str, int] = {}
-    for item in all_items:
-        for t in item.get("tags", []):
-            tag_counts[t] = tag_counts.get(t, 0) + 1
-    top_topic = max(tag_counts.items(), key=lambda x: x[1])[0] if tag_counts else "Bioelectrónica"
+    top_topic = pick_focus_topic(all_items, day_index)
 
     return {
         "date": edition_date.isoformat(),
@@ -532,6 +580,54 @@ def build_edition(
         },
         "items": all_items,
     }
+
+
+def edition_day_index(edition_date: dt.date) -> int:
+    return edition_date.timetuple().tm_yday + edition_date.year * 366
+
+
+def reprocess_archive(archive: dict[str, Any], curriculum: list[dict[str, Any]]) -> None:
+    """Aplica las reglas actuales (etiquetas, acceso, frescura de noticias,
+    foco del día y lectura de la Ruta) a las ediciones ya guardadas, sin red."""
+    by_id = {c["id"]: c for c in curriculum}
+    for ed in archive.get("editions", []):
+        ed_date = dt.date.fromisoformat(ed["date"])
+        kept: list[dict[str, Any]] = []
+        for item in ed.get("items", []):
+            cat = item.get("category")
+            if cat == "news" and is_stale_news(item.get("published", ""), ed_date):
+                continue
+            if cat == "starter":
+                fresh = by_id.get(item.get("id"))
+                if fresh:
+                    item = pick_starter_reading([fresh], 0) or item
+                kept.append(item)
+                continue
+            if cat == "thesis":
+                item["category_label"] = "Tesis"
+                abstract = item.get("full_abstract", "")
+                if abstract.startswith("Tesis académica en el área de"):
+                    m = re.match(r"Tesis académica en el área de (.+?) publicada por (.+?)\. ", abstract)
+                    topic, inst = (m.group(1), m.group(2)) if m else ("", item.get("institution", ""))
+                    abstract = f"{THESIS_NO_ABSTRACT} Tema de búsqueda: {topic}. Institución: {inst}."
+                    item["full_abstract"] = abstract
+                    item["summary"] = abstract
+                    item["has_abstract"] = False
+                item.setdefault("access", "unknown")
+            elif cat == "news":
+                item["access"] = "free"
+            else:
+                item["access"] = "open"
+            item["open_access"] = item["access"] == "open"
+            body = item.get("full_abstract", "") if item.get("has_abstract", True) else ""
+            item["tags"] = infer_tags(item.get("title", ""), body, (item.get("tags") or ["Bioelectrónica"])[0])
+            kept.append(item)
+        ed["items"] = kept
+        ed["focus_topic"] = pick_focus_topic(kept, edition_day_index(ed_date))
+        counts = {"total": len(kept), "news": 0, "paper": 0, "thesis": 0, "starter": 0}
+        for it in kept:
+            counts[it.get("category", "paper")] = counts.get(it.get("category", "paper"), 0) + 1
+        ed["counts"] = counts
 
 
 def save_outputs(archive: dict[str, Any], curriculum: list[dict[str, Any]]) -> None:
@@ -585,6 +681,11 @@ def main() -> int:
         action="store_true",
         help="No regenera ni sobreescribe archivos si la edición de la fecha objetivo ya existe.",
     )
+    parser.add_argument(
+        "--reprocess",
+        action="store_true",
+        help="Sin red: reaplica etiquetas, acceso, frescura y foco al archivo existente.",
+    )
     args = parser.parse_args()
 
     today_utc = dt.datetime.now(dt.timezone.utc).date()
@@ -595,6 +696,11 @@ def main() -> int:
     editions_by_date: dict[str, dict[str, Any]] = {
         ed["date"]: ed for ed in archive.get("editions", [])
     }
+
+    if args.reprocess:
+        reprocess_archive(archive, curriculum)
+        save_outputs(archive, curriculum)
+        return 0
 
     if args.skip_if_exists and target_date.isoformat() in editions_by_date:
         print(f"[INFO] La edición {target_date.isoformat()} ya existe; ejecución de respaldo omitida.")
