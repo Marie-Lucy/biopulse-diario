@@ -20,6 +20,9 @@
     <span class="ambient__blob ambient__blob--amber"></span>
   </div>
 
+  <!-- Luciérnagas ambientales y estela interactiva del cursor -->
+  <canvas id="firefly-canvas" class="firefly-canvas" aria-hidden="true"></canvas>
+
   <!-- 1. Navbar fija, transparente al inicio -->
   <header id="navbar" class="navbar">
     <div class="container navbar__inner">
@@ -51,13 +54,19 @@
     </div>
   </header>
 
-  <!-- 2. Hero de pantalla completa sobre negro puro + jardín Bio-Tech WebP en base -->
+  <!-- 2. Hero con diorama botánico nocturno en 3 capas paralaje -->
   <section id="top" class="hero">
-    <div id="hero-artwork-wrap" class="hero__artwork-wrap" aria-hidden="true">
-      <img src="./assets/hero-biotech.webp" alt="" class="hero__artwork" width="1536" height="864" decoding="async" fetchpriority="high" />
-      <div class="hero__artwork-mask"></div>
+    <div class="hero__diorama" aria-hidden="true">
+      <div id="hero-layer-sky" class="hero__layer hero__layer--sky">
+        <img src="./assets/scene-sky.webp" alt="" width="1024" height="576" decoding="async" fetchpriority="high" />
+      </div>
+      <div id="hero-layer-moss" class="hero__layer hero__layer--moss">
+        <img src="./assets/scene-moss.webp" alt="" width="1024" height="576" decoding="async" fetchpriority="high" />
+      </div>
+      <div id="hero-layer-flora" class="hero__layer hero__layer--flora">
+        <img src="./assets/scene-flora.webp" alt="" width="1024" height="576" decoding="async" fetchpriority="high" />
+      </div>
     </div>
-    <div class="hero__fade-bottom" aria-hidden="true"></div>
     <div class="hero__glow" aria-hidden="true"></div>
 
     <div class="container hero__inner">
@@ -147,8 +156,11 @@
     </div>
   </section>
 
-  <!-- 5. Cierre CTA sobrio monocromático -->
-  <section class="cta-section" aria-label="Ruta Into BioTech">
+  <!-- 5. Cierre CTA con el jardín bioelectrónico clásico emergiendo al hacer scroll -->
+  <section class="cta-section cta-section--garden" aria-label="Ruta Into BioTech">
+    <div id="cta-garden-wrap" class="cta__garden-wrap" aria-hidden="true">
+      <img src="./assets/hero-biotech.webp" alt="" class="cta__garden-img" width="1024" height="576" loading="lazy" decoding="async" />
+    </div>
     <div class="container cta-section__inner">
       <div class="logo-rings logo-rings--lg" aria-hidden="true">
         <span class="logo-rings__inner"></span>
@@ -206,6 +218,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="liquid-glass.js"></script>
+  <script src="fireflies.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

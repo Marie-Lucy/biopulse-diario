@@ -1087,8 +1087,12 @@ body.liquid-glass-backdrop {
    ───────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .ambient__blob,
-  .hero__glow {
-    animation: none;
+  .hero__glow,
+  .hero__layer img {
+    animation: none !important;
+  }
+  .firefly-canvas {
+    display: none;
   }
   .reveal {
     opacity: 1;
@@ -1110,3 +1114,194 @@ body.liquid-glass-backdrop {
     animation: none;
   }
 }
+
+/* ─────────────────────────────────────────────────────────
+   Fireflies Canvas & 3-Layer Nocturnal Botanical Diorama
+   ───────────────────────────────────────────────────────── */
+.firefly-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.hero {
+  position: relative;
+  min-height: min(94vh, 860px);
+}
+
+.hero__diorama {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(1320px, 100%);
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0%, #000 18%, #000 76%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0%, #000 18%, #000 76%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.hero__layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  transform: translate3d(0, 0, 0) scale(1.03);
+}
+
+.hero__layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+}
+
+.hero__layer--sky {
+  z-index: 1;
+}
+
+.hero__layer--sky img {
+  object-position: center 42%;
+  opacity: 0.92;
+  animation: sky-drift 28s ease-in-out infinite alternate;
+}
+
+.hero__layer--moss {
+  z-index: 2;
+}
+
+.hero__layer--moss img {
+  opacity: 0.96;
+  transform-origin: 50% 100%;
+  animation: moss-breathe 14s ease-in-out infinite alternate;
+}
+
+.hero__layer--flora {
+  z-index: 3;
+}
+
+.hero__layer--flora img {
+  opacity: 0.98;
+  transform-origin: 78% 100%;
+  animation: flora-sway 11s ease-in-out infinite alternate;
+}
+
+/* Soft center scrim behind Hero headline & search capsule for effortless AA contrast */
+.hero__diorama::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: radial-gradient(ellipse 56% 52% at 50% 42%, rgba(3, 5, 4, 0.58) 0%, rgba(3, 5, 4, 0.22) 60%, transparent 100%);
+}
+
+@keyframes sky-drift {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.045) translateY(-6px); }
+}
+
+@keyframes moss-breathe {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-4px) scale(1.015); }
+}
+
+@keyframes flora-sway {
+  0% { transform: rotate(-0.85deg) translateX(0px); }
+  50% { transform: rotate(0.65deg) translateX(3px); }
+  100% { transform: rotate(-0.35deg) translateX(-2px); }
+}
+
+/* ─────────────────────────────────────────────────────────
+   Closing CTA Section — Classic Bio-Tech Garden on Scroll
+   ───────────────────────────────────────────────────────── */
+.cta-section--garden {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cta__garden-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  transform: translate3d(-50%, 0, 0);
+  width: min(1140px, 100%);
+  height: min(460px, 92%);
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.52) 32%, #000 66%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.52) 32%, #000 66%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.cta__garden-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+  opacity: 0.72;
+}
+
+.cta-section--garden::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 62% 60% at 50% 45%, rgba(3, 5, 4, 0.74) 0%, rgba(3, 5, 4, 0.34) 68%, transparent 100%);
+}
+
+.cta-section--garden .cta-section__inner {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 680px) {
+  .hero {
+    min-height: 78vh;
+  }
+  .hero__diorama {
+    width: 100%;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 0%, #000 18%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 0%, #000 18%, #000 78%, transparent 100%);
+  }
+  .hero__diorama::after {
+    background: radial-gradient(ellipse 85% 65% at 50% 45%, rgba(3, 5, 4, 0.76) 0%, rgba(3, 5, 4, 0.44) 68%, rgba(3, 5, 4, 0.18) 100%);
+  }
+  .hero__layer--flora img {
+    object-position: 82% bottom;
+    opacity: 0.72;
+  }
+  .cta__garden-wrap {
+    width: 100%;
+    height: 320px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 35%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 35%, #000 72%, transparent 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .firefly-canvas {
+    display: none;
+  }
+  .hero__layer img {
+    animation: none;
+  }
+}
+
