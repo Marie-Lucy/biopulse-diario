@@ -10,8 +10,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="liquid-glass.css" />
+  <script>
+    /* Set the theme before first paint so the glass never flashes the wrong one. */
+    (function () {
+      try {
+        var t = localStorage.getItem('biopulse_theme_v4');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body>
+<body class="liquid-glass-backdrop">
+  <!-- Malla ambiental: lo que el vidrio refracta -->
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__blob ambient__blob--moss"></span>
+    <span class="ambient__blob ambient__blob--teal"></span>
+    <span class="ambient__blob ambient__blob--amber"></span>
+  </div>
+
   <!-- 1. Navbar fija, transparente al inicio -->
   <header id="navbar" class="navbar">
     <div class="container navbar__inner">
@@ -35,11 +52,11 @@
       </div>
 
       <div class="navbar__actions">
-        <button id="btn-open-saved" class="glass-pill-btn liquid-glass" type="button" aria-label="Abrir mi lista de lectura">
+        <button id="btn-open-saved" class="glass-pill-btn liquid-glass" data-glass type="button" aria-label="Abrir mi lista de lectura">
           <span>Mi lista</span>
           <span id="saved-count" class="count-chip">0</span>
         </button>
-        <button id="btn-theme" class="glass-circle-btn liquid-glass" type="button" aria-label="Cambiar entre tema oscuro y claro">
+        <button id="btn-theme" class="glass-circle-btn liquid-glass" data-glass type="button" aria-label="Cambiar entre tema oscuro y claro">
           <span id="theme-icon" aria-hidden="true">☀</span>
         </button>
       </div>
@@ -53,6 +70,7 @@
       <div class="hero__artwork-mask"></div>
     </div>
     <div class="hero__fade-bottom" aria-hidden="true"></div>
+    <div class="hero__glow" aria-hidden="true"></div>
 
     <div class="container hero__inner">
       <div class="hero__proof fade-up">
@@ -70,7 +88,7 @@
         Noticias clínicas, preprints de arXiv, tesis universitarias y una ruta abierta para entrar en BioTech — actualizados automáticamente.
       </p>
 
-      <form id="hero-search-form" class="hero__capsule liquid-glass fade-up" role="search">
+      <form id="hero-search-form" class="hero__capsule liquid-glass fade-up" data-glass role="search">
         <label for="hero-search-input" class="sr-only">Buscar en el archivo biomédico</label>
         <input id="hero-search-input" class="hero__capsule-input" type="search" placeholder="Buscar EEG, biosensor, tesis…" autocomplete="off" />
         <button type="submit" class="btn-solid-pill">Explorar</button>
@@ -160,7 +178,7 @@
       </p>
       <div class="cta-buttons">
         <button type="button" class="btn-cta-solid" id="btn-closing-curriculum">Abrir Ruta Into BioTech</button>
-        <a href="https://github.com/Marie-Lucy/biopulse-diario" target="_blank" rel="noopener noreferrer" class="btn-cta-glass liquid-glass">Ver código en GitHub ↗</a>
+        <a href="https://github.com/Marie-Lucy/biopulse-diario" target="_blank" rel="noopener noreferrer" class="btn-cta-glass liquid-glass" data-glass>Ver código en GitHub ↗</a>
       </div>
     </div>
   </section>
@@ -182,20 +200,17 @@
   <div id="backdrop" class="backdrop" aria-hidden="true"></div>
 
   <!-- Modal lector de detalle -->
-  <article id="reader-modal" class="reader-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+  <article id="reader-modal" class="reader-modal liquid-glass liquid-glass--modal" data-glass role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
     <div class="reader-modal__header">
       <div id="modal-badges"></div>
       <button id="btn-close-modal" class="close-btn" type="button" aria-label="Cerrar lectura">&times;</button>
     </div>
     <h2 id="modal-title" class="reader-modal__title"></h2>
-    <div id="modal-meta" class="reader-modal__meta"></div>
-    <div id="modal-tags" class="card-tags"></div>
-    <p id="modal-abstract" class="reader-modal__abstract"></p>
-    <div id="modal-cta" class="reader-modal__cta"></div>
+        <div id="modal-details"></div>
   </article>
 
   <!-- Drawer de Mi Lista de Lectura -->
-  <aside id="saved-drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Mi lista de lectura" aria-hidden="true">
+  <aside id="saved-drawer" class="drawer liquid-glass-menu" role="dialog" aria-modal="true" aria-label="Mi lista de lectura" aria-hidden="true">
     <div class="drawer__header">
       <h3>Mi Lista de Lectura</h3>
       <button id="btn-close-drawer" class="close-btn" type="button" aria-label="Cerrar lista">&times;</button>
@@ -209,6 +224,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="liquid-glass.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
