@@ -16,6 +16,7 @@ import html
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -46,6 +47,21 @@ DISSERTATION_TOPICS = [
     ("biophotonics optical biosensor", "Biofotónica"),
     ("neuromodulation vagus nerve stimulation", "Neuromodulación"),
 ]
+
+DISSERTATION_TOPICS_EN = {
+    "Bioelectrónica": "Bioelectronics",
+    "Biosensores Wearables": "Wearable Biosensors",
+    "Interfaces Neurales": "Neural Interfaces",
+    "Sensores Electroquímicos": "Electrochemical Sensors",
+    "Microfluídica Biomédica": "Biomedical Microfluidics",
+    "BCI & EEG": "BCI & EEG",
+    "Electrónica Flexible": "Flexible Electronics",
+    "Implantes Biomédicos": "Biomedical Implants",
+    "Organ-on-Chip": "Organ-on-Chip",
+    "Prótesis Mioeléctricas": "Myoelectric Prostheses",
+    "Biofotónica": "Biophotonics",
+    "Neuromodulación": "Neuromodulation",
+}
 
 REQUIRED_BIOMED_KEYWORDS = (
     "bioelectronic",
@@ -126,6 +142,9 @@ MAX_NEWS_AGE_DAYS = 120
 ACCESS_LEVELS = ("open", "free", "subscription", "unknown")
 
 THESIS_NO_ABSTRACT = "Crossref no incluye resumen para esta tesis."
+THESIS_NO_ABSTRACT_EN = "Crossref does not include an abstract for this dissertation."
+
+_TRANSLATION_CACHE: dict[tuple[str, str], tuple[str, str]] = {}
 
 
 def http_get(url: str, timeout: int = 18) -> bytes:
@@ -159,6 +178,245 @@ def truncate(text: str, limit: int = 340) -> str:
 def stable_id(prefix: str, seed: str) -> str:
     digest = hashlib.sha256(seed.encode("utf-8")).hexdigest()[:12]
     return f"{prefix}-{digest}"
+
+
+def _split_for_translation(text: str, max_len: int = 950) -> list[str]:
+    if len(text) <= max_len:
+        return [text]
+    sentences = re.split(r"(?<=[.!?。])\s+", text)
+    chunks: list[str] = []
+    buf = ""
+    for sent in sentences:
+        if not sent:
+            continue
+        if len(sent) > max_len:
+            if buf:
+                chunks.append(buf)
+                buf = ""
+            words = sent.split(" ")
+            part = ""
+            for w in words:
+                if len(part) + len(w) + 1 > max_len and part:
+                    chunks.append(part)
+                    part = w
+                else:
+                    part = f"{part} {w}".strip()
+            if part:
+                chunks.append(part)
+        elif len(buf) + len(sent) + 1 > max_len:
+            chunks.append(buf)
+            buf = sent
+        else:
+            buf = f"{buf} {sent}".strip()
+    if buf:
+        chunks.append(buf)
+    return chunks or [text[:max_len]]
+
+
+def _gtx_translate_chunk(chunk: str, target_lang: str, source_lang: str = "auto") -> tuple[str, str]:
+    params = urllib.parse.urlencode(
+        {"client": "gtx", "sl": source_lang, "tl": target_lang, "dt": "t", "q": chunk}
+    )
+    url = f"https://translate.googleapis.com/translate_a/single?{params}"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"},
+    )
+    with urllib.request.urlopen(req, timeout=14) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    translated = "".join(seg[0] for seg in (data[0] or []) if seg and seg[0]).strip()
+    detected = str(data[2] if len(data) > 2 and data[2] else source_lang).split("-")[0].lower()
+    return detected, translated or chunk
+
+
+def _mymemory_translate_chunk(chunk: str, target_lang: str, source_lang: str = "en") -> str:
+    src = source_lang if source_lang and source_lang != "auto" else "en"
+    if src == target_lang:
+        return chunk
+    params = urllib.parse.urlencode({"q": chunk[:480], "langpair": f"{src}|{target_lang}"})
+    url = f"https://api.mymemory.translated.net/get?{params}"
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=14) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    if data.get("responseStatus") == 200:
+        out = clean_text(data.get("responseData", {}).get("translatedText"))
+        if out:
+            return out
+    raise RuntimeError(f"MyMemory HTTP status {data.get('responseStatus')}")
+
+
+def translate_text(text: str, target_lang: str, source_lang: str = "auto") -> tuple[str, str, bool]:
+    """Traduce texto usando Google Translate público con respaldo en MyMemory.
+    Retorna (idioma_detectado, texto_traducido, exito)."""
+    cleaned = clean_text(text)
+    if not cleaned:
+        return source_lang if source_lang != "auto" else "en", "", True
+
+    cache_key = (target_lang, cleaned)
+    if cache_key in _TRANSLATION_CACHE:
+        det, cached_text = _TRANSLATION_CACHE[cache_key]
+        return det, cached_text, True
+
+    chunks = _split_for_translation(cleaned, max_len=950)
+    out_chunks: list[str] = []
+    detected_lang = source_lang if source_lang != "auto" else ""
+    ok = True
+
+    for idx, ch in enumerate(chunks):
+        if idx > 0:
+            time.sleep(0.1)
+        translated_chunk = ""
+        try:
+            det, translated_chunk = _gtx_translate_chunk(ch, target_lang, source_lang=source_lang)
+            if not detected_lang and det:
+                detected_lang = det
+        except Exception as exc:
+            try:
+                src_guess = detected_lang or ("en" if target_lang == "es" else "es")
+                translated_chunk = _mymemory_translate_chunk(ch, target_lang, source_lang=src_guess)
+            except Exception as exc2:
+                print(
+                    f"[WARN] Traducción a '{target_lang}' falló ({exc} / {exc2}); se conserva original.",
+                    file=sys.stderr,
+                )
+                translated_chunk = ch
+                ok = False
+        out_chunks.append(translated_chunk)
+
+    final_text = " ".join(out_chunks).strip()
+    final_lang = detected_lang or ("en" if target_lang == "es" else "es")
+    if ok:
+        _TRANSLATION_CACHE[cache_key] = (final_lang, final_text)
+    return final_lang, final_text, ok
+
+
+def detect_simple_lang(text: str, default: str = "en") -> str:
+    """Heurística ligera para evitar llamadas innecesarias en textos claramente españoles/griegos."""
+    if not text:
+        return default
+    if re.search(r"[\u0370-\u03FF]", text):
+        return "el"
+    if re.search(r"[\u4E00-\u9FFF]", text):
+        return "zh"
+    if re.search(r"[\u0400-\u04FF]", text):
+        return "ru"
+    if re.search(r"[¿¡ñáéíóúü]", text.lower()) and len(re.findall(r"\b(?:de|la|el|los|las|para|con|una|del|sobre|entre)\b", text.lower())) >= 2:
+        return "es"
+    return default
+
+
+def ensure_item_i18n(item: dict[str, Any], force: bool = False) -> bool:
+    """Garantiza que el elemento tenga original_lang y bloques i18n.es + i18n.en.
+    Retorna True si realizó alguna actualización."""
+    existing_i18n = item.get("i18n") if isinstance(item.get("i18n"), dict) else {}
+    has_es = bool(existing_i18n.get("es", {}).get("title")) and bool(existing_i18n.get("es", {}).get("summary"))
+    has_en = bool(existing_i18n.get("en", {}).get("title")) and bool(existing_i18n.get("en", {}).get("summary"))
+    if not force and has_es and has_en and item.get("original_lang"):
+        return False
+
+    orig_title = item.get("title") or ""
+    orig_summary = item.get("summary") or ""
+    orig_abstract = item.get("full_abstract") or orig_summary
+
+    # Caso especial: lecturas de la Ruta Into BioTech (ya traen i18n curado en starter_curriculum.json)
+    if item.get("category") == "starter" and has_es and has_en:
+        item.setdefault("original_lang", "en")
+        return True
+
+    # Caso especial: tesis de Crossref sin resumen real
+    no_abstract_thesis = (
+        item.get("category") == "thesis"
+        and (not item.get("has_abstract", True) or orig_abstract.startswith(THESIS_NO_ABSTRACT))
+    )
+
+    if no_abstract_thesis:
+        # Solo traducir el título; el aviso sin resumen se genera limpio en ambos idiomas
+        det_t, title_es, ok_es = translate_text(orig_title, "es")
+        _, title_en, ok_en = (
+            (det_t, orig_title, True) if det_t == "en" else translate_text(orig_title, "en", source_lang=det_t or "auto")
+        )
+        orig_lang = det_t or detect_simple_lang(orig_title, "en")
+        if orig_lang == "es":
+            title_es = orig_title
+        inst = item.get("institution") or item.get("source") or "University Repository"
+        topic_match = re.search(r"Tema de búsqueda:\s*([^.]+)\.", orig_abstract)
+        topic_es = topic_match.group(1).strip() if topic_match else ((item.get("tags") or ["Bioelectrónica"])[0])
+        topic_en = DISSERTATION_TOPICS_EN.get(topic_es, topic_es)
+        abs_es = f"{THESIS_NO_ABSTRACT} Tema de búsqueda: {topic_es}. Institución: {inst}."
+        abs_en = f"{THESIS_NO_ABSTRACT_EN} Search topic: {topic_en}. Institution: {inst}."
+        item["original_lang"] = orig_lang
+        item["i18n"] = {
+            "es": {
+                "title": title_es if ok_es else orig_title,
+                "summary": truncate(abs_es, 340),
+                "full_abstract": abs_es,
+                "translated": orig_lang != "es" and ok_es,
+            },
+            "en": {
+                "title": title_en if ok_en else orig_title,
+                "summary": truncate(abs_en, 340),
+                "full_abstract": abs_en,
+                "translated": orig_lang != "en" and ok_en,
+            },
+        }
+        return True
+
+    # Detectar idioma del cuerpo (más fiable en textos largos, p. ej. tesis en griego con título en inglés)
+    body_hint = detect_simple_lang(orig_abstract, "en")
+    title_hint = detect_simple_lang(orig_title, body_hint)
+
+    # Traducir a español si no es ya español
+    if title_hint == "es" and body_hint == "es":
+        orig_lang = "es"
+        title_es = orig_title
+        abs_es = orig_abstract
+        ok_es = True
+        _, title_en, ok_en_t = translate_text(orig_title, "en", source_lang="es")
+        time.sleep(0.08)
+        _, abs_en, ok_en_a = translate_text(orig_abstract, "en", source_lang="es")
+        ok_en = ok_en_t and ok_en_a
+    else:
+        det_a, abs_es, ok_es_a = translate_text(orig_abstract, "es")
+        time.sleep(0.08)
+        det_t, title_es, ok_es_t = translate_text(orig_title, "es")
+        ok_es = ok_es_a and ok_es_t
+        orig_lang = det_a if det_a and det_a != "auto" else (det_t or body_hint or "en")
+
+        if orig_lang == "en" and (not det_t or det_t == "en"):
+            title_en = orig_title
+            abs_en = orig_abstract
+            ok_en = True
+        elif orig_lang == "es":
+            title_es = orig_title
+            abs_es = orig_abstract
+            ok_es = True
+            _, title_en, ok_en_t = translate_text(orig_title, "en", source_lang="es")
+            time.sleep(0.08)
+            _, abs_en, ok_en_a = translate_text(orig_abstract, "en", source_lang="es")
+            ok_en = ok_en_t and ok_en_a
+        else:
+            # Tercer idioma (p. ej. griego, alemán, francés): traducir también a inglés
+            title_en = orig_title if det_t == "en" else translate_text(orig_title, "en", source_lang=det_t or "auto")[1]
+            time.sleep(0.08)
+            _, abs_en, ok_en = translate_text(orig_abstract, "en", source_lang=orig_lang)
+
+    item["original_lang"] = orig_lang
+    item["i18n"] = {
+        "es": {
+            "title": title_es or orig_title,
+            "summary": truncate(abs_es or orig_summary, 340),
+            "full_abstract": abs_es or orig_abstract,
+            "translated": orig_lang != "es" and ok_es,
+        },
+        "en": {
+            "title": title_en or orig_title,
+            "summary": truncate(abs_en or orig_summary, 340),
+            "full_abstract": abs_en or orig_abstract,
+            "translated": orig_lang != "en" and ok_en,
+        },
+    }
+    time.sleep(0.1)
+    return True
 
 
 def infer_tags(title: str, body: str = "", fallback: str = "Bioelectrónica") -> list[str]:
@@ -544,6 +802,7 @@ def build_edition(
     seen_urls: set[str],
     curriculum: list[dict[str, Any]],
     batch_offset: int = 0,
+    translate: bool = True,
 ) -> dict[str, Any]:
     day_index = edition_day_index(edition_date)
 
@@ -570,6 +829,10 @@ def build_edition(
     if starter:
         all_items.append(starter)
 
+    if translate:
+        for item in all_items:
+            ensure_item_i18n(item)
+
     top_topic = pick_focus_topic(all_items, day_index)
 
     return {
@@ -585,6 +848,25 @@ def build_edition(
         },
         "items": all_items,
     }
+
+
+def translate_archive(archive: dict[str, Any], curriculum: list[dict[str, Any]], force: bool = False) -> int:
+    """Completa traducciones ES/EN en todas las ediciones guardadas sin duplicar llamadas."""
+    by_id = {c["id"]: c for c in curriculum}
+    updated = 0
+    for ed in archive.get("editions", []):
+        for idx, item in enumerate(ed.get("items", [])):
+            if item.get("category") == "starter":
+                fresh = by_id.get(item.get("id"))
+                if fresh:
+                    refreshed = pick_starter_reading([fresh], 0)
+                    if refreshed:
+                        ed["items"][idx] = refreshed
+                        updated += 1
+                        continue
+            if ensure_item_i18n(item, force=force):
+                updated += 1
+    return updated
 
 
 def edition_day_index(edition_date: dt.date) -> int:
@@ -643,6 +925,8 @@ def save_outputs(archive: dict[str, Any], curriculum: list[dict[str, Any]]) -> N
     meta = {
         "project": "BioPulse Diario",
         "subtitle": "Bitácora diaria de bioelectrónica, ingeniería biomédica, tesis y lecturas para entrar en BioTech",
+        "subtitle_en": "Daily open-access digest of bioelectronics, biomedical engineering, dissertations, and Into BioTech readings",
+        "languages": ["es", "en"],
         "last_updated_utc": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
         "total_editions": len(editions),
         "total_items": total_items,
@@ -670,7 +954,7 @@ def save_outputs(archive: dict[str, Any], curriculum: list[dict[str, Any]]) -> N
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Recopila la edición diaria de BioPulse Diario.")
+    parser = argparse.ArgumentParser(description="Recopila la edición diaria bilingüe (ES/EN) de BioPulse Diario.")
     parser.add_argument(
         "--date",
         help="Fecha objetivo YYYY-MM-DD (por defecto: hoy en UTC).",
@@ -691,6 +975,21 @@ def main() -> int:
         action="store_true",
         help="Sin red: reaplica etiquetas, acceso, frescura y foco al archivo existente.",
     )
+    parser.add_argument(
+        "--translate-archive",
+        action="store_true",
+        help="Traduce (ES/EN) cualquier entrada del archivo que aún no tenga bloque i18n.",
+    )
+    parser.add_argument(
+        "--force-translate",
+        action="store_true",
+        help="Re-traduce todas las entradas al usar --translate-archive.",
+    )
+    parser.add_argument(
+        "--no-translate",
+        action="store_true",
+        help="Omite la traducción automática en esta ejecución.",
+    )
     args = parser.parse_args()
 
     today_utc = dt.datetime.now(dt.timezone.utc).date()
@@ -707,6 +1006,12 @@ def main() -> int:
         save_outputs(archive, curriculum)
         return 0
 
+    if args.translate_archive:
+        updated = translate_archive(archive, curriculum, force=args.force_translate)
+        print(f"[INFO] Traducciones ES/EN actualizadas en {updated} elementos del archivo.")
+        save_outputs(archive, curriculum)
+        return 0
+
     if args.skip_if_exists and target_date.isoformat() in editions_by_date:
         print(f"[INFO] La edición {target_date.isoformat()} ya existe; ejecución de respaldo omitida.")
         return 0
@@ -719,16 +1024,17 @@ def main() -> int:
             if item.get("category") != "starter" and item.get("url"):
                 seen_urls.add(item["url"])
 
+    do_translate = not args.no_translate
+
     if args.bootstrap_days > 1 and not editions_by_date:
-        # Construir N días recientes (del más antiguo a hoy) para tener historial navegable real
         for idx in range(args.bootstrap_days - 1, -1, -1):
             day = target_date - dt.timedelta(days=idx)
             print(f"[INFO] Generando edición inicial para {day.isoformat()}...")
-            ed = build_edition(day, seen_urls, curriculum, batch_offset=idx)
+            ed = build_edition(day, seen_urls, curriculum, batch_offset=idx, translate=do_translate)
             editions_by_date[day.isoformat()] = ed
     else:
         print(f"[INFO] Generando edición del día {target_date.isoformat()}...")
-        ed = build_edition(target_date, seen_urls, curriculum, batch_offset=0)
+        ed = build_edition(target_date, seen_urls, curriculum, batch_offset=0, translate=do_translate)
         if ed["counts"]["total"] == 0:
             print("[ERROR] No se pudo recopilar ningún elemento hoy.", file=sys.stderr)
             return 1

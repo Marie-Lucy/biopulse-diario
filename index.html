@@ -48,8 +48,12 @@
       </div>
 
       <div class="navbar__actions">
+        <div id="lang-switch" class="lang-switch liquid-glass" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-switch__btn is-active" data-set-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-switch__btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
         <button id="btn-open-saved" class="glass-pill-btn liquid-glass" data-glass type="button" aria-label="Abrir mi lista de lectura">
-          <span>Mi lista</span>
+          <span id="saved-label">Mi lista</span>
           <span id="saved-count" class="count-chip">0</span>
         </button>
       </div>
@@ -82,18 +86,18 @@
         <span id="sync-status" class="hero__proof-text">Edición diaria · 11:23 UTC · 4 fuentes abiertas</span>
       </div>
 
-      <h1 class="hero__title fade-up">
+      <h1 id="hero-title" class="hero__title fade-up">
         Ciencia <em>bioelectrónica</em><br />cada mañana.
       </h1>
 
-      <p class="hero__subtitle fade-up">
+      <p id="hero-subtitle" class="hero__subtitle fade-up">
         Noticias clínicas, preprints de arXiv, tesis universitarias y una ruta abierta para entrar en BioTech — actualizados automáticamente.
       </p>
 
       <form id="hero-search-form" class="hero__capsule liquid-glass fade-up" data-glass role="search">
         <label for="hero-search-input" class="sr-only">Buscar en el archivo biomédico</label>
         <input id="hero-search-input" class="hero__capsule-input" type="search" placeholder="Buscar EEG, biosensor, tesis…" autocomplete="off" />
-        <button type="submit" class="btn-solid-pill">Explorar</button>
+        <button id="hero-search-btn" type="submit" class="btn-solid-pill">Explorar</button>
       </form>
 
     </div>
@@ -104,8 +108,8 @@
     <div class="container">
       <div class="section-intro fade-up">
         <div>
-          <p class="section-kicker">Archivo Diario</p>
-          <h2 class="section-title">La lectura que <em>importa</em> hoy.</h2>
+          <p id="explorer-kicker" class="section-kicker">Archivo Diario</p>
+          <h2 id="explorer-title" class="section-title">La lectura que <em>importa</em> hoy.</h2>
         </div>
 
         <div class="pulse-box" aria-label="Actividad de los últimos 14 días">
@@ -123,19 +127,19 @@
           </label>
           <div id="category-tabs" class="scroll-strip scroll-strip--fade" role="tablist" aria-label="Categorías">
             <button class="cat-tab is-active" data-cat="all" role="tab" aria-selected="true" type="button">
-              Todo <span class="tab-count" id="count-all">0</span>
+              <span class="cat-tab__label">Todo</span> <span class="tab-count" id="count-all">0</span>
             </button>
             <button class="cat-tab" data-cat="news" role="tab" aria-selected="false" type="button">
-              Noticias <span class="tab-count" id="count-news">0</span>
+              <span class="cat-tab__label">Noticias</span> <span class="tab-count" id="count-news">0</span>
             </button>
             <button class="cat-tab" data-cat="paper" role="tab" aria-selected="false" type="button">
-              Papers <span class="tab-count" id="count-paper">0</span>
+              <span class="cat-tab__label">Papers</span> <span class="tab-count" id="count-paper">0</span>
             </button>
             <button class="cat-tab" data-cat="thesis" role="tab" aria-selected="false" type="button">
-              Tesis <span class="tab-count" id="count-thesis">0</span>
+              <span class="cat-tab__label">Tesis</span> <span class="tab-count" id="count-thesis">0</span>
             </button>
             <button class="cat-tab" data-cat="curriculum" role="tab" aria-selected="false" type="button">
-              Ruta BioTech <span class="tab-count" id="count-curriculum">0</span>
+              <span class="cat-tab__label">Ruta BioTech</span> <span class="tab-count" id="count-curriculum">0</span>
             </button>
           </div>
         </div>
@@ -177,7 +181,7 @@
   <!-- 4. Manifiesto con revelado palabra por palabra ligado al scroll -->
   <section id="filosofia" class="manifesto-section" aria-label="Filosofía editorial">
     <div class="container manifesto-inner">
-      <p class="section-kicker">Filosofía</p>
+      <p id="manifesto-kicker" class="section-kicker">Filosofía</p>
       <p id="manifesto-p1" class="manifesto-p1" data-reveal-text="Construimos un espacio donde la curiosidad se encuentra con la claridad — donde quienes exploran la bioelectrónica encuentran ciencia abierta, tesis reales y contexto cada mañana." data-key-words="curiosidad,claridad,bioelectrónica"></p>
       <p id="manifesto-p2" class="manifesto-p2" data-reveal-text="Un archivo vivo donde papers, hardware abierto y guías fundamentales convergen con menos ruido, menos fricción y más profundidad." data-key-words="profundidad"></p>
     </div>
@@ -192,8 +196,8 @@
       <div class="logo-rings logo-rings--lg" aria-hidden="true">
         <span class="logo-rings__inner"></span>
       </div>
-      <h2 class="cta-section__title">Empieza tu <em>recorrido</em></h2>
-      <p class="cta-section__subtitle">
+      <h2 id="cta-title" class="cta-section__title">Empieza tu <em>recorrido</em></h2>
+      <p id="cta-subtitle" class="cta-section__subtitle">
         Doce lecturas esenciales sobre bioelectrónica, bioseñales, hardware abierto y regulación médica para dar tus primeros pasos en BioTech.
       </p>
       <div class="cta-buttons">
@@ -206,7 +210,7 @@
   <!-- 6. Footer minimalista -->
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <span>© 2026 BioPulse Diario · Actualización diaria 11:23 UTC</span>
+      <span id="footer-copy">© 2026 BioPulse Diario · Actualización diaria 11:23 UTC</span>
       <div class="footer-sources" aria-label="Fuentes abiertas">
         <span>IEEE Spectrum</span>
         <span>arXiv</span>
@@ -233,7 +237,7 @@
   <!-- Drawer de Mi Lista de Lectura -->
   <aside id="saved-drawer" class="drawer liquid-glass-menu" role="dialog" aria-modal="true" aria-label="Mi lista de lectura" aria-hidden="true">
     <div class="drawer__header">
-      <h3>Mi Lista de Lectura</h3>
+      <h3 id="drawer-title">Mi Lista de Lectura</h3>
       <button id="btn-close-drawer" class="close-btn" type="button" aria-label="Cerrar lista">&times;</button>
     </div>
     <div id="saved-list-body" class="drawer__body"></div>

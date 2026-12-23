@@ -2,13 +2,30 @@
   {
     "id": "starter-bioelectronics-fundamentals",
     "track": "Fundamentos de Bioelectrónica",
+    "track_en": "Bioelectronics Fundamentals",
     "level": "Inicial",
     "title": "Organic Bioelectronics: Bridging the Signaling Gap between Biology and Technology",
     "source": "Chemical Reviews · Revisión",
+    "source_en": "Chemical Reviews · Review",
     "authors": "Simon, D. T., Gabrielsson, E. O., Tybrandt, K., & Berggren, M.",
     "year": 2016,
     "url": "https://doi.org/10.1021/acs.chemrev.6b00146",
     "summary": "Explica cómo los polímeros conductores (como PEDOT:PSS) traducen señales iónicas del cuerpo humano en señales electrónicas legibles por circuitos. Lectura base para entender por qué la electrónica orgánica es clave en implantes y sensores flexibles.",
+    "original_lang": "en",
+    "i18n": {
+      "es": {
+        "title": "Bioelectrónica orgánica: cerrando la brecha de señalización entre la biología y la tecnología",
+        "summary": "Explica cómo los polímeros conductores (como PEDOT:PSS) traducen señales iónicas del cuerpo humano en señales electrónicas legibles por circuitos. Lectura base para entender por qué la electrónica orgánica es clave en implantes y sensores flexibles.",
+        "full_abstract": "Explica cómo los polímeros conductores (como PEDOT:PSS) traducen señales iónicas del cuerpo humano en señales electrónicas legibles por circuitos. Lectura base para entender por qué la electrónica orgánica es clave en implantes y sensores flexibles.",
+        "translated": true
+      },
+      "en": {
+        "title": "Organic Bioelectronics: Bridging the Signaling Gap between Biology and Technology",
+        "summary": "Explains how conducting polymers (such as PEDOT:PSS) translate ionic signals from the human body into electronic signals readable by circuits. Essential reading to understand why organic electronics underpins modern implants and flexible sensors.",
+        "full_abstract": "Explains how conducting polymers (such as PEDOT:PSS) translate ionic signals from the human body into electronic signals readable by circuits. Essential reading to understand why organic electronics underpins modern implants and flexible sensors.",
+        "translated": false
+      }
+    },
     "tags": [
       "Bioelectrónica",
       "PEDOT:PSS",
@@ -21,13 +38,30 @@
   {
     "id": "starter-biosignals-eeg-ecg",
     "track": "Procesamiento de Bioseñales",
+    "track_en": "Biosignal Processing",
     "level": "Inicial",
     "title": "PhysioBank, PhysioToolkit, and PhysioNet",
     "source": "PhysioNet (MIT LCP) · Circulation",
+    "source_en": "PhysioNet (MIT LCP) · Circulation",
     "authors": "Goldberger, A. L., Amaral, L. A. N., Glass, L., Hausdorff, J. M., Ivanov, P. Ch., Mark, R. G., et al.",
     "year": 2000,
     "url": "https://physionet.org/",
     "summary": "Repositorio abierto de bases de datos reales de ECG, EEG y otras señales fisiológicas, descrito en el artículo de Goldberger et al. (2000). Ideal para practicar filtrado de ruido de 50/60 Hz, detección de picos R y extracción de características en Python.",
+    "original_lang": "en",
+    "i18n": {
+      "es": {
+        "title": "PhysioBank, PhysioToolkit y PhysioNet",
+        "summary": "Repositorio abierto de bases de datos reales de ECG, EEG y otras señales fisiológicas, descrito en el artículo de Goldberger et al. (2000). Ideal para practicar filtrado de ruido de 50/60 Hz, detección de picos R y extracción de características en Python.",
+        "full_abstract": "Repositorio abierto de bases de datos reales de ECG, EEG y otras señales fisiológicas, descrito en el artículo de Goldberger et al. (2000). Ideal para practicar filtrado de ruido de 50/60 Hz, detección de picos R y extracción de características en Python.",
+        "translated": true
+      },
+      "en": {
+        "title": "PhysioBank, PhysioToolkit, and PhysioNet",
+        "summary": "Open repository of real ECG, EEG, and physiological signal databases introduced by Goldberger et al. (2000). Ideal for practicing 50/60 Hz notch filtering, R-peak detection, and biosignal feature extraction in Python.",
+        "full_abstract": "Open repository of real ECG, EEG, and physiological signal databases introduced by Goldberger et al. (2000). Ideal for practicing 50/60 Hz notch filtering, R-peak detection, and biosignal feature extraction in Python.",
+        "translated": false
+      }
+    },
     "tags": [
       "Bioseñales",
       "ECG",
@@ -41,13 +75,30 @@
   {
     "id": "starter-wearable-biosensors",
     "track": "Biosensores & Wearables",
+    "track_en": "Biosensors & Wearables",
     "level": "Inicial",
     "title": "Wearable biosensors for healthcare monitoring",
     "source": "Nature Biotechnology · Revisión (manuscrito en PMC)",
+    "source_en": "Nature Biotechnology · Review (PMC manuscript)",
     "authors": "Kim, J., Campbell, A. S., de Ávila, B. E.-F., & Wang, J.",
     "year": 2019,
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183422/",
     "summary": "Recorrido claro sobre sensores electroquímicos no invasivos capaces de medir glucosa, lactato y electrolitos en sudor, saliva o lágrimas. Detalla retos de calibración, bioensuciamiento y miniaturización de hardware.",
+    "original_lang": "en",
+    "i18n": {
+      "es": {
+        "title": "Biosensores wearables para el monitoreo de la salud",
+        "summary": "Recorrido claro sobre sensores electroquímicos no invasivos capaces de medir glucosa, lactato y electrolitos en sudor, saliva o lágrimas. Detalla retos de calibración, bioensuciamiento y miniaturización de hardware.",
+        "full_abstract": "Recorrido claro sobre sensores electroquímicos no invasivos capaces de medir glucosa, lactato y electrolitos en sudor, saliva o lágrimas. Detalla retos de calibración, bioensuciamiento y miniaturización de hardware.",
+        "translated": true
+      },
+      "en": {
+        "title": "Wearable biosensors for healthcare monitoring",
+        "summary": "Clear overview of non-invasive electrochemical sensors measuring glucose, lactate, and electrolytes in sweat, saliva, or tears. Covers calibration hurdles, biofouling, and hardware miniaturization.",
+        "full_abstract": "Clear overview of non-invasive electrochemical sensors measuring glucose, lactate, and electrolytes in sweat, saliva, or tears. Covers calibration hurdles, biofouling, and hardware miniaturization.",
+        "translated": false
+      }
+    },
     "tags": [
       "Biosensores",
       "Wearables",
@@ -60,13 +111,30 @@
   {
     "id": "starter-neural-interfaces",
     "track": "Neurotecnología & BCI",
+    "track_en": "Neurotechnology & BCI",
     "level": "Intermedio",
     "title": "Brain-Computer Interfaces in Medicine",
     "source": "Mayo Clinic Proceedings · Revisión (PMC)",
+    "source_en": "Mayo Clinic Proceedings · Review (PMC)",
     "authors": "Shih, J. J., Krusienski, D. J., & Wolpaw, J. R.",
     "year": 2012,
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3497935/",
     "summary": "Guía clásica y muy accesible que compara interfaces cerebrales no invasivas (EEG), semi-invasivas (ECoG) e invasivas (microelectrodos). Perfecta para entender el flujo completo: electrodo, amplificador, decodificador y actuador.",
+    "original_lang": "en",
+    "i18n": {
+      "es": {
+        "title": "Interfaces cerebro-computadora en medicina",
+        "summary": "Guía clásica y muy accesible que compara interfaces cerebrales no invasivas (EEG), semi-invasivas (ECoG) e invasivas (microelectrodos). Perfecta para entender el flujo completo: electrodo, amplificador, decodificador y actuador.",
+        "full_abstract": "Guía clásica y muy accesible que compara interfaces cerebrales no invasivas (EEG), semi-invasivas (ECoG) e invasivas (microelectrodos). Perfecta para entender el flujo completo: electrodo, amplificador, decodificador y actuador.",
+        "translated": true
+      },
+      "en": {
+        "title": "Brain-Computer Interfaces in Medicine",
+        "summary": "Classic, approachable guide comparing non-invasive (EEG), semi-invasive (ECoG), and invasive (microelectrode) brain interfaces. Ideal for understanding the full pipeline: electrode, amplifier, decoder, and actuator.",
+        "full_abstract": "Classic, approachable guide comparing non-invasive (EEG), semi-invasive (ECoG), and invasive (microelectrode) brain interfaces. Ideal for understanding the full pipeline: electrode, amplifier, decoder, and actuator.",
+        "translated": false
+      }
+    },
     "tags": [
       "BCI",
       "Neurotecnología",
@@ -79,13 +147,30 @@
   {
     "id": "starter-biomedical-instrumentation",
     "track": "Hardware Biomédico",
+    "track_en": "Biomedical Hardware",
     "level": "Inicial",
     "title": "Vital Signs Monitoring: soluciones y notas técnicas de front-ends analógicos",
     "source": "Analog Devices · Recursos técnicos",
+    "source_en": "Analog Devices · Technical Resources",
     "authors": "Analog Devices",
     "year": 2024,
     "url": "https://www.analog.com/en/solutions/healthcare/vital-signs-monitoring.html",
     "summary": "Notas técnicas y diseños de referencia para captar microvoltios del cuerpo humano con seguridad: amplificadores de instrumentación, rechazo en modo común (CMRR), circuito Driven Right Leg (DRL) y aislamiento. Para la teoría completa, el texto clásico es Medical Instrumentation de J. G. Webster (Wiley).",
+    "original_lang": "en",
+    "i18n": {
+      "es": {
+        "title": "Monitoreo de signos vitales: soluciones y notas técnicas de front-ends analógicos",
+        "summary": "Notas técnicas y diseños de referencia para captar microvoltios del cuerpo humano con seguridad: amplificadores de instrumentación, rechazo en modo común (CMRR), circuito Driven Right Leg (DRL) y aislamiento. Para la teoría completa, el texto clásico es Medical Instrumentation de J. G. Webster (Wiley).",
+        "full_abstract": "Notas técnicas y diseños de referencia para captar microvoltios del cuerpo humano con seguridad: amplificadores de instrumentación, rechazo en modo común (CMRR), circuito Driven Right Leg (DRL) y aislamiento. Para la teoría completa, el texto clásico es Medical Instrumentation de J. G. Webster (Wiley).",
+        "translated": true
+      },
+      "en": {
+        "title": "Vital Signs Monitoring: Analog Front-End Solutions and Technical Notes",
+        "summary": "Technical notes and reference designs for safely capturing microvolt-level signals from the human body: instrumentation amplifiers, common-mode rejection (CMRR), Driven Right Leg (DRL) circuits, and patient isolation. For full theory, see J. G. Webster's Medical Instrumentation (Wiley).",
+        "full_abstract": "Technical notes and reference designs for safely capturing microvolt-level signals from the human body: instrumentation amplifiers, common-mode rejection (CMRR), Driven Right Leg (DRL) circuits, and patient isolation. For full theory, see J. G. Webster's Medical Instrumentation (Wiley).",
+        "translated": false
+      }
+    },
     "tags": [
       "Instrumentación",
       "AFE",
@@ -98,13 +183,30 @@
   {
     "id": "starter-microfluidics-lab-on-chip",
     "track": "Microfluídica & Diagnóstico",
+    "track_en": "Microfluidics & Diagnostics",
     "level": "Intermedio",
     "title": "Point-of-Care Diagnostics for Global Health",
     "source": "Annual Review of Biomedical Engineering · Revisión",
+    "source_en": "Annual Review of Biomedical Engineering · Review",
     "authors": "Yager, P., Domingo, G. J., & Gerdes, J.",
     "year": 2008,
     "url": "https://doi.org/10.1146/annurev.bioeng.10.061807.160524",
     "summary": "Explica cómo miniaturizar análisis de laboratorio en chips microfluídicos de bajo costo para diagnóstico rápido en campo. Conecta física de fluidos a microescala, sensores ópticos/eléctricos y manufactura accesible.",
+    "original_lang": "en",
+    "i18n": {
+      "es": {
+        "title": "Diagnóstico en el punto de atención para la salud global",
+        "summary": "Explica cómo miniaturizar análisis de laboratorio en chips microfluídicos de bajo costo para diagnóstico rápido en campo. Conecta física de fluidos a microescala, sensores ópticos/eléctricos y manufactura accesible.",
+        "full_abstract": "Explica cómo miniaturizar análisis de laboratorio en chips microfluídicos de bajo costo para diagnóstico rápido en campo. Conecta física de fluidos a microescala, sensores ópticos/eléctricos y manufactura accesible.",
+        "translated": true
+      },
+      "en": {
+        "title": "Point-of-Care Diagnostics for Global Health",
+        "summary": "Explains how to miniaturize laboratory assays onto low-cost microfluidic chips for rapid field diagnostics, connecting microscale fluid physics, optical/electrical sensors, and accessible manufacturing.",
+        "full_abstract": "Explains how to miniaturize laboratory assays onto low-cost microfluidic chips for rapid field diagnostics, connecting microscale fluid physics, optical/electrical sensors, and accessible manufacturing.",
+        "translated": false
+      }
+    },
     "tags": [
       "Microfluídica",
       "Lab-on-a-Chip",
@@ -117,13 +219,30 @@
   {
     "id": "starter-medical-device-regulation",
     "track": "De Prototipo a Dispositivo Médico",
+    "track_en": "Prototype to Medical Device",
     "level": "Inicial",
     "title": "Device Advice: Comprehensive Regulatory Assistance",
     "source": "FDA · Center for Devices and Radiological Health (CDRH)",
+    "source_en": "FDA · Center for Devices and Radiological Health (CDRH)",
     "authors": "U.S. Food and Drug Administration",
     "year": 2024,
     "url": "https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance",
     "summary": "Guía oficial de la FDA para entender cómo se regula un dispositivo médico en EE. UU.: clasificación por riesgo (Clase I, II, III), vías de aprobación previa y software como dispositivo médico (SaMD). Complementa con las normas ISO 14971 (gestión de riesgos) e IEC 60601 (seguridad eléctrica), que la FDA reconoce pero no reproduce.",
+    "original_lang": "en",
+    "i18n": {
+      "es": {
+        "title": "Device Advice: asistencia regulatoria integral para dispositivos médicos",
+        "summary": "Guía oficial de la FDA para entender cómo se regula un dispositivo médico en EE. UU.: clasificación por riesgo (Clase I, II, III), vías de aprobación previa y software como dispositivo médico (SaMD). Complementa con las normas ISO 14971 (gestión de riesgos) e IEC 60601 (seguridad eléctrica), que la FDA reconoce pero no reproduce.",
+        "full_abstract": "Guía oficial de la FDA para entender cómo se regula un dispositivo médico en EE. UU.: clasificación por riesgo (Clase I, II, III), vías de aprobación previa y software como dispositivo médico (SaMD). Complementa con las normas ISO 14971 (gestión de riesgos) e IEC 60601 (seguridad eléctrica), que la FDA reconoce pero no reproduce.",
+        "translated": true
+      },
+      "en": {
+        "title": "Device Advice: Comprehensive Regulatory Assistance",
+        "summary": "Official FDA guide to how medical devices are regulated in the U.S.: risk classification (Class I, II, III), premarket clearance pathways, and Software as a Medical Device (SaMD). Pair with ISO 14971 (risk management) and IEC 60601 (electrical safety).",
+        "full_abstract": "Official FDA guide to how medical devices are regulated in the U.S.: risk classification (Class I, II, III), premarket clearance pathways, and Software as a Medical Device (SaMD). Pair with ISO 14971 (risk management) and IEC 60601 (electrical safety).",
+        "translated": false
+      }
+    },
     "tags": [
       "Regulación",
       "IEC 60601",
@@ -137,13 +256,30 @@
   {
     "id": "starter-open-hardware-biomed",
     "track": "Proyectos Prácticos Open Source",
+    "track_en": "Hands-On Open Source Projects",
     "level": "Inicial",
     "title": "Documentación de OpenBCI: primeros registros de EEG, EMG y ECG",
     "source": "OpenBCI · Documentación de hardware abierto",
+    "source_en": "OpenBCI · Open Hardware Documentation",
     "authors": "Comunidad OpenBCI",
     "year": 2024,
     "url": "https://docs.openbci.com/",
     "summary": "Documentación abierta para empezar a registrar señales reales de EMG (músculo), ECG (corazón) y EEG (cerebro) con hardware asequible, esquemáticos públicos y librerías en Python (BrainFlow / MNE-Python).",
+    "original_lang": "en",
+    "i18n": {
+      "es": {
+        "title": "Documentación de OpenBCI: primeros registros de EEG, EMG y ECG",
+        "summary": "Documentación abierta para empezar a registrar señales reales de EMG (músculo), ECG (corazón) y EEG (cerebro) con hardware asequible, esquemáticos públicos y librerías en Python (BrainFlow / MNE-Python).",
+        "full_abstract": "Documentación abierta para empezar a registrar señales reales de EMG (músculo), ECG (corazón) y EEG (cerebro) con hardware asequible, esquemáticos públicos y librerías en Python (BrainFlow / MNE-Python).",
+        "translated": true
+      },
+      "en": {
+        "title": "OpenBCI Documentation: Your First EEG, EMG, and ECG Recordings",
+        "summary": "Open-source documentation to start recording real EMG (muscle), ECG (heart), and EEG (brain) signals using affordable open hardware, public schematics, and Python libraries (BrainFlow / MNE-Python).",
+        "full_abstract": "Open-source documentation to start recording real EMG (muscle), ECG (heart), and EEG (brain) signals using affordable open hardware, public schematics, and Python libraries (BrainFlow / MNE-Python).",
+        "translated": false
+      }
+    },
     "tags": [
       "Open Hardware",
       "OpenBCI",
@@ -156,13 +292,30 @@
   {
     "id": "starter-flexible-epidermal-electronics",
     "track": "Electrónica Epidérmica",
+    "track_en": "Epidermal Electronics",
     "level": "Intermedio",
     "title": "Epidermal Electronics",
     "source": "Science · Artículo de investigación",
+    "source_en": "Science · Research Article",
     "authors": "Kim, D.-H., Lu, N., Ma, R., Kim, Y.-S., Kim, R.-H., Wang, S., et al. (Rogers, J. A.)",
     "year": 2011,
     "url": "https://doi.org/10.1126/science.1206157",
     "summary": "Artículo seminal que inauguró los parches electrónicos ultrafinos con propiedades mecánicas equivalentes a la epidermis humana. Imprescindible para comprender el futuro de los monitores neonatales y sensores adhesivos sin cables.",
+    "original_lang": "en",
+    "i18n": {
+      "es": {
+        "title": "Electrónica epidérmica",
+        "summary": "Artículo seminal que inauguró los parches electrónicos ultrafinos con propiedades mecánicas equivalentes a la epidermis humana. Imprescindible para comprender el futuro de los monitores neonatales y sensores adhesivos sin cables.",
+        "full_abstract": "Artículo seminal que inauguró los parches electrónicos ultrafinos con propiedades mecánicas equivalentes a la epidermis humana. Imprescindible para comprender el futuro de los monitores neonatales y sensores adhesivos sin cables.",
+        "translated": true
+      },
+      "en": {
+        "title": "Epidermal Electronics",
+        "summary": "Seminal paper that pioneered ultrathin electronic patches with mechanical properties matched to human skin. Essential for understanding wireless neonatal monitors and conformal adhesive biosensors.",
+        "full_abstract": "Seminal paper that pioneered ultrathin electronic patches with mechanical properties matched to human skin. Essential for understanding wireless neonatal monitors and conformal adhesive biosensors.",
+        "translated": false
+      }
+    },
     "tags": [
       "Electrónica Flexible",
       "Parches Inteligentes",
@@ -175,13 +328,30 @@
   {
     "id": "starter-implantable-power-telemetry",
     "track": "Implantes & Telemetría",
+    "track_en": "Implants & Telemetry",
     "level": "Avanzado",
     "title": "Wireless Power Transfer Techniques for Implantable Medical Devices: A Review",
     "source": "Sensors · Revisión de acceso abierto",
+    "source_en": "Sensors · Open Access Review",
     "authors": "Khan, S. R., Pavuluri, S. K., Cummins, G., & Desmulliez, M. P. Y.",
     "year": 2020,
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7349694/",
     "summary": "Analiza cómo alimentar y comunicar implantes médicos sin cables (acoplamiento inductivo, ultrasonido, RF) respetando límites de calentamiento tisular (SAR) y eficiencia energética en marcapasos, implantes cocleares y estimuladores neurales.",
+    "original_lang": "en",
+    "i18n": {
+      "es": {
+        "title": "Técnicas de transferencia inalámbrica de energía para dispositivos médicos implantables: una revisión",
+        "summary": "Analiza cómo alimentar y comunicar implantes médicos sin cables (acoplamiento inductivo, ultrasonido, RF) respetando límites de calentamiento tisular (SAR) y eficiencia energética en marcapasos, implantes cocleares y estimuladores neurales.",
+        "full_abstract": "Analiza cómo alimentar y comunicar implantes médicos sin cables (acoplamiento inductivo, ultrasonido, RF) respetando límites de calentamiento tisular (SAR) y eficiencia energética en marcapasos, implantes cocleares y estimuladores neurales.",
+        "translated": true
+      },
+      "en": {
+        "title": "Wireless Power Transfer Techniques for Implantable Medical Devices: A Review",
+        "summary": "Examines how to power and communicate with wireless medical implants (inductive coupling, ultrasound, RF) within tissue-heating (SAR) safety limits across pacemakers, cochlear implants, and neural stimulators.",
+        "full_abstract": "Examines how to power and communicate with wireless medical implants (inductive coupling, ultrasound, RF) within tissue-heating (SAR) safety limits across pacemakers, cochlear implants, and neural stimulators.",
+        "translated": false
+      }
+    },
     "tags": [
       "Implantes",
       "Energía Inalámbrica",
@@ -194,13 +364,30 @@
   {
     "id": "starter-ai-biomedical-signals",
     "track": "IA en Bioseñales & Salud",
+    "track_en": "AI in Biosignals & Health",
     "level": "Intermedio",
     "title": "Opportunities and challenges of deep learning methods for electrocardiogram data: A systematic review",
     "source": "Computers in Biology and Medicine · Revisión sistemática",
+    "source_en": "Computers in Biology and Medicine · Systematic Review",
     "authors": "Hong, S., Zhou, Y., Shang, J., Xiao, C., & Sun, J.",
     "year": 2020,
     "url": "https://doi.org/10.1016/j.compbiomed.2020.103801",
     "summary": "Revisión sistemática de métodos de aprendizaje profundo (CNN, RNN y modelos híbridos) aplicados al electrocardiograma: detección de arritmias, predicción de eventos y retos abiertos como el desbalance de clases, la generalización entre pacientes y la interpretabilidad clínica.",
+    "original_lang": "en",
+    "i18n": {
+      "es": {
+        "title": "Oportunidades y retos del aprendizaje profundo aplicado a datos de electrocardiograma: revisión sistemática",
+        "summary": "Revisión sistemática de métodos de aprendizaje profundo (CNN, RNN y modelos híbridos) aplicados al electrocardiograma: detección de arritmias, predicción de eventos y retos abiertos como el desbalance de clases, la generalización entre pacientes y la interpretabilidad clínica.",
+        "full_abstract": "Revisión sistemática de métodos de aprendizaje profundo (CNN, RNN y modelos híbridos) aplicados al electrocardiograma: detección de arritmias, predicción de eventos y retos abiertos como el desbalance de clases, la generalización entre pacientes y la interpretabilidad clínica.",
+        "translated": true
+      },
+      "en": {
+        "title": "Opportunities and challenges of deep learning methods for electrocardiogram data: A systematic review",
+        "summary": "Systematic review of deep learning models (CNNs, RNNs, and hybrids) for ECG analysis: arrhythmia detection, event prediction, and key challenges including class imbalance, cross-patient generalization, and clinical interpretability.",
+        "full_abstract": "Systematic review of deep learning models (CNNs, RNNs, and hybrids) for ECG analysis: arrhythmia detection, event prediction, and key challenges including class imbalance, cross-patient generalization, and clinical interpretability.",
+        "translated": false
+      }
+    },
     "tags": [
       "IA Biomédica",
       "Deep Learning",
@@ -213,13 +400,30 @@
   {
     "id": "starter-electroceuticals",
     "track": "Medicina Bioelectrónica",
+    "track_en": "Bioelectronic Medicine",
     "level": "Inicial",
     "title": "Bioelectronic medicine: updates, challenges and paths forward",
     "source": "Bioelectronic Medicine · Revisión de acceso abierto",
+    "source_en": "Bioelectronic Medicine · Open Access Review",
     "authors": "Pavlov, V. A., & Tracey, K. J.",
     "year": 2019,
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7098260/",
     "summary": "Introduce el concepto de «electroceúticos»: modular circuitos nerviosos periféricos (como el nervio vago) mediante pulsos eléctricos precisos para tratar inflamación y enfermedades crónicas como alternativa o complemento a fármacos.",
+    "original_lang": "en",
+    "i18n": {
+      "es": {
+        "title": "Medicina bioelectrónica: avances, retos y caminos futuros",
+        "summary": "Introduce el concepto de «electroceúticos»: modular circuitos nerviosos periféricos (como el nervio vago) mediante pulsos eléctricos precisos para tratar inflamación y enfermedades crónicas como alternativa o complemento a fármacos.",
+        "full_abstract": "Introduce el concepto de «electroceúticos»: modular circuitos nerviosos periféricos (como el nervio vago) mediante pulsos eléctricos precisos para tratar inflamación y enfermedades crónicas como alternativa o complemento a fármacos.",
+        "translated": true
+      },
+      "en": {
+        "title": "Bioelectronic medicine: updates, challenges and paths forward",
+        "summary": "Introduces electroceuticals: modulating peripheral nerve circuits (such as the vagus nerve) with targeted electrical pulses to treat inflammation and chronic disease alongside or instead of pharmaceuticals.",
+        "full_abstract": "Introduces electroceuticals: modulating peripheral nerve circuits (such as the vagus nerve) with targeted electrical pulses to treat inflammation and chronic disease alongside or instead of pharmaceuticals.",
+        "translated": false
+      }
+    },
     "tags": [
       "Medicina Bioelectrónica",
       "Neuromodulación",

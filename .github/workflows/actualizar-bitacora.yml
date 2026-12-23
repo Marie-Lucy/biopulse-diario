@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Recopilar noticias, papers y tesis del día
+      - name: Recopilar y traducir (ES/EN) noticias, papers y tesis del día
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
             python3 scripts/fetch_daily.py --skip-if-exists
