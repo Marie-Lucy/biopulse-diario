@@ -885,11 +885,24 @@ body.has-overlay {
   position: fixed; /* .liquid-glass sets relative; the dialog must stay fixed */
   border: 1px solid var(--glass-border);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   background:
     linear-gradient(180deg, rgba(8, 12, 11, 0.88), rgba(6, 9, 8, 0.92)),
     linear-gradient(180deg, var(--glass-tint-top), var(--glass-tint-bottom));
   backdrop-filter: blur(22px) saturate(135%);
   -webkit-backdrop-filter: blur(22px) saturate(135%);
+}
+
+.reader-modal.liquid-glass::-webkit-scrollbar,
+.drawer__body::-webkit-scrollbar {
+  display: none;
+}
+
+.drawer__body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .reader-modal__meta-top {
