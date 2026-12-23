@@ -24,7 +24,6 @@
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html[data-theme='dark'],
 :root {
   color-scheme: dark;
 
@@ -53,34 +52,6 @@ html[data-theme='dark'],
   --mesh-teal: rgba(52, 140, 146, 0.22);
   --mesh-amber: rgba(214, 150, 78, 0.13);
   --mesh-corner: rgba(60, 110, 96, 0.22);
-}
-
-html[data-theme='light'] {
-  color-scheme: light;
-
-  --glass-tint-top: rgba(255, 255, 255, 0.42);
-  --glass-tint-bottom: rgba(240, 242, 240, 0.28);
-  --glass-tint-top-hover: rgba(255, 255, 255, 0.6);
-  --glass-tint-bottom-hover: rgba(240, 242, 240, 0.42);
-
-  --glass-rim-top: rgba(255, 255, 255, 0.85);
-  --glass-rim-hairline: rgba(255, 255, 255, 0.35);
-  --glass-rim-bottom: rgba(255, 255, 255, 0.2);
-
-  --glass-border: rgba(24, 36, 30, 0.12);
-  --glass-shadow: 0 10px 30px rgba(24, 36, 30, 0.1);
-  --glass-sheen: rgba(255, 255, 255, 0.55);
-
-  --glass-menu-surface: #f5f7f5;
-  --glass-menu-shadow: 0 12px 32px rgba(20, 30, 24, 0.14), 0 4px 10px rgba(20, 30, 24, 0.07);
-  --glass-modal-tint: rgba(255, 255, 255, 0.62);
-  --glass-scrim: rgba(20, 28, 24, 0.32);
-
-  --glass-page-bg: #eef1ee;
-  --mesh-moss: rgba(110, 170, 112, 0.3);
-  --mesh-teal: rgba(70, 160, 168, 0.24);
-  --mesh-amber: rgba(230, 170, 90, 0.2);
-  --mesh-corner: rgba(110, 150, 130, 0.18);
 }
 
 /* ─────────────────────────────────────────────────────────
@@ -191,10 +162,6 @@ body.liquid-glass-backdrop {
   z-index: -1;
   pointer-events: none;
   animation: breathe 9s ease-in-out infinite;
-}
-
-html[data-theme='light'] .hero__glow {
-  background: radial-gradient(closest-side, rgba(110, 170, 112, 0.22), transparent);
 }
 
 @keyframes breathe {
@@ -483,6 +450,18 @@ html[data-theme='light'] .hero__glow {
 /* While expanded, the details block carries Save/Source; avoid duplicates. */
 .is-expanded .card-footer .card-actions {
   display: none;
+}
+
+/* Access level next to curriculum sources. */
+.access-label {
+  white-space: nowrap;
+}
+.access-label--open,
+.access-label--free {
+  color: hsl(140 30% 70%);
+}
+.access-label--subscription {
+  color: hsl(35 55% 68%);
 }
 
 /* Lead image that fails to load collapses instead of leaving an empty box. */

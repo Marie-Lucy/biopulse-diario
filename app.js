@@ -3,7 +3,6 @@
 
   const STORAGE_SAVED = 'biopulse_saved_items_v1';
   const STORAGE_DONE = 'biopulse_curriculum_done_v1';
-  const STORAGE_THEME = 'biopulse_theme_v4';
 
   const state = {
     archive: null,
@@ -36,8 +35,6 @@
     topicStrip: document.getElementById('topic-strip'),
     savedCount: document.getElementById('saved-count'),
     btnOpenSaved: document.getElementById('btn-open-saved'),
-    btnTheme: document.getElementById('btn-theme'),
-    themeIcon: document.getElementById('theme-icon'),
     backdrop: document.getElementById('backdrop'),
     modal: document.getElementById('reader-modal'),
     modalBadges: document.getElementById('modal-badges'),
@@ -71,6 +68,13 @@
   }
 
   /* ---------- Entry details (inline expansion + bottom sheet) ---------- */
+  const ACCESS_LABEL = {
+    open: 'Acceso abierto',
+    free: 'Lectura gratuita',
+    subscription: 'Puede requerir suscripción',
+    unknown: 'Acceso sin verificar',
+  };
+
   const KIND_LABEL = { news: 'Noticia', paper: 'Paper', thesis: 'Tesis', starter: 'Ruta' };
 
   function tagLinks(item) {
@@ -162,6 +166,7 @@
       ['Fecha', item.published || item.edition_date || '—'],
     ];
     if (item.identifier) meta.push(['Identificador', item.identifier]);
+    if (item.access) meta.push(['Acceso', ACCESS_LABEL[item.access] || ACCESS_LABEL.unknown]);
     if (item.reading_minutes) meta.push(['Lectura', `${item.reading_minutes} min`]);
     if (item.level) meta.push(['Nivel', item.level]);
     if (typeof item.cited_by === 'number' && item.cited_by > 0) meta.push(['Citas', String(item.cited_by)]);
@@ -250,10 +255,6 @@
       const done = JSON.parse(localStorage.getItem(STORAGE_DONE) || '[]');
       if (Array.isArray(done)) state.completedCurriculum = new Set(done);
     } catch (_) {}
-    const savedTheme = (() => {
-      try { return localStorage.getItem(STORAGE_THEME); } catch (_) { return null; }
-    })();
-    applyTheme(savedTheme || 'dark');
   }
 
   function persistSaved() {
@@ -265,12 +266,6 @@
     try { localStorage.setItem(STORAGE_DONE, JSON.stringify([...state.completedCurriculum])); } catch (_) {}
   }
 
-  function applyTheme(theme) {
-    const isLight = theme === 'light';
-    document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
-    els.themeIcon.textContent = isLight ? '☾' : '☀';
-    try { localStorage.setItem(STORAGE_THEME, isLight ? 'light' : 'dark'); } catch (_) {}
-  }
 
   function updateSavedCounter() {
     els.savedCount.textContent = String(state.savedIds.size);
@@ -381,7 +376,8 @@
           category_label: `Ruta Into BioTech · ${c.level || 'Inicial'}`,
           full_abstract: c.summary,
           published: String(c.year || ''),
-          open_access: true,
+          access: c.access || 'unknown',
+          open_access: c.access === 'open',
         });
       }
     }
@@ -632,8 +628,11 @@
       const usedIds = new Set([lead?.id, thesisPick?.id, starterPick?.id].filter(Boolean));
       remaining = filtered.filter((i) => !usedIds.has(i.id));
 
-      const leadImg = lead.image ? safeUrl(lead.image) : LOCAL_ART;
-      const mediaBlock = `<div class="lead-card__media${lead.image ? '' : ' is-fallback'}"><img src="${esc(leadImg)}" alt="${lead.image ? esc(lead.title) : ''}" loading="lazy" /></div>`;
+      // Cover: the news photo when there is one, otherwise an illustration of
+      // the item's topic (assets/topics/), and the hero art as a last resort.
+      const topicSrc = topicArt(lead, currentEdition?.focus_topic);
+      const chain = [lead.image ? safeUrl(lead.image) : null, topicSrc, LOCAL_ART].filter(Boolean);
+      const mediaBlock = `<div class="lead-card__media${lead.image ? '' : ' is-fallback'}" data-fallbacks="${esc(chain.slice(1).join('|'))}"><img src="${esc(chain[0])}" alt="${lead.image ? esc(lead.title) : ''}" loading="lazy" /></div>`;
 
       html += `
         <section class="featured-grid" aria-label="Destacados del día">
@@ -761,7 +760,7 @@
               <span class="card-date">#${String(idx + 1).padStart(2, '0')} · ${esc(c.reading_minutes || 15)} min</span>
             </div>
             <h4 class="entry-card__title">${titleButton(item)}</h4>
-            <div class="card-source">${esc(c.authors)} · ${esc(c.source)} (${esc(c.year)})</div>
+            <div class="card-source">${esc(c.authors)} · ${esc(c.source)} (${esc(c.year)}) · <span class="access-label access-label--${esc(c.access || 'unknown')}">${esc(ACCESS_LABEL[c.access] || ACCESS_LABEL.unknown)}</span></div>
             ${isExpanded(item) ? '' : `<p class="entry-card__summary">${esc(c.summary)}</p>`}
             ${detailsBlock(item)}
             <div class="card-footer">
@@ -784,7 +783,7 @@
         <div>
           <h2>Ruta <em>Into BioTech</em> — Lecturas Esenciales</h2>
           <p>
-            Selección curada de revisiones abiertas, hardware biomédico open-source y guías regulatorias para construir bases sólidas en bioelectrónica.
+            Doce lecturas verificadas —revisiones, hardware abierto y guías regulatorias— para construir bases sólidas en bioelectrónica. Cada una indica si es de acceso abierto, de lectura gratuita o si puede requerir suscripción.
           </p>
         </div>
         <div class="progress-box">
@@ -916,21 +915,38 @@
   }
 
   const LOCAL_ART = './assets/hero-biotech.webp';
+  const TOPIC_ART = {
+    'BCI / Neurotech': 'bci',
+    Biosensores: 'biosensores',
+    Wearables: 'wearables',
+    'Implantes & IC': 'implantes',
+    'Bioseñales & IA': 'biosenales',
+    Microfluídica: 'microfluidica',
+    Bioelectrónica: 'bioelectronica',
+  };
+
+  function topicArt(item, focus) {
+    const tag = (item.tags || []).find((t) => TOPIC_ART[t]) || (TOPIC_ART[focus] ? focus : null);
+    return tag ? `./assets/topics/${TOPIC_ART[tag]}.svg` : null;
+  }
+
   function guardImages() {
     els.appRoot.querySelectorAll('.lead-card__media img').forEach((img) => {
+      const media = img.closest('.lead-card__media');
       const fail = () => {
-        const media = img.closest('.lead-card__media');
-        if (!media || media.classList.contains('is-fallback')) {
+        const queue = (media?.dataset.fallbacks || '').split('|').filter(Boolean);
+        const next = queue.shift();
+        if (!media || !next) {
           media?.classList.add('is-broken');
           return;
         }
-        // The hotlinked cover failed: fall back to the site's own botanical art.
+        media.dataset.fallbacks = queue.join('|');
         media.classList.add('is-fallback');
         img.alt = '';
-        img.src = LOCAL_ART;
+        img.src = next;
       };
+      img.addEventListener('error', fail);
       if (img.complete && img.naturalWidth === 0) fail();
-      else img.addEventListener('error', fail, { once: true });
     });
   }
 
@@ -1027,10 +1043,6 @@
   }
 
   function bindEvents() {
-    els.btnTheme.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      applyTheme(current === 'light' ? 'dark' : 'light');
-    });
 
     els.btnOpenSaved.addEventListener('click', openSavedDrawer);
     els.btnCloseModal.addEventListener('click', closeOverlays);

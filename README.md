@@ -12,7 +12,7 @@ Cada día a las **11:23 UTC** (con ventana de respaldo a las **14:41 UTC** por s
 | **Preprints** | arXiv API | Investigaciones recientes en EEG, BCI, biosensores y electrónica médica (con enlace directo a PDF) |
 | **Papers Open Access** | Europe PMC REST API | Artículos revisados por pares de acceso abierto |
 | **Tesis Universitarias** | Crossref Dissertations API | Tesis doctorales y de maestría rotando por 12 subtemas de bioelectrónica |
-| **Ruta «Into BioTech»** | `data/starter_curriculum.json` | 12 lecturas esenciales con seguimiento de progreso para iniciarse en el área |
+| **Ruta «Into BioTech»** | `data/starter_curriculum.json` | 12 lecturas verificadas (DOI/PMC) con tipo de acceso y seguimiento de progreso |
 
 ## Estructura del proyecto
 
@@ -25,7 +25,7 @@ Cada día a las **11:23 UTC** (con ventana de respaldo a las **14:41 UTC** por s
 │   ├── latest.json                            # Última edición del día
 │   └── starter_curriculum.json                # Ruta curada de inicio en BioTech
 ├── index.html                                 # Sitio web estático para GitHub Pages
-├── styles.css                                 # Sistema visual editorial (claro/oscuro)
+├── styles.css                                 # Sistema visual editorial (tema oscuro)
 ├── liquid-glass.css                           # Vidrio líquido (niveles, malla ambiental), motion y lectura expandible
 ├── liquid-glass.js                            # Refracción del vidrio (solo Chromium; resto usa blur)
 └── app.js                                     # Buscador, filtros, tarjetas expandibles, lista de lectura y progreso
@@ -45,6 +45,9 @@ Cada día a las **11:23 UTC** (con ventana de respaldo a las **14:41 UTC** por s
 ```bash
 # Actualizar datos manualmente
 python3 scripts/fetch_daily.py
+
+# Reaplicar etiquetas, acceso y foco al archivo existente (sin red)
+python3 scripts/fetch_daily.py --reprocess
 
 # Levantar vista local
 python3 -m http.server 8080
