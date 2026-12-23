@@ -26,7 +26,9 @@ Cada día a las **11:23 UTC** (con ventana de respaldo a las **14:41 UTC** por s
 │   └── starter_curriculum.json                # Ruta curada de inicio en BioTech
 ├── index.html                                 # Sitio web estático para GitHub Pages
 ├── styles.css                                 # Sistema visual editorial (claro/oscuro)
-└── app.js                                     # Buscador, filtros, lista de lectura y progreso
+├── liquid-glass.css                           # Vidrio líquido (niveles, malla ambiental), motion y lectura expandible
+├── liquid-glass.js                            # Refracción del vidrio (solo Chromium; resto usa blur)
+└── app.js                                     # Buscador, filtros, tarjetas expandibles, lista de lectura y progreso
 ```
 
 ## Cómo publicarlo en GitHub Pages
