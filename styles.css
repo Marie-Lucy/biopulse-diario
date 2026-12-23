@@ -1176,7 +1176,7 @@ button, input {
 
 .reveal-word {
   display: inline;
-  opacity: 0.16;
+  opacity: 0.32;
   transition: opacity 160ms linear;
 }
 
