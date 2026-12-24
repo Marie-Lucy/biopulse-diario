@@ -7,15 +7,15 @@
       "es",
       "en"
     ],
-    "last_updated_utc": "2026-12-23T17:59:36+00:00",
-    "total_editions": 6,
-    "total_items": 62,
-    "latest_date": "2026-12-23"
+    "last_updated_utc": "2026-12-24T17:51:04+00:00",
+    "total_editions": 7,
+    "total_items": 73,
+    "latest_date": "2026-12-24"
   },
   "edition": {
-    "date": "2026-12-23",
-    "generated_at_utc": "2026-12-23T17:59:36+00:00",
-    "focus_topic": "Bioelectrónica",
+    "date": "2026-12-24",
+    "generated_at_utc": "2026-12-24T17:51:04+00:00",
+    "focus_topic": "BCI / Neurotech",
     "counts": {
       "total": 11,
       "news": 3,
@@ -25,83 +25,84 @@
     },
     "items": [
       {
-        "id": "news-a8e036c9038b",
+        "id": "news-728e5923a256",
         "category": "news",
         "category_label": "Noticia BioTech",
-        "title": "Tech to Replace Animal Testing Is Almost Ready. Scientists Are Not",
-        "summary": "Seventeen years ago, cell biologist Donald Ingber and his colleagues at Harvard University’s Wyss Institute for Biologically Inspired Engineering submitted a paper to the journal Science describing their model human lung. It was smaller than a USB stick and made of a clear polymer slab containing narrow channels…",
-        "full_abstract": "Seventeen years ago, cell biologist Donald Ingber and his colleagues at Harvard University’s Wyss Institute for Biologically Inspired Engineering submitted a paper to the journal Science describing their model human lung. It was smaller than a USB stick and made of a clear polymer slab containing narrow channels, which were lined with the type of cells that line a lung’s air sacs and blood vessels. When air was pumped through hollow chambers beside the channels, the device rhythmically expanded and contracted—it “breathed.” This lifelike movement was a dramatic change from previous generations of lung models, which typically used static cultures of lung tissue that were unable to simulate the movements essential to lung function. When exposed to inflammatory proteins and bacteria, Ingber’s artificial lung reacted much as living lungs would. And exposure to silica nanoparticles used to model the effects of ultrafine particulates revealed that movement affected how tissues absorbed them. Donald Ingber led the team that developed the first human lung-on-a-chip at Harvard University’s Wyss Institute. Sam Ogden It was a powerful proof-of-principle demonstration of a system that could…",
-        "authors": "Brandon Keim",
+        "title": "This Prosthetic Armband Senses Muscles With Light",
+        "summary": "Prosthetic arms and hands often stop working when wearers start to sweat. A New Zealand team of engineers and assistive technologists argues that a small change—using light-based sensors on the skin instead of electrical sensors that pick up nerve activity—could fix the problem. For decades, electrical muscle sensors…",
+        "full_abstract": "Prosthetic arms and hands often stop working when wearers start to sweat. A New Zealand team of engineers and assistive technologists argues that a small change—using light-based sensors on the skin instead of electrical sensors that pick up nerve activity—could fix the problem. For decades, electrical muscle sensors have been the default way for a device to infer the user’s desired hand, wrist, and finger motions. By placing electrodes on a prosthetic-wearer’s arm near key muscle groups, the sensors can read tiny electrical signals from the muscles. However, despite decades of refinement, electrical sensor-controlled prosthetics still face fundamental limitations, including sweat weakening the connection and the prosthetic causing discomfort and requiring frequent readjustment. For more than a decade, scientists have experimented with infrared and visible- light sensors to detect a prosthetic user’s muscle activity and use that activity to guide the prosthetic device. Last month, researchers at the University of Waikato in Hamilton, New Zealand presented new research on a light-sensor-based prosthetic. “We’ve got these papers and data out there now that say those who require…",
+        "authors": "Jason Hahr",
         "source": "IEEE Spectrum · Biomedical",
-        "published": "2026-09-29",
-        "url": "https://spectrum.ieee.org/alternatives-to-animal-testing",
-        "image": "https://spectrum.ieee.org/media-library/a-photo-shows-a-hand-holding-a-small-clear-plastic-device-with-red-and-blue-lines-inside-it.jpg?id=67819184&width=980",
+        "published": "2026-09-17",
+        "url": "https://spectrum.ieee.org/prosthetic-arm-electrodes-for-light",
+        "image": "https://spectrum.ieee.org/media-library/a-harness-equipped-with-various-colored-optical-and-infrared-sensing-units.jpg?id=67778078&width=980",
         "access": "free",
         "open_access": false,
         "tags": [
-          "Microfluídica"
+          "Wearables",
+          "Implantes & IC"
         ],
         "original_lang": "en",
         "i18n": {
           "es": {
-            "title": "La tecnología para reemplazar las pruebas con animales está casi lista. Los científicos no lo son",
-            "summary": "Hace diecisiete años, el biólogo celular Donald Ingber y sus colegas del Instituto Wyss de Ingeniería Biológicamente Inspirada de la Universidad de Harvard presentaron un artículo a la revista Science en el que describían su modelo de pulmón humano. Era más pequeño que una memoria USB y estaba hecho de una losa de polímero transparente…",
-            "full_abstract": "Hace diecisiete años, el biólogo celular Donald Ingber y sus colegas del Instituto Wyss de Ingeniería Biológicamente Inspirada de la Universidad de Harvard presentaron un artículo a la revista Science en el que describían su modelo de pulmón humano. Era más pequeño que una memoria USB y estaba hecho de una losa de polímero transparente que contenía canales estrechos, que estaban revestidos con el tipo de células que recubren los sacos de aire y los vasos sanguíneos de los pulmones. Cuando se bombeaba aire a través de cámaras huecas junto a los canales, el dispositivo se expandía y contraía rítmicamente: \"respiraba\". Este movimiento realista supuso un cambio espectacular con respecto a las generaciones anteriores de modelos pulmonares, que normalmente utilizaban cultivos estáticos de tejido pulmonar que no podían simular los movimientos esenciales para la función pulmonar. Cuando se expuso a proteínas y bacterias inflamatorias, el pulmón artificial de Ingber reaccionó de forma muy parecida a como lo harían los pulmones vivos. Y la exposición a nanopartículas de sílice utilizadas para modelar los efectos de las partículas ultrafinas reveló que el movimiento afectaba la forma en que los tejidos las absorbían. Donald Ingber dirigió el equipo que desarrolló el primer pulmón humano en un chip en el Instituto Wyss de la Universidad de Harvard. Sam Ogden Fue una poderosa demostración de prueba de principio de un sistema que podría...",
+            "title": "Este brazalete protésico detecta los músculos con luz",
+            "summary": "Los brazos y manos protésicos a menudo dejan de funcionar cuando los usuarios empiezan a sudar. Un equipo de ingenieros y tecnólogos de asistencia de Nueva Zelanda sostiene que un pequeño cambio (usar sensores de luz en la piel en lugar de sensores eléctricos que detectan la actividad nerviosa) podría solucionar el problema. Durante…",
+            "full_abstract": "Los brazos y manos protésicos a menudo dejan de funcionar cuando los usuarios empiezan a sudar. Un equipo de ingenieros y tecnólogos de asistencia de Nueva Zelanda sostiene que un pequeño cambio (usar sensores de luz en la piel en lugar de sensores eléctricos que detectan la actividad nerviosa) podría solucionar el problema. Durante décadas, los sensores musculares eléctricos han sido la forma predeterminada para que un dispositivo infiera los movimientos deseados de la mano, la muñeca y los dedos del usuario. Al colocar electrodos en el brazo del usuario de prótesis cerca de grupos de músculos clave, los sensores pueden leer pequeñas señales eléctricas de los músculos. Sin embargo, a pesar de décadas de perfeccionamiento, las prótesis controladas por sensores eléctricos todavía enfrentan limitaciones fundamentales, incluido el sudor que debilita la conexión y la prótesis que causa molestias y requiere reajustes frecuentes. Durante más de una década, los científicos han experimentado con sensores de luz visible e infrarroja para detectar la actividad muscular del usuario de una prótesis y utilizar esa actividad para guiar el dispositivo protésico. El mes pasado, investigadores de la Universidad de Waikato en Hamilton, Nueva Zelanda, presentaron una nueva investigación sobre una prótesis basada en un sensor de luz. “Tenemos estos documentos y datos disponibles ahora que dicen que aquellos que requieren...",
             "translated": true
           },
           "en": {
-            "title": "Tech to Replace Animal Testing Is Almost Ready. Scientists Are Not",
-            "summary": "Seventeen years ago, cell biologist Donald Ingber and his colleagues at Harvard University’s Wyss Institute for Biologically Inspired Engineering submitted a paper to the journal Science describing their model human lung. It was smaller than a USB stick and made of a clear polymer slab containing narrow channels, which were lined with…",
-            "full_abstract": "Seventeen years ago, cell biologist Donald Ingber and his colleagues at Harvard University’s Wyss Institute for Biologically Inspired Engineering submitted a paper to the journal Science describing their model human lung. It was smaller than a USB stick and made of a clear polymer slab containing narrow channels, which were lined with the type of cells that line a lung’s air sacs and blood vessels. When air was pumped through hollow chambers beside the channels, the device rhythmically expanded and contracted—it “breathed.” This lifelike movement was a dramatic change from previous generations of lung models, which typically used static cultures of lung tissue that were unable to simulate the movements essential to lung function. When exposed to inflammatory proteins and bacteria, Ingber’s artificial lung reacted much as living lungs would. And exposure to silica nanoparticles used to model the effects of ultrafine particulates revealed that movement affected how tissues absorbed them. Donald Ingber led the team that developed the first human lung-on-a-chip at Harvard University’s Wyss Institute. Sam Ogden It was a powerful proof-of-principle demonstration of a system that could…",
+            "title": "This Prosthetic Armband Senses Muscles With Light",
+            "summary": "Prosthetic arms and hands often stop working when wearers start to sweat. A New Zealand team of engineers and assistive technologists argues that a small change—using light-based sensors on the skin instead of electrical sensors that pick up nerve activity—could fix the problem. For decades, electrical muscle sensors have been the…",
+            "full_abstract": "Prosthetic arms and hands often stop working when wearers start to sweat. A New Zealand team of engineers and assistive technologists argues that a small change—using light-based sensors on the skin instead of electrical sensors that pick up nerve activity—could fix the problem. For decades, electrical muscle sensors have been the default way for a device to infer the user’s desired hand, wrist, and finger motions. By placing electrodes on a prosthetic-wearer’s arm near key muscle groups, the sensors can read tiny electrical signals from the muscles. However, despite decades of refinement, electrical sensor-controlled prosthetics still face fundamental limitations, including sweat weakening the connection and the prosthetic causing discomfort and requiring frequent readjustment. For more than a decade, scientists have experimented with infrared and visible- light sensors to detect a prosthetic user’s muscle activity and use that activity to guide the prosthetic device. Last month, researchers at the University of Waikato in Hamilton, New Zealand presented new research on a light-sensor-based prosthetic. “We’ve got these papers and data out there now that say those who require…",
             "translated": false
           }
         }
       },
       {
-        "id": "news-c03329bed3d2",
+        "id": "news-d76497334b22",
         "category": "news",
         "category_label": "Noticia BioTech",
-        "title": "Lab on a Contact Lens Can Measure Stress Through Serotonin",
-        "summary": "A “lab on a contact lens” can measure the neurotransmitter serotonin in tears, potentially offering a novel wearable method to noninvasively analyze levels of stress, a new study finds. “Tears could become a practical, noninvasive source of biochemical information that can be measured repeatedly over time,” says…",
-        "full_abstract": "A “lab on a contact lens” can measure the neurotransmitter serotonin in tears, potentially offering a novel wearable method to noninvasively analyze levels of stress, a new study finds. “Tears could become a practical, noninvasive source of biochemical information that can be measured repeatedly over time,” says Yangzhi Zhu , director of the biomedical device center at the Terasaki Institute for Biomedical Innovation in Los Angeles. “Most biomarker testing today still relies on blood draws or isolated laboratory measurements, which provide only snapshots. A wearable platform based on a contact lens could eventually make it possible to follow biochemical changes more continuously and in everyday settings.” Stress is linked to the development of many disorders, such as depression and schizophrenia. Currently, doctors often measure stress using questionnaires or diaries, but these are highly subjective, complicating accurate evaluations. In the new study, researchers sought to create a device that measured serotonin for a potentially objective method to gauge stress. Serotonin, often called a “feel-good” hormone , plays a central role in regulating mood. It’s found mostly in the…",
-        "authors": "Charles Q. Choi",
+        "title": "Google DeepMind Maps 9 Billion Possible DNA Variants",
+        "summary": "DNA is often explained as a codebook or set of instructions for producing proteins, and ultimately, life. Some stretches of DNA, called genes, code for proteins, but the vast majority of DNA is considered “noncoding.” Some of it has no known function, while other segments are critical to regulating gene activity…",
+        "full_abstract": "DNA is often explained as a codebook or set of instructions for producing proteins, and ultimately, life. Some stretches of DNA, called genes, code for proteins, but the vast majority of DNA is considered “noncoding.” Some of it has no known function, while other segments are critical to regulating gene activity. These regulatory elements can interact in complicated ways, and their effects can vary across different cells and tissues. Some also influence genes located far away in the genome. Understanding how changes in DNA affect this regulation “is fundamental to understanding most disease,” says Carl de Boer , a genomicist at the University of British Columbia. That’s why researchers are working to understand what every imaginable small variation in human DNA across the entire genome might mean for gene regulation. A recent AI tool built for that purpose from Google DeepMind, AlphaGenome , was originally announced in 2025 . In January, a paper published in Nature provided more details, and the model was released for public noncommercial use. The AI model can compare an original DNA sequence with an altered one and predict how the change might affect gene expression and other…",
+        "authors": "Greg Uyeno",
         "source": "IEEE Spectrum · Biomedical",
-        "published": "2026-09-24",
-        "url": "https://spectrum.ieee.org/serotonin-stress-smart-contact-lens",
-        "image": "https://spectrum.ieee.org/media-library/3d-rendering-of-a-contact-lens-equipped-with-a-squiggly-electrochemical-sensor-along-the-outer-edge-of-the-iris.jpg?id=67820733&width=980",
+        "published": "2026-09-08",
+        "url": "https://spectrum.ieee.org/alphagenome-atlas",
+        "image": "https://spectrum.ieee.org/media-library/a-glowing-blue-digital-dna-helix-with-data-patterns.jpg?id=67719885&width=980",
         "access": "free",
         "open_access": false,
         "tags": [
-          "Wearables"
+          "Ingeniería Biomédica"
         ],
         "original_lang": "en",
         "i18n": {
           "es": {
-            "title": "Un laboratorio con lentes de contacto puede medir el estrés a través de la serotonina",
-            "summary": "Un \"laboratorio con lentes de contacto\" puede medir el neurotransmisor serotonina en las lágrimas, ofreciendo potencialmente un nuevo método portátil para analizar de forma no invasiva los niveles de estrés, encuentra un nuevo estudio. \"Las lágrimas podrían convertirse en una fuente práctica y no invasiva de información bioquímica que…",
-            "full_abstract": "Un \"laboratorio con lentes de contacto\" puede medir el neurotransmisor serotonina en las lágrimas, ofreciendo potencialmente un nuevo método portátil para analizar de forma no invasiva los niveles de estrés, encuentra un nuevo estudio. \"Las lágrimas podrían convertirse en una fuente práctica y no invasiva de información bioquímica que puede medirse repetidamente a lo largo del tiempo\", afirma Yangzhi Zhu, director del centro de dispositivos biomédicos del Instituto Terasaki para la Innovación Biomédica de Los Ángeles. \"La mayoría de las pruebas de biomarcadores hoy en día todavía se basan en extracciones de sangre o mediciones de laboratorio aisladas, que solo proporcionan instantáneas. Una plataforma portátil basada en una lente de contacto podría eventualmente hacer posible seguir los cambios bioquímicos de manera más continua y en entornos cotidianos\". El estrés está relacionado con el desarrollo de muchos trastornos, como la depresión y la esquizofrenia. Actualmente, los médicos suelen medir el estrés mediante cuestionarios o diarios, pero son muy subjetivos y complican las evaluaciones precisas. En el nuevo estudio, los investigadores intentaron crear un dispositivo que midiera la serotonina como método potencialmente objetivo para medir el estrés. La serotonina, a menudo llamada hormona del \"bienestar\", desempeña un papel central en la regulación del estado de ánimo. Se encuentra principalmente en…",
+            "title": "Google DeepMind mapea 9 mil millones de posibles variantes de ADN",
+            "summary": "El ADN a menudo se explica como un libro de códigos o un conjunto de instrucciones para producir proteínas y, en última instancia, vida. Algunos tramos de ADN, llamados genes, codifican proteínas, pero la gran mayoría del ADN se considera \"no codificante\". Algunos de ellos no tienen ninguna función conocida, mientras que otros segmentos…",
+            "full_abstract": "El ADN a menudo se explica como un libro de códigos o un conjunto de instrucciones para producir proteínas y, en última instancia, vida. Algunos tramos de ADN, llamados genes, codifican proteínas, pero la gran mayoría del ADN se considera \"no codificante\". Algunos de ellos no tienen ninguna función conocida, mientras que otros segmentos son fundamentales para regular la actividad genética. Estos elementos reguladores pueden interactuar de formas complicadas y sus efectos pueden variar entre diferentes células y tejidos. Algunos también influyen en genes ubicados lejos en el genoma. Comprender cómo los cambios en el ADN afectan esta regulación “es fundamental para comprender la mayoría de las enfermedades”, afirma Carl de Boer, genómico de la Universidad de Columbia Británica. Es por eso que los investigadores están trabajando para comprender qué podría significar para la regulación genética cada pequeña variación imaginable en el ADN humano en todo el genoma. En 2025 se anunció originalmente una herramienta de inteligencia artificial reciente creada para ese propósito por Google DeepMind, AlphaGenome. En enero, un artículo publicado en Nature proporcionó más detalles y el modelo se lanzó para uso público no comercial. El modelo de IA puede comparar una secuencia de ADN original con una alterada y predecir cómo el cambio podría afectar la expresión genética y otros...",
             "translated": true
           },
           "en": {
-            "title": "Lab on a Contact Lens Can Measure Stress Through Serotonin",
-            "summary": "A “lab on a contact lens” can measure the neurotransmitter serotonin in tears, potentially offering a novel wearable method to noninvasively analyze levels of stress, a new study finds. “Tears could become a practical, noninvasive source of biochemical information that can be measured repeatedly over time,” says Yangzhi Zhu , director of…",
-            "full_abstract": "A “lab on a contact lens” can measure the neurotransmitter serotonin in tears, potentially offering a novel wearable method to noninvasively analyze levels of stress, a new study finds. “Tears could become a practical, noninvasive source of biochemical information that can be measured repeatedly over time,” says Yangzhi Zhu , director of the biomedical device center at the Terasaki Institute for Biomedical Innovation in Los Angeles. “Most biomarker testing today still relies on blood draws or isolated laboratory measurements, which provide only snapshots. A wearable platform based on a contact lens could eventually make it possible to follow biochemical changes more continuously and in everyday settings.” Stress is linked to the development of many disorders, such as depression and schizophrenia. Currently, doctors often measure stress using questionnaires or diaries, but these are highly subjective, complicating accurate evaluations. In the new study, researchers sought to create a device that measured serotonin for a potentially objective method to gauge stress. Serotonin, often called a “feel-good” hormone , plays a central role in regulating mood. It’s found mostly in the…",
+            "title": "Google DeepMind Maps 9 Billion Possible DNA Variants",
+            "summary": "DNA is often explained as a codebook or set of instructions for producing proteins, and ultimately, life. Some stretches of DNA, called genes, code for proteins, but the vast majority of DNA is considered “noncoding.” Some of it has no known function, while other segments are critical to regulating gene activity. These regulatory…",
+            "full_abstract": "DNA is often explained as a codebook or set of instructions for producing proteins, and ultimately, life. Some stretches of DNA, called genes, code for proteins, but the vast majority of DNA is considered “noncoding.” Some of it has no known function, while other segments are critical to regulating gene activity. These regulatory elements can interact in complicated ways, and their effects can vary across different cells and tissues. Some also influence genes located far away in the genome. Understanding how changes in DNA affect this regulation “is fundamental to understanding most disease,” says Carl de Boer , a genomicist at the University of British Columbia. That’s why researchers are working to understand what every imaginable small variation in human DNA across the entire genome might mean for gene regulation. A recent AI tool built for that purpose from Google DeepMind, AlphaGenome , was originally announced in 2025 . In January, a paper published in Nature provided more details, and the model was released for public noncommercial use. The AI model can compare an original DNA sequence with an altered one and predict how the change might affect gene expression and other…",
             "translated": false
           }
         }
       },
       {
-        "id": "news-d5f86e1f1fa3",
+        "id": "news-b9c6e8f22b86",
         "category": "news",
         "category_label": "Noticia BioTech",
-        "title": "Ingestible Paper Battery Powers Biodegradable Medical Devices",
-        "summary": "Typically, if you swallow a battery, it’s a mistake that calls for a trip to the hospital. But that’s not the case with a new ingestible paper battery developed by scientists at MIT. The battery could be used to power medical devices inside the body before safely breaking down. In tests in live pigs, the paper battery…",
-        "full_abstract": "Typically, if you swallow a battery, it’s a mistake that calls for a trip to the hospital. But that’s not the case with a new ingestible paper battery developed by scientists at MIT. The battery could be used to power medical devices inside the body before safely breaking down. In tests in live pigs, the paper battery “generated sufficient power to perform meaningful functions inside the gastrointestinal tract, including meter-scale wireless communication and continuous electrical stimulation over several days,” says Giovanni Traverso , a professor of mechanical engineering at MIT. Smart Pills and Ingestible Electronics There is a broader trend in healthcare to develop smart pills . These ingestible electronics can analyze and treat the body from within in real time. However, ingestible electronics need a safe and reliable source of power. Conventional alkaline or lithium-ion batteries can prove deadly if their protective casings leak inside a person. Previous research has sought to develop energy-harvesting techniques for ingestible electronics , but these usually generate low and inconsistent levels of power. Scientists have also designed biodegradable batteries, but these often…",
-        "authors": "Charles Q. Choi",
+        "title": "The First Battery Was Inspired By a Dead Frog",
+        "summary": "In a display case on the lower level of the Faraday Museum at the Royal Institution in London, there’s an unassuming stack of gray metal discs and blotting paper. It’s not at all obvious that this humble object is the starting point of today’s multibillion-dollar global battery industry. The object’s invention in 1799…",
+        "full_abstract": "In a display case on the lower level of the Faraday Museum at the Royal Institution in London, there’s an unassuming stack of gray metal discs and blotting paper. It’s not at all obvious that this humble object is the starting point of today’s multibillion-dollar global battery industry. The object’s invention in 1799 grew out of a disagreement that Alessandro Volta —the Italian physicist for whom the unit of measurement for electrical potential is named—had with his friend Luigi Galvani over a dead frog. The Debate Over Animal Electricity Galvani was a well-respected Italian physician. In the 1770s, he began investigating the use of electricity to stimulate the muscles of dissected frogs. Armed with an electrostatic generator and an early type of capacitor called a Leyden jar, he was able to create a charge, store it, and then zap his animal specimens at will. He was intrigued when the frog legs twitched as if they were still alive. He spent the last three decades of the 18th century studying the phenomenon, and in 1791, he published De viribus electricitatis in motu musculari commentarius ( Commentary on the Effect of Electricity on Muscular Motion ). Luigi Galvani spent decades…",
+        "authors": "Allison Marsh",
         "source": "IEEE Spectrum · Biomedical",
-        "published": "2026-09-23",
-        "url": "https://spectrum.ieee.org/smart-pills-ingestible-biodegradable-battery",
-        "image": "https://spectrum.ieee.org/media-library/close-up-of-a-translucent-gelatin-capsule-containing-electrodes.jpg?id=67813480&width=980",
+        "published": "2026-08-31",
+        "url": "https://spectrum.ieee.org/voltaic-pile-first-battery",
+        "image": "https://spectrum.ieee.org/media-library/a-collage-of-historic-images-showing-two-men-in-18th-century-garb-with-background-illustrations-of-a-device-with-two-columns-and.jpg?id=67685016&width=980",
         "access": "free",
         "open_access": false,
         "tags": [
@@ -110,152 +111,149 @@
         "original_lang": "en",
         "i18n": {
           "es": {
-            "title": "Una batería de papel ingerible alimenta dispositivos médicos biodegradables",
-            "summary": "Por lo general, si se traga una batería, es un error que requiere un viaje al hospital. Pero ese no es el caso de una nueva batería de papel ingerible desarrollada por científicos del MIT. La batería podría usarse para alimentar dispositivos médicos dentro del cuerpo antes de que se descomponga de manera segura. En pruebas con cerdos…",
-            "full_abstract": "Por lo general, si se traga una batería, es un error que requiere un viaje al hospital. Pero ese no es el caso de una nueva batería de papel ingerible desarrollada por científicos del MIT. La batería podría usarse para alimentar dispositivos médicos dentro del cuerpo antes de que se descomponga de manera segura. En pruebas con cerdos vivos, la batería de papel \"generó suficiente energía para realizar funciones significativas dentro del tracto gastrointestinal, incluida la comunicación inalámbrica a escala de un metro y la estimulación eléctrica continua durante varios días\", dice Giovanni Traverso, profesor de ingeniería mecánica en el MIT. Píldoras inteligentes y productos electrónicos ingeribles Existe una tendencia más amplia en el sector sanitario a desarrollar píldoras inteligentes. Estos dispositivos electrónicos ingeribles pueden analizar y tratar el cuerpo desde dentro en tiempo real. Sin embargo, los dispositivos electrónicos ingeribles necesitan una fuente de energía segura y confiable. Las baterías alcalinas o de iones de litio convencionales pueden resultar mortales si sus carcasas protectoras se filtran dentro de una persona. Investigaciones anteriores han buscado desarrollar técnicas de recolección de energía para dispositivos electrónicos ingeribles, pero generalmente generan niveles de energía bajos e inconsistentes. Los científicos también han diseñado baterías biodegradables, pero a menudo...",
+            "title": "La primera batería se inspiró en una rana muerta",
+            "summary": "En una vitrina en el nivel inferior del Museo Faraday de la Royal Institution de Londres, hay una sencilla pila de discos de metal gris y papel secante. No es del todo obvio que este humilde objeto sea el punto de partida de la multimillonaria industria mundial de baterías de hoy. La invención del objeto en 1799 surgió de un desacuerdo…",
+            "full_abstract": "En una vitrina en el nivel inferior del Museo Faraday de la Royal Institution de Londres, hay una sencilla pila de discos de metal gris y papel secante. No es del todo obvio que este humilde objeto sea el punto de partida de la multimillonaria industria mundial de baterías de hoy. La invención del objeto en 1799 surgió de un desacuerdo que Alessandro Volta, el físico italiano que da nombre a la unidad de medida del potencial eléctrico, tuvo con su amigo Luigi Galvani por una rana muerta. El debate sobre la electricidad animal Galvani era un médico italiano muy respetado. En la década de 1770, comenzó a investigar el uso de la electricidad para estimular los músculos de ranas disecadas. Armado con un generador electrostático y uno de los primeros tipos de condensador llamado frasco de Leyden, pudo crear una carga, almacenarla y luego atacar a sus especímenes animales a voluntad. Quedó intrigado cuando las ancas de rana se movieron como si todavía estuvieran vivas. Pasó las últimas tres décadas del siglo XVIII estudiando el fenómeno y, en 1791, publicó De viribus electricitatis in motu musculari commentarius (Comentario sobre el efecto de la electricidad en el movimiento muscular). Luigi Galvani pasó décadas…",
             "translated": true
           },
           "en": {
-            "title": "Ingestible Paper Battery Powers Biodegradable Medical Devices",
-            "summary": "Typically, if you swallow a battery, it’s a mistake that calls for a trip to the hospital. But that’s not the case with a new ingestible paper battery developed by scientists at MIT. The battery could be used to power medical devices inside the body before safely breaking down. In tests in live pigs, the paper battery “generated…",
-            "full_abstract": "Typically, if you swallow a battery, it’s a mistake that calls for a trip to the hospital. But that’s not the case with a new ingestible paper battery developed by scientists at MIT. The battery could be used to power medical devices inside the body before safely breaking down. In tests in live pigs, the paper battery “generated sufficient power to perform meaningful functions inside the gastrointestinal tract, including meter-scale wireless communication and continuous electrical stimulation over several days,” says Giovanni Traverso , a professor of mechanical engineering at MIT. Smart Pills and Ingestible Electronics There is a broader trend in healthcare to develop smart pills . These ingestible electronics can analyze and treat the body from within in real time. However, ingestible electronics need a safe and reliable source of power. Conventional alkaline or lithium-ion batteries can prove deadly if their protective casings leak inside a person. Previous research has sought to develop energy-harvesting techniques for ingestible electronics , but these usually generate low and inconsistent levels of power. Scientists have also designed biodegradable batteries, but these often…",
+            "title": "The First Battery Was Inspired By a Dead Frog",
+            "summary": "In a display case on the lower level of the Faraday Museum at the Royal Institution in London, there’s an unassuming stack of gray metal discs and blotting paper. It’s not at all obvious that this humble object is the starting point of today’s multibillion-dollar global battery industry. The object’s invention in 1799 grew out of a…",
+            "full_abstract": "In a display case on the lower level of the Faraday Museum at the Royal Institution in London, there’s an unassuming stack of gray metal discs and blotting paper. It’s not at all obvious that this humble object is the starting point of today’s multibillion-dollar global battery industry. The object’s invention in 1799 grew out of a disagreement that Alessandro Volta —the Italian physicist for whom the unit of measurement for electrical potential is named—had with his friend Luigi Galvani over a dead frog. The Debate Over Animal Electricity Galvani was a well-respected Italian physician. In the 1770s, he began investigating the use of electricity to stimulate the muscles of dissected frogs. Armed with an electrostatic generator and an early type of capacitor called a Leyden jar, he was able to create a charge, store it, and then zap his animal specimens at will. He was intrigued when the frog legs twitched as if they were still alive. He spent the last three decades of the 18th century studying the phenomenon, and in 1791, he published De viribus electricitatis in motu musculari commentarius ( Commentary on the Effect of Electricity on Muscular Motion ). Luigi Galvani spent decades…",
             "translated": false
           }
         }
       },
       {
-        "id": "arxiv-2aad03410457",
+        "id": "arxiv-89de04c46801",
         "category": "paper",
         "category_label": "Preprint · arXiv",
-        "title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
-        "summary": "Foundation models pretrained without labels on large EEG corpora promise representations that transfer to clinical tasks, where labeled recordings are scarce. Most of them are pretrained by masked reconstruction, which gives no explicit control over the structure of their embedding space. We introduce BioSerenity-H1, a family of EEG foundation models that…",
-        "full_abstract": "Foundation models pretrained without labels on large EEG corpora promise representations that transfer to clinical tasks, where labeled recordings are scarce. Most of them are pretrained by masked reconstruction, which gives no explicit control over the structure of their embedding space. We introduce BioSerenity-H1, a family of EEG foundation models that adds an entropy-based clustering regularizer of the embeddings to masked reconstruction. The clustering loss treats each embedding as cluster assignment logits. It lowers the entropy of each assignment and raises the entropy of their batch mean. We pretrain four model sizes, from 7.1M to 109.2M parameters, on up to 36k hours of clinical and sleep EEG. The clustering loss is compared with an effective-rank regularizer and with reconstruction alone. Both regularizers raise the effective rank for a few percent of the compute cost. The clustering loss reorganizes the embedding space into many small, tight groups. It keeps more of the spectral content of the patches than the effective-rank regularizer. Probing on 13 downstream tasks shows that a regularized backbone is the best at every size. The gain of the clustering loss over reconstruction alone grows with model size, up to +0.024 AUPRC for our largest model. On 20 tasks of the NeuralBench benchmark, with its leaderboard protocol, our largest model has the best average rank of 19 models (4.8, against 5.5 for LaBraM). On the 7 clinical tasks, it is second to BioSerenity-E1. It ranks first on sleep staging.",
-        "authors": "Antoine Honoré, Mohamed Rahmouni, Samuel Graepler, Ruggero G. Bettinardi et al. (5)",
+        "title": "Expert Learning and Aggregation for ECG Classification: Accurate Without Pre-training",
+        "summary": "Deep learning has substantially advanced automated electrocardiogram (ECG) analysis, with recent approaches increasingly leveraging large-scale pretraining. However, large-scale pretraining often requires substantial training data and computational resources. In this work, we propose ELA-ECG, a two-stage framework that combines expert learning and…",
+        "full_abstract": "Deep learning has substantially advanced automated electrocardiogram (ECG) analysis, with recent approaches increasingly leveraging large-scale pretraining. However, large-scale pretraining often requires substantial training data and computational resources. In this work, we propose ELA-ECG, a two-stage framework that combines expert learning and aggregation for ECG classification without relying on large-scale pretraining. In the first stage, we develop tailored training strategies for xresnet1d-based ECG models to obtain strong ECG-specific experts. In the second stage, we develop an expert aggregation network that integrates multiple experts using dense and sparse aggregation strategies. Extensive experiments on the PTB-XL and EchoNext benchmarks, comprising 21,799 and 82,543 ECG recordings, respectively, demonstrate the effectiveness of ELA-ECG. The dense variant, with 9.6 million active parameters, achieves state-of-the-art performance among 14 recent methods on six of the seven evaluated multi-label classification tasks, while the sparse variant ranks among the top three methods with approximately 1 million active parameters. These results demonstrate the potential of expert learning and aggregation as an alternative to large-scale pretraining for effective ECG classification.",
+        "authors": "Ya Zhou, Mengyu Duan, Xiangjie Li, Zhaohong Sun et al. (6)",
         "source": "arXiv · cs.LG",
-        "identifier": "arXiv:2612.37439v1",
-        "published": "2026-12-22",
-        "url": "http://arxiv.org/abs/2612.37439v1",
-        "pdf_url": "http://arxiv.org/pdf/2612.37439v1",
+        "identifier": "arXiv:2612.39629v1",
+        "published": "2026-12-23",
+        "url": "http://arxiv.org/abs/2612.39629v1",
+        "pdf_url": "http://arxiv.org/pdf/2612.39629v1",
         "access": "open",
         "open_access": true,
         "tags": [
-          "BCI / Neurotech"
+          "Bioseñales & IA"
         ],
         "original_lang": "en",
         "i18n": {
           "es": {
-            "title": "BioSerenity-H1: Entrenamiento previo de modelos básicos de EEG con agrupación profunda basada en entropía",
-            "summary": "Los modelos de base entrenados previamente sin etiquetas en grandes corpus de EEG prometen representaciones que se transfieren a tareas clínicas, donde las grabaciones etiquetadas son escasas. La mayoría de ellos están preentrenados mediante reconstrucción enmascarada, que no proporciona ningún control explícito sobre la estructura de su…",
-            "full_abstract": "Los modelos de base entrenados previamente sin etiquetas en grandes corpus de EEG prometen representaciones que se transfieren a tareas clínicas, donde las grabaciones etiquetadas son escasas. La mayoría de ellos están preentrenados mediante reconstrucción enmascarada, que no proporciona ningún control explícito sobre la estructura de su espacio de incrustación. Presentamos BioSerenity-H1, una familia de modelos básicos de EEG que agrega un regularizador de agrupamiento basado en entropía de las incrustaciones a la reconstrucción enmascarada. La pérdida de agrupación trata cada incorporación como logits de asignación de agrupaciones. Reduce la entropía de cada asignación y aumenta la entropía de su media por lotes. Preentrenamos cuatro tamaños de modelos, desde 7,1 millones hasta 109,2 millones de parámetros, en hasta 36.000 horas de EEG clínico y del sueño. La pérdida de agrupamiento se compara con un regularizador de rango efectivo y con la reconstrucción sola. Ambos regularizadores aumentan el rango efectivo por un pequeño porcentaje del costo de cómputo. La pérdida de agrupamiento reorganiza el espacio de incrustación en muchos grupos pequeños y compactos. Mantiene más contenido espectral de los parches que el regularizador de rango efectivo. La investigación de 13 tareas posteriores muestra que una columna vertebral regularizada es la mejor en todos los tamaños. La ganancia de la pérdida de agrupamiento sobre la reconstrucción sola crece con el tamaño del modelo, hasta +0,024 AUPRC para nuestro modelo más grande. En 20 tareas del benchmark NeuralBench, con su protocolo de clasificación, nuestro modelo más grande tiene la mejor clasificación promedio de 19 modelos (4,8, contra 5,5 de LaBraM). En las 7 tareas clínicas, ocupa el segundo lugar después de BioSerenity-E1. Ocupa el primer lugar en la estadificación del sueño.",
+            "title": "Aprendizaje experto y agregación para la clasificación de ECG: preciso sin formación previa",
+            "summary": "El aprendizaje profundo ha avanzado sustancialmente en el análisis automatizado de electrocardiogramas (ECG), y los enfoques recientes aprovechan cada vez más el preentrenamiento a gran escala. Sin embargo, el preentrenamiento a gran escala a menudo requiere datos de entrenamiento y recursos computacionales sustanciales. En este trabajo…",
+            "full_abstract": "El aprendizaje profundo ha avanzado sustancialmente en el análisis automatizado de electrocardiogramas (ECG), y los enfoques recientes aprovechan cada vez más el preentrenamiento a gran escala. Sin embargo, el preentrenamiento a gran escala a menudo requiere datos de entrenamiento y recursos computacionales sustanciales. En este trabajo, proponemos ELA-ECG, un marco de dos etapas que combina el aprendizaje experto y la agregación para la clasificación de ECG sin depender de un entrenamiento previo a gran escala. En la primera etapa, desarrollamos estrategias de capacitación personalizadas para modelos de ECG basados ​​en xresnet1d para obtener expertos sólidos específicos en ECG. En la segunda etapa, desarrollamos una red de agregación de expertos que integra a múltiples expertos utilizando estrategias de agregación densas y dispersas. Amplios experimentos en los puntos de referencia PTB-XL y EchoNext, que comprenden 21.799 y 82.543 registros de ECG, respectivamente, demuestran la eficacia de ELA-ECG. La variante densa, con 9,6 millones de parámetros activos, logra un rendimiento de vanguardia entre 14 métodos recientes en seis de las siete tareas de clasificación de etiquetas múltiples evaluadas, mientras que la variante dispersa se ubica entre los tres métodos principales con aproximadamente 1 millón de parámetros activos. Estos resultados demuestran el potencial del aprendizaje y la agregación de expertos como una alternativa al entrenamiento previo a gran escala para una clasificación eficaz del ECG.",
             "translated": true
           },
           "en": {
-            "title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
-            "summary": "Foundation models pretrained without labels on large EEG corpora promise representations that transfer to clinical tasks, where labeled recordings are scarce. Most of them are pretrained by masked reconstruction, which gives no explicit control over the structure of their embedding space. We introduce BioSerenity-H1, a family of EEG…",
-            "full_abstract": "Foundation models pretrained without labels on large EEG corpora promise representations that transfer to clinical tasks, where labeled recordings are scarce. Most of them are pretrained by masked reconstruction, which gives no explicit control over the structure of their embedding space. We introduce BioSerenity-H1, a family of EEG foundation models that adds an entropy-based clustering regularizer of the embeddings to masked reconstruction. The clustering loss treats each embedding as cluster assignment logits. It lowers the entropy of each assignment and raises the entropy of their batch mean. We pretrain four model sizes, from 7.1M to 109.2M parameters, on up to 36k hours of clinical and sleep EEG. The clustering loss is compared with an effective-rank regularizer and with reconstruction alone. Both regularizers raise the effective rank for a few percent of the compute cost. The clustering loss reorganizes the embedding space into many small, tight groups. It keeps more of the spectral content of the patches than the effective-rank regularizer. Probing on 13 downstream tasks shows that a regularized backbone is the best at every size. The gain of the clustering loss over reconstruction alone grows with model size, up to +0.024 AUPRC for our largest model. On 20 tasks of the NeuralBench benchmark, with its leaderboard protocol, our largest model has the best average rank of 19 models (4.8, against 5.5 for LaBraM). On the 7 clinical tasks, it is second to BioSerenity-E1. It ranks first on sleep staging.",
+            "title": "Expert Learning and Aggregation for ECG Classification: Accurate Without Pre-training",
+            "summary": "Deep learning has substantially advanced automated electrocardiogram (ECG) analysis, with recent approaches increasingly leveraging large-scale pretraining. However, large-scale pretraining often requires substantial training data and computational resources. In this work, we propose ELA-ECG, a two-stage framework that combines expert…",
+            "full_abstract": "Deep learning has substantially advanced automated electrocardiogram (ECG) analysis, with recent approaches increasingly leveraging large-scale pretraining. However, large-scale pretraining often requires substantial training data and computational resources. In this work, we propose ELA-ECG, a two-stage framework that combines expert learning and aggregation for ECG classification without relying on large-scale pretraining. In the first stage, we develop tailored training strategies for xresnet1d-based ECG models to obtain strong ECG-specific experts. In the second stage, we develop an expert aggregation network that integrates multiple experts using dense and sparse aggregation strategies. Extensive experiments on the PTB-XL and EchoNext benchmarks, comprising 21,799 and 82,543 ECG recordings, respectively, demonstrate the effectiveness of ELA-ECG. The dense variant, with 9.6 million active parameters, achieves state-of-the-art performance among 14 recent methods on six of the seven evaluated multi-label classification tasks, while the sparse variant ranks among the top three methods with approximately 1 million active parameters. These results demonstrate the potential of expert learning and aggregation as an alternative to large-scale pretraining for effective ECG classification.",
             "translated": false
           }
         }
       },
       {
-        "id": "arxiv-3e0e640c4b5c",
+        "id": "arxiv-7b2535a5b409",
         "category": "paper",
         "category_label": "Preprint · arXiv",
-        "title": "Efficient Adaptation of EEG Foundation Models: Exact Subspace Bayes and Calibrated Fusion",
-        "summary": "Pretrained EEG foundation models (FMs) emit high-dimensional, multi-token features (d in [192, 107,008]), yet cross-session few-shot adaptation exposes three failures: unfloored covariance priors collapse on ill-conditioned spectra, global token averaging erases electrode topography, and fixed-penalty linear probes miscalibrate under session shift while…",
-        "full_abstract": "Pretrained EEG foundation models (FMs) emit high-dimensional, multi-token features (d in [192, 107,008]), yet cross-session few-shot adaptation exposes three failures: unfloored covariance priors collapse on ill-conditioned spectra, global token averaging erases electrode topography, and fixed-penalty linear probes miscalibrate under session shift while dense covariance heads need 1-87 GB RAM. We resolve these for frozen embeddings and small budgets without backpropagation. First, under isotropic zero-mean NIW priors, full d-dim Bayesian LDA (kappa_0 tuning, Student-t scoring, incremental updates, Bartlett sampling) reduces losslessly via reduced QR to O(rd) memory (r 5.50 MB) while lowering ECE. Second, temporal averaging (patch_mean) lifts 40-shot MI on 34/34 subjects (+6.90-7.49 pp), beats flattened QR-LDA_cv and PCA, and outperforms untuned 10-epoch BaLoRA plus tuned LoRA/full fine-tuning with linear heads on BNCI2014-001 (n=9); a QR-LDA_cv head recovers +7.6-9.8 pp. Across 34 MI subjects, NimbusLDA beats CV+temp-scaled LogReg on NeuroRVQ (+1.90 pp, p=0.00030, 8.8x faster) and matches its calibration on CBraMod. Third, across 53 subjects and 6 FM backbones (UBM, REVE, BIOT, LaBraM, NeuroRVQ, CBraMod; 8 checkpoints), 8-30 Hz TS/CSP still lead narrowband MI while FMs win Sleep-EDF. Posterior-level fusion beats both: triple scaled PoE (TS+NeuroRVQ+CBraMod) improves over TS on 4/4 corpora (0.7462->0.7727, +2.65 pp, p=0.00095). We add risk-controlled abstention (RCPS-UCB, not safety certification), OODGuard perturbation detection, and physical bad-channel removal (+4.71-6.25 pp).",
-        "authors": "Sergey Musienko",
+        "title": "Integrating Heterogeneous Wearable Datasets for Fall Detection: An Empirical Evaluation with Federated Mobile Crowd Learning",
+        "summary": "Adults over 60 have the highest death rates from falls, and prompt caregiver alerts can shorten the time a person remains unattended. Training detectors on pooled acceleration recordings raises privacy concerns, because the recordings reveal how people move through the day. This study examines fall detection as a case of Federated Mobile Crowd Learning…",
+        "full_abstract": "Adults over 60 have the highest death rates from falls, and prompt caregiver alerts can shorten the time a person remains unattended. Training detectors on pooled acceleration recordings raises privacy concerns, because the recordings reveal how people move through the day. This study examines fall detection as a case of Federated Mobile Crowd Learning (FMCL), in which phones and wearables keep their recordings and share only model updates. We compared federated averaging, FedProx and SCAFFOLD with centralised training and four user-specific detectors on four open datasets, using leave-subjects-out evaluation and thresholds fixed on separate validation subjects. After 60 rounds, federated averaging came within 0.007 of centralised training in area under the ROC curve (AUROC), yet its false-positive burden at the fixed threshold remained higher on some datasets, and after 15 rounds it was up to twenty times higher. FedProx and SCAFFOLD did not remove this gap consistently, and adding clients from other datasets helped at one dataset and hurt at two. A supervised model trained on each user's own falls matched or exceeded the federated model on the three FallAllD sets and trailed it on the other three. The falls were scripted and analysed retrospectively, so the results do not establish performance during continuous monitoring.",
+        "authors": "Pijush Kanti Dutta Pramanik, Zhongming Zhao",
         "source": "arXiv · cs.LG",
-        "identifier": "arXiv:2612.37154v1",
-        "published": "2026-12-22",
-        "url": "http://arxiv.org/abs/2612.37154v1",
-        "pdf_url": "http://arxiv.org/pdf/2612.37154v1",
+        "identifier": "arXiv:2612.39575v1",
+        "published": "2026-12-23",
+        "url": "http://arxiv.org/abs/2612.39575v1",
+        "pdf_url": "http://arxiv.org/pdf/2612.39575v1",
         "access": "open",
         "open_access": true,
         "tags": [
-          "BCI / Neurotech"
-        ],
-        "original_lang": "en",
-        "i18n": {
-          "es": {
-            "title": "Adaptación eficiente de los modelos básicos de EEG: Bayes subespacial exacto y fusión calibrada",
-            "summary": "Los modelos básicos de EEG (FM) previamente entrenados emiten características de múltiples tokens de alta dimensión (d en [192, 107,008]), sin embargo, la adaptación de pocos disparos entre sesiones expone tres fallas: los antecedentes de covarianza sin base colapsan en espectros mal acondicionados, el promedio global de tokens borra la…",
-            "full_abstract": "Los modelos básicos de EEG (FM) previamente entrenados emiten características de múltiples tokens de alta dimensión (d en [192, 107,008]), sin embargo, la adaptación de pocos disparos entre sesiones expone tres fallas: los antecedentes de covarianza sin base colapsan en espectros mal acondicionados, el promedio global de tokens borra la topografía de los electrodos y las sondas lineales de penalización fija se calibran mal durante el cambio de sesión, mientras que los cabezales de covarianza densos necesitan entre 1 y 87 GB de RAM. Los resolvemos para incrustaciones congeladas y presupuestos pequeños sin retropropagación. En primer lugar, en condiciones anteriores de NIW isotrópicas de media cero, el LDA bayesiano d-dim completo (ajuste kappa_0, puntuación Student-t, actualizaciones incrementales, muestreo de Bartlett) se reduce sin pérdidas a través de una reducción de QR a memoria O(rd) (r 5,50 MB) al tiempo que se reduce ECE. En segundo lugar, el promedio temporal (patch_mean) eleva el IM de 40 disparos en 34/34 sujetos (+6,90-7,49 pp), supera a QR-LDA_cv y PCA aplanados, y supera a BaLoRA de 10 épocas sin sintonizar más LoRA sintonizado/ajuste fino completo con cabezales lineales en BNCI2014-001 (n=9); una cabeza QR-LDA_cv recupera +7,6-9,8 pp. En 34 sujetos con IM, NimbusLDA supera a CV+logReg escalado temporalmente en NeuroRVQ (+1,90 pp, p=0,00030, 8,8 veces más rápido) y coincide con su calibración en CBraMod. En tercer lugar, en 53 sujetos y 6 redes troncales de FM (UBM, REVE, BIOT, LaBraM, NeuroRVQ, CBraMod; 8 puntos de control), TS/CSP de 8-30 Hz sigue liderando el MI de banda estrecha, mientras que los FM ganan en Sleep-EDF. La fusión de nivel posterior supera a ambos: PoE de triple escala (TS+NeuroRVQ+CBraMod) mejora sobre TS en 4/4 corpus (0,7462->0,7727, +2,65 pp, p=0,00095). Agregamos abstención controlada por riesgo (RCPS-UCB, no certificación de seguridad), detección de perturbaciones OODGuard y eliminación física de canales defectuosos (+4,71-6,25 pp).",
-            "translated": true
-          },
-          "en": {
-            "title": "Efficient Adaptation of EEG Foundation Models: Exact Subspace Bayes and Calibrated Fusion",
-            "summary": "Pretrained EEG foundation models (FMs) emit high-dimensional, multi-token features (d in [192, 107,008]), yet cross-session few-shot adaptation exposes three failures: unfloored covariance priors collapse on ill-conditioned spectra, global token averaging erases electrode topography, and fixed-penalty linear probes miscalibrate under…",
-            "full_abstract": "Pretrained EEG foundation models (FMs) emit high-dimensional, multi-token features (d in [192, 107,008]), yet cross-session few-shot adaptation exposes three failures: unfloored covariance priors collapse on ill-conditioned spectra, global token averaging erases electrode topography, and fixed-penalty linear probes miscalibrate under session shift while dense covariance heads need 1-87 GB RAM. We resolve these for frozen embeddings and small budgets without backpropagation. First, under isotropic zero-mean NIW priors, full d-dim Bayesian LDA (kappa_0 tuning, Student-t scoring, incremental updates, Bartlett sampling) reduces losslessly via reduced QR to O(rd) memory (r 5.50 MB) while lowering ECE. Second, temporal averaging (patch_mean) lifts 40-shot MI on 34/34 subjects (+6.90-7.49 pp), beats flattened QR-LDA_cv and PCA, and outperforms untuned 10-epoch BaLoRA plus tuned LoRA/full fine-tuning with linear heads on BNCI2014-001 (n=9); a QR-LDA_cv head recovers +7.6-9.8 pp. Across 34 MI subjects, NimbusLDA beats CV+temp-scaled LogReg on NeuroRVQ (+1.90 pp, p=0.00030, 8.8x faster) and matches its calibration on CBraMod. Third, across 53 subjects and 6 FM backbones (UBM, REVE, BIOT, LaBraM, NeuroRVQ, CBraMod; 8 checkpoints), 8-30 Hz TS/CSP still lead narrowband MI while FMs win Sleep-EDF. Posterior-level fusion beats both: triple scaled PoE (TS+NeuroRVQ+CBraMod) improves over TS on 4/4 corpora (0.7462->0.7727, +2.65 pp, p=0.00095). We add risk-controlled abstention (RCPS-UCB, not safety certification), OODGuard perturbation detection, and physical bad-channel removal (+4.71-6.25 pp).",
-            "translated": false
-          }
-        }
-      },
-      {
-        "id": "arxiv-3c1058ee1efe",
-        "category": "paper",
-        "category_label": "Preprint · arXiv",
-        "title": "Simulating Ultrasound Brain Sensing Through the Human Skull: An Open-Source Framework for Wearable BCI Design",
-        "summary": "Functional ultrasound uses changes in cerebral blood flow as an indirect measure of brain activity. Which of these changes could a wearable brain-computer interface detect through the human skull? We present twsim, a simulation framework for comparing headset designs before building a prototype. It combines three-dimensional acoustic simulations in…",
-        "full_abstract": "Functional ultrasound uses changes in cerebral blood flow as an indirect measure of brain activity. Which of these changes could a wearable brain-computer interface detect through the human skull? We present twsim, a simulation framework for comparing headset designs before building a prototype. It combines three-dimensional acoustic simulations in CT-derived anatomy with models of moving blood, tissue motion, receiver electronics and signal processing. Researchers can introduce a known change in local blood echo power and compare receivers on the same signals without repeating the acoustic simulation. We simulated a temple-mounted array in 20 head models using a fluid approximation for bone. In 15 of the 20 models, the filter with the larger standardized response at low motion performed worse at higher motion. When motion rose from 0.30 to 0.45 mm/s with blood scattering unchanged, the baseline receiver produced 38% false alarms. Spatial filtering improved target isolation but raised this rate to 48%. One second of echo calibration reduced false alarms to 5.6% with spatial filtering and 5.3% without it. When motion fell from 0.45 to 0.30 mm/s, the mean false-alarm rate stayed below 1% for all four receivers. A larger rise from 0.30 to 1.00 mm/s produced over 99% false alarms even after calibration. No complete receiver met the 80% mean detection target in five seconds under steady motion. These findings support testing both directions of motion change alongside target sensitivity. Absolute sensitivity in people remains unvalidated.",
-        "authors": "Adam Cohen Hillel",
-        "source": "arXiv · eess.IV",
-        "identifier": "arXiv:2612.37103v1",
-        "published": "2026-12-22",
-        "url": "http://arxiv.org/abs/2612.37103v1",
-        "pdf_url": "http://arxiv.org/pdf/2612.37103v1",
-        "access": "open",
-        "open_access": true,
-        "tags": [
-          "BCI / Neurotech",
           "Wearables"
         ],
         "original_lang": "en",
         "i18n": {
           "es": {
-            "title": "Simulación de la detección cerebral por ultrasonido a través del cráneo humano: un marco de código abierto para el diseño de BCI portátil",
-            "summary": "La ecografía funcional utiliza cambios en el flujo sanguíneo cerebral como una medida indirecta de la actividad cerebral. ¿Cuál de estos cambios podría detectar una interfaz cerebro-computadora portátil a través del cráneo humano? Presentamos twsim, un marco de simulación para comparar diseños de auriculares antes de construir un…",
-            "full_abstract": "La ecografía funcional utiliza cambios en el flujo sanguíneo cerebral como una medida indirecta de la actividad cerebral. ¿Cuál de estos cambios podría detectar una interfaz cerebro-computadora portátil a través del cráneo humano? Presentamos twsim, un marco de simulación para comparar diseños de auriculares antes de construir un prototipo. Combina simulaciones acústicas tridimensionales en anatomía derivada de TC con modelos de sangre en movimiento, movimiento de tejidos, electrónica del receptor y procesamiento de señales. Los investigadores pueden introducir un cambio conocido en la potencia del eco sanguíneo local y comparar receptores con las mismas señales sin repetir la simulación acústica. Simulamos una matriz montada en la sien en 20 modelos de cabeza utilizando una aproximación fluida del hueso. En 15 de los 20 modelos, el filtro con la respuesta estandarizada más grande en movimientos bajos tuvo un peor desempeño en movimientos más altos. Cuando el movimiento aumentó de 0,30 a 0,45 mm/s con la dispersión de la sangre sin cambios, el receptor de referencia produjo un 38% de falsas alarmas. El filtrado espacial mejoró el aislamiento del objetivo, pero elevó esta tasa al 48 %. Un segundo de calibración del eco redujo las falsas alarmas al 5,6% con filtrado espacial y al 5,3% sin él. Cuando el movimiento cayó de 0,45 a 0,30 mm/s, la tasa media de falsas alarmas se mantuvo por debajo del 1% para los cuatro receptores. Un aumento mayor de 0,30 a 1,00 mm/s produjo más del 99% de falsas alarmas incluso después de la calibración. Ningún receptor completo alcanzó el objetivo de detección media del 80% en cinco segundos en movimiento constante. Estos hallazgos respaldan la prueba de ambas direcciones del cambio de movimiento junto con la sensibilidad del objetivo. La sensibilidad absoluta en las personas sigue sin estar validada.",
+            "title": "Integración de conjuntos de datos portátiles heterogéneos para la detección de caídas: una evaluación empírica con aprendizaje colectivo móvil federado",
+            "summary": "Los adultos mayores de 60 años tienen las tasas de mortalidad más altas por caídas, y las alertas inmediatas de los cuidadores pueden acortar el tiempo que una persona permanece desatendida. Entrenar detectores en grabaciones de aceleración agrupadas plantea preocupaciones sobre la privacidad, porque las grabaciones revelan cómo se…",
+            "full_abstract": "Los adultos mayores de 60 años tienen las tasas de mortalidad más altas por caídas, y las alertas inmediatas de los cuidadores pueden acortar el tiempo que una persona permanece desatendida. Entrenar detectores en grabaciones de aceleración agrupadas plantea preocupaciones sobre la privacidad, porque las grabaciones revelan cómo se mueven las personas durante el día. Este estudio examina la detección de caídas como un caso de aprendizaje colectivo móvil federado (FMCL), en el que los teléfonos y dispositivos portátiles guardan sus grabaciones y comparten solo actualizaciones de modelos. Comparamos el promedio federado, FedProx y SCAFFOLD con capacitación centralizada y cuatro detectores específicos de usuario en cuatro conjuntos de datos abiertos, utilizando evaluación de exclusión de sujetos y umbrales fijados en sujetos de validación separados. Después de 60 rondas, el promedio federado estuvo a 0,007 del entrenamiento centralizado en el área bajo la curva ROC (AUROC), sin embargo, su carga de falsos positivos en el umbral fijo siguió siendo mayor en algunos conjuntos de datos, y después de 15 rondas fue hasta veinte veces mayor. FedProx y SCAFFOLD no eliminaron esta brecha de manera consistente, y agregar clientes de otros conjuntos de datos ayudó en un conjunto de datos y perjudicó a dos. Un modelo supervisado entrenado en las caídas de cada usuario igualó o superó al modelo federado en los tres conjuntos de FallAllD y lo siguió en los otros tres. Las caídas fueron escritas y analizadas retrospectivamente, por lo que los resultados no establecen el desempeño durante el monitoreo continuo.",
             "translated": true
           },
           "en": {
-            "title": "Simulating Ultrasound Brain Sensing Through the Human Skull: An Open-Source Framework for Wearable BCI Design",
-            "summary": "Functional ultrasound uses changes in cerebral blood flow as an indirect measure of brain activity. Which of these changes could a wearable brain-computer interface detect through the human skull? We present twsim, a simulation framework for comparing headset designs before building a prototype. It combines three-dimensional acoustic…",
-            "full_abstract": "Functional ultrasound uses changes in cerebral blood flow as an indirect measure of brain activity. Which of these changes could a wearable brain-computer interface detect through the human skull? We present twsim, a simulation framework for comparing headset designs before building a prototype. It combines three-dimensional acoustic simulations in CT-derived anatomy with models of moving blood, tissue motion, receiver electronics and signal processing. Researchers can introduce a known change in local blood echo power and compare receivers on the same signals without repeating the acoustic simulation. We simulated a temple-mounted array in 20 head models using a fluid approximation for bone. In 15 of the 20 models, the filter with the larger standardized response at low motion performed worse at higher motion. When motion rose from 0.30 to 0.45 mm/s with blood scattering unchanged, the baseline receiver produced 38% false alarms. Spatial filtering improved target isolation but raised this rate to 48%. One second of echo calibration reduced false alarms to 5.6% with spatial filtering and 5.3% without it. When motion fell from 0.45 to 0.30 mm/s, the mean false-alarm rate stayed below 1% for all four receivers. A larger rise from 0.30 to 1.00 mm/s produced over 99% false alarms even after calibration. No complete receiver met the 80% mean detection target in five seconds under steady motion. These findings support testing both directions of motion change alongside target sensitivity. Absolute sensitivity in people remains unvalidated.",
+            "title": "Integrating Heterogeneous Wearable Datasets for Fall Detection: An Empirical Evaluation with Federated Mobile Crowd Learning",
+            "summary": "Adults over 60 have the highest death rates from falls, and prompt caregiver alerts can shorten the time a person remains unattended. Training detectors on pooled acceleration recordings raises privacy concerns, because the recordings reveal how people move through the day. This study examines fall detection as a case of Federated Mobile…",
+            "full_abstract": "Adults over 60 have the highest death rates from falls, and prompt caregiver alerts can shorten the time a person remains unattended. Training detectors on pooled acceleration recordings raises privacy concerns, because the recordings reveal how people move through the day. This study examines fall detection as a case of Federated Mobile Crowd Learning (FMCL), in which phones and wearables keep their recordings and share only model updates. We compared federated averaging, FedProx and SCAFFOLD with centralised training and four user-specific detectors on four open datasets, using leave-subjects-out evaluation and thresholds fixed on separate validation subjects. After 60 rounds, federated averaging came within 0.007 of centralised training in area under the ROC curve (AUROC), yet its false-positive burden at the fixed threshold remained higher on some datasets, and after 15 rounds it was up to twenty times higher. FedProx and SCAFFOLD did not remove this gap consistently, and adding clients from other datasets helped at one dataset and hurt at two. A supervised model trained on each user's own falls matched or exceeded the federated model on the three FallAllD sets and trailed it on the other three. The falls were scripted and analysed retrospectively, so the results do not establish performance during continuous monitoring.",
             "translated": false
           }
         }
       },
       {
-        "id": "epmc-0f4528659483",
+        "id": "arxiv-f8e26541972b",
         "category": "paper",
-        "category_label": "Paper Open Access",
-        "title": "Decoding the fiber-tissue interface: Scenario-driven materials, mechanics, and closed-loop integration in implantable bioelectronics",
-        "summary": "Artículo científico de acceso abierto indexado en Europe PMC sobre bioelectrónica e ingeniería biomédica.",
-        "full_abstract": "Artículo científico de acceso abierto indexado en Europe PMC sobre bioelectrónica e ingeniería biomédica.",
-        "authors": "Sun X, Chang X, Wen C, Feng M, Xue R, Tao Y, Mao J, Dong X, Xu W, Xu C, Yang H.",
-        "source": "Materials today. Bio",
-        "identifier": "PMC13891163",
-        "published": "2026-12-12",
-        "cited_by": 0,
-        "url": "https://europepmc.org/article/PMC/PMC13891163",
+        "category_label": "Preprint · arXiv",
+        "title": "Effects of EEG preprocessing methods on modified diffusion entropy analysis and complexity synchronization",
+        "summary": "Electroencephalography (EEG)-derived complexity metrics offer insight into the brain's capacity for adaptive information processing; however, the influence of artifact removal on these estimates remains poorly understood. This study investigated how EEG preprocessing and artifact removal affect estimates of neural complexity and complexity synchronization…",
+        "full_abstract": "Electroencephalography (EEG)-derived complexity metrics offer insight into the brain's capacity for adaptive information processing; however, the influence of artifact removal on these estimates remains poorly understood. This study investigated how EEG preprocessing and artifact removal affect estimates of neural complexity and complexity synchronization (CS), as quantified by modified diffusion entropy analysis (MDEA), a method grounded in crucial event theory. Two EEG datasets were analyzed: one dominated by persistent artifacts from treadmill walking with exoskeleton assistance, and one dominated by transient artifacts from a seated high- and low-stress shooting task. MDEA was applied to the datasets after each of four preprocessing stages: robust re-referencing with high-pass filtering, artifact subspace reconstruction, canonical correlation analysis, and adaptive mixture independent component analysis (ICA) with ICA pruning. In both persistent and transient artifact datasets, mean and standard deviation of complexity estimates decreased from minimally to maximally processed data; however, temporal fluctuations in complexity were largely preserved across all preprocessing stages. The relationship between conditions remained intact throughout the pipeline for the persistent-artifact dataset (pre- vs. post-adaptation). The CS between EEG and electrocardiogram was consistently significant during low- and high-stress conditions but was consistently greater during low stress. These results indicate that although artifact removal systematically lowers the magnitude of complexity estimates, the temporal structure underlying neural complexity is largely robust to artifact contamination, suggesting that fewer preprocessing steps may suffice for some applications and offer practical benefits for computationally efficient, real-time neural monitoring.",
+        "authors": "Sabrina Sullivan, Cortney J. Bradford, Scott Kerick",
+        "source": "arXiv · q-bio.QM",
+        "identifier": "arXiv:2612.39562v1",
+        "published": "2026-12-23",
+        "url": "http://arxiv.org/abs/2612.39562v1",
+        "pdf_url": "http://arxiv.org/pdf/2612.39562v1",
         "access": "open",
         "open_access": true,
         "tags": [
-          "Implantes & IC",
-          "Bioseñales & IA",
-          "Bioelectrónica"
+          "BCI / Neurotech"
+        ],
+        "original_lang": "en",
+        "i18n": {
+          "es": {
+            "title": "Efectos de los métodos de preprocesamiento de EEG en el análisis de entropía de difusión modificada y la sincronización de complejidad",
+            "summary": "Las métricas de complejidad derivadas de la electroencefalografía (EEG) ofrecen información sobre la capacidad del cerebro para el procesamiento adaptativo de la información; sin embargo, la influencia de la eliminación de artefactos en estas estimaciones sigue siendo poco conocida. Este estudio investigó cómo el preprocesamiento del EEG…",
+            "full_abstract": "Las métricas de complejidad derivadas de la electroencefalografía (EEG) ofrecen información sobre la capacidad del cerebro para el procesamiento adaptativo de la información; sin embargo, la influencia de la eliminación de artefactos en estas estimaciones sigue siendo poco conocida. Este estudio investigó cómo el preprocesamiento del EEG y la eliminación de artefactos afectan las estimaciones de la complejidad neuronal y la sincronización de la complejidad (CS), cuantificadas mediante el análisis de entropía de difusión modificada (MDEA), un método basado en la teoría de eventos cruciales. Se analizaron dos conjuntos de datos de EEG: uno dominado por artefactos persistentes de caminar en cinta rodante con ayuda de exoesqueleto, y otro dominado por artefactos transitorios de una tarea de tiro sentado de alto y bajo estrés. MDEA se aplicó a los conjuntos de datos después de cada una de las cuatro etapas de preprocesamiento: re-referenciación robusta con filtrado de paso alto, reconstrucción del subespacio de artefactos, análisis de correlación canónica y análisis de componentes independientes de mezcla adaptativa (ICA) con poda de ICA. Tanto en los conjuntos de datos de artefactos persistentes como en los transitorios, la desviación estándar y media de las estimaciones de complejidad disminuyeron de datos mínimamente procesados ​​a máximos; sin embargo, las fluctuaciones temporales en la complejidad se conservaron en gran medida en todas las etapas de preprocesamiento. La relación entre las condiciones se mantuvo intacta durante todo el proceso para el conjunto de datos de artefactos persistentes (antes y después de la adaptación). La CS entre el EEG y el electrocardiograma fue consistentemente significativa durante condiciones de estrés bajo y alto, pero fue consistentemente mayor durante condiciones de estrés bajo. Estos resultados indican que, aunque la eliminación de artefactos reduce sistemáticamente la magnitud de las estimaciones de complejidad, la estructura temporal subyacente a la complejidad neuronal es en gran medida resistente a la contaminación de artefactos, lo que sugiere que menos pasos de preprocesamiento pueden ser suficientes para algunas aplicaciones y ofrecer beneficios prácticos para un monitoreo neuronal computacionalmente eficiente en tiempo real.",
+            "translated": true
+          },
+          "en": {
+            "title": "Effects of EEG preprocessing methods on modified diffusion entropy analysis and complexity synchronization",
+            "summary": "Electroencephalography (EEG)-derived complexity metrics offer insight into the brain's capacity for adaptive information processing; however, the influence of artifact removal on these estimates remains poorly understood. This study investigated how EEG preprocessing and artifact removal affect estimates of neural complexity and…",
+            "full_abstract": "Electroencephalography (EEG)-derived complexity metrics offer insight into the brain's capacity for adaptive information processing; however, the influence of artifact removal on these estimates remains poorly understood. This study investigated how EEG preprocessing and artifact removal affect estimates of neural complexity and complexity synchronization (CS), as quantified by modified diffusion entropy analysis (MDEA), a method grounded in crucial event theory. Two EEG datasets were analyzed: one dominated by persistent artifacts from treadmill walking with exoskeleton assistance, and one dominated by transient artifacts from a seated high- and low-stress shooting task. MDEA was applied to the datasets after each of four preprocessing stages: robust re-referencing with high-pass filtering, artifact subspace reconstruction, canonical correlation analysis, and adaptive mixture independent component analysis (ICA) with ICA pruning. In both persistent and transient artifact datasets, mean and standard deviation of complexity estimates decreased from minimally to maximally processed data; however, temporal fluctuations in complexity were largely preserved across all preprocessing stages. The relationship between conditions remained intact throughout the pipeline for the persistent-artifact dataset (pre- vs. post-adaptation). The CS between EEG and electrocardiogram was consistently significant during low- and high-stress conditions but was consistently greater during low stress. These results indicate that although artifact removal systematically lowers the magnitude of complexity estimates, the temporal structure underlying neural complexity is largely robust to artifact contamination, suggesting that fewer preprocessing steps may suffice for some applications and offer practical benefits for computationally efficient, real-time neural monitoring.",
+            "translated": false
+          }
+        }
+      },
+      {
+        "id": "epmc-e4c4db92a213",
+        "category": "paper",
+        "category_label": "Paper Open Access",
+        "title": "Correction for Li et al., Design of an ultrabright biosensor for dynamic imaging of kinase activity in cells.",
+        "summary": "Artículo científico de acceso abierto indexado en Europe PMC sobre bioelectrónica e ingeniería biomédica.",
+        "full_abstract": "Artículo científico de acceso abierto indexado en Europe PMC sobre bioelectrónica e ingeniería biomédica.",
+        "authors": "Equipo de investigación",
+        "source": "Proceedings of the National Academy of Sciences of the United States of America",
+        "identifier": "DOI:10.1073/pnas.2641190123",
+        "published": "2026-12-14",
+        "cited_by": 0,
+        "url": "https://europepmc.org/article/PMC/PMC13896696",
+        "access": "open",
+        "open_access": true,
+        "tags": [
+          "Biosensores"
         ],
         "original_lang": "es",
         "i18n": {
           "es": {
-            "title": "Decoding the fiber-tissue interface: Scenario-driven materials, mechanics, and closed-loop integration in implantable bioelectronics",
+            "title": "Correction for Li et al., Design of an ultrabright biosensor for dynamic imaging of kinase activity in cells.",
             "summary": "Artículo científico de acceso abierto indexado en Europe PMC sobre bioelectrónica e ingeniería biomédica.",
             "full_abstract": "Artículo científico de acceso abierto indexado en Europe PMC sobre bioelectrónica e ingeniería biomédica.",
             "translated": false
           },
           "en": {
-            "title": "Decoding the fiber-tissue interface: Scenario-driven materials, mechanics, and closed-loop integration in implantable bioelectronics",
+            "title": "Correction for Li et al., Design of an ultrabright biosensor for dynamic imaging of kinase activity in cells.",
             "summary": "Open access scientific article indexed in Europe PMC on bioelectronics and biomedical engineering.",
             "full_abstract": "Open access scientific article indexed in Europe PMC on bioelectronics and biomedical engineering.",
             "translated": true
@@ -263,151 +261,149 @@
         }
       },
       {
-        "id": "epmc-f0cd23090605",
+        "id": "epmc-aed8548fa2ce",
         "category": "paper",
         "category_label": "Paper Open Access",
-        "title": "Communicating thoughts via machines: towards developing a general-purpose language brain-computer interface.",
-        "summary": "The human brain encodes spoken and abstract language features at distinct hierarchies and timescales. Remarkable recent progress has occurred in the restoration of communication, by decoding articulatory and phonological representations in individuals with motor disorders, but efforts toward decoding conceptual representations of language have been more…",
-        "full_abstract": "The human brain encodes spoken and abstract language features at distinct hierarchies and timescales. Remarkable recent progress has occurred in the restoration of communication, by decoding articulatory and phonological representations in individuals with motor disorders, but efforts toward decoding conceptual representations of language have been more gradual. We critically evaluate the state of the art of the field in restoring human language using intracranial brain-computer interfaces (iBCIs), along with the latest in hardware and deep learning algorithms. Additionally, we outline prospects for future iBCIs that may leverage broader representations within the extended language network to support semantic decoding for communication. Constraining this enterprise, we assess gaps in conceptual understanding of iBCIs for aphasia, hardware designs, current concerns over regulatory protocols, and ethical considerations. By delineating aspects of a generalizable language decoder which could expand the clinical population beyond dysarthria to include populations experiencing aphasia and apraxia, we outline a neurobiologically plausible framework for how future interventions can mature from basic speech reproduction to semantically rich, naturalistic communication.",
-        "authors": "Li J, Singh A, Thomas T, Michelle Patrick-Krueger K, Murphy E, Seymour J, Tandon N.",
-        "source": "Journal of neural engineering",
-        "identifier": "DOI:10.1088/1741-2552/aec8af",
-        "published": "2026-12-22",
+        "title": "Screening Environmental Toxicants for Neurodevelopmental Disorders Using a hPSC-Based Mitochondrial Redox Biosensor.",
+        "summary": "Environmental chemical exposure during prenatal development significantly elevates the risk of neurodevelopmental disorders (NDDs), with mitochondrial oxidative stress representing a central convergent mechanism. However, existing screening platforms lack the genetic stability and developmental stage specificity required for systematic identification of…",
+        "full_abstract": "Environmental chemical exposure during prenatal development significantly elevates the risk of neurodevelopmental disorders (NDDs), with mitochondrial oxidative stress representing a central convergent mechanism. However, existing screening platforms lack the genetic stability and developmental stage specificity required for systematic identification of neurotoxic hazards across human neural lineage progression. Here, we established a human pluripotent stem cell (hPSC)-based mitochondrial redox biosensor by CRISPR/Cas9-mediated targeted integration of the genetically encoded H2O2 probe mito-HyPer7 into the AAVS1 safe-harbor locus, ensuring stable expression across pluripotent, neurogenic, and neuronal stages. Using this platform, we screened 76 epidemiologically relevant industrial chemicals and identified reactive oxygen species-inducing toxicants (ROS-ITs) with lineage-stage-selective profiles across neural lineages. Neural progenitor cells (NPCs) exhibited the broadest sensitivity spectrum, revealing neurogenesis as a critical developmental window. Among the screened compounds, bisphenol G (BPG)─an emerging alternative in plastic production─displayed cross-stage toxicity surpassing that of bisphenol A (BPA). In three-dimensional cortical organoids, BPG impaired radial glial cell (RGC) proliferation, triggered precocious neurogenic transition, and induced apoptosis, culminating in disrupted cortical architecture. Mechanistically, BPG aberrantly activated thyroid hormone receptor (TR)-mediated transcription, and the resulting developmental impairment was partially ameliorated by the receptor antagonist NH-3. Collectively, this study presents an integrative framework that unites a genetically stable platform for high-throughput mitochondrial redox screening with organoid-based pathological and mechanistic validation, providing a comprehensive paradigm for identifying and characterizing environmental toxicants that threaten human neurodevelopment.",
+        "authors": "Han Q, Sun Y, Jiang Z, Wang D, Qu G, Jiang G, Hu B, Zhang XE.",
+        "source": "Environmental science & technology",
+        "identifier": "DOI:10.1021/acs.est.6c08598",
+        "published": "2026-12-01",
         "cited_by": 0,
-        "url": "https://europepmc.org/article/PMC/PMC13894015",
+        "url": "https://europepmc.org/article/PMC/PMC13832629",
         "access": "open",
         "open_access": true,
         "tags": [
-          "BCI / Neurotech",
-          "Bioseñales & IA"
+          "Biosensores"
         ],
         "original_lang": "en",
         "i18n": {
           "es": {
-            "title": "Comunicar pensamientos a través de máquinas: hacia el desarrollo de una interfaz cerebro-computadora de lenguaje de propósito general.",
-            "summary": "El cerebro humano codifica características del lenguaje hablado y abstracto en distintas jerarquías y escalas de tiempo. Recientemente se han producido avances notables en la restauración de la comunicación, mediante la decodificación de representaciones articulatorias y fonológicas en individuos con trastornos motores, pero los…",
-            "full_abstract": "El cerebro humano codifica características del lenguaje hablado y abstracto en distintas jerarquías y escalas de tiempo. Recientemente se han producido avances notables en la restauración de la comunicación, mediante la decodificación de representaciones articulatorias y fonológicas en individuos con trastornos motores, pero los esfuerzos hacia decodificar representaciones conceptuales del lenguaje han sido más graduales. Evaluamos críticamente el estado del arte en el campo de la restauración del lenguaje humano utilizando interfaces intracraneales cerebro-computadora (iBCI), junto con lo último en hardware y algoritmos de aprendizaje profundo. Además, describimos perspectivas para futuras iBCI que puedan aprovechar representaciones más amplias dentro de la red lingüística extendida para respaldar la decodificación semántica para la comunicación. Para limitar esta empresa, evaluamos las lagunas en la comprensión conceptual de los iBCI para la afasia, los diseños de hardware, las preocupaciones actuales sobre los protocolos regulatorios y las consideraciones éticas. Al delinear aspectos de un decodificador del lenguaje generalizable que podría expandir la población clínica más allá de la disartria para incluir poblaciones que experimentan afasia y apraxia, delineamos un marco neurobiológicamente plausible sobre cómo las intervenciones futuras pueden madurar desde la reproducción básica del habla hasta una comunicación naturalista semánticamente rica.",
+            "title": "Detección de tóxicos ambientales para trastornos del desarrollo neurológico mediante un biosensor redox mitocondrial basado en hPSC.",
+            "summary": "La exposición a sustancias químicas ambientales durante el desarrollo prenatal eleva significativamente el riesgo de trastornos del desarrollo neurológico (NDD), y el estrés oxidativo mitocondrial representa un mecanismo convergente central. Sin embargo, las plataformas de detección existentes carecen de la estabilidad genética y la…",
+            "full_abstract": "La exposición a sustancias químicas ambientales durante el desarrollo prenatal eleva significativamente el riesgo de trastornos del desarrollo neurológico (NDD), y el estrés oxidativo mitocondrial representa un mecanismo convergente central. Sin embargo, las plataformas de detección existentes carecen de la estabilidad genética y la especificidad de la etapa de desarrollo necesarias para la identificación sistemática de peligros neurotóxicos a lo largo de la progresión del linaje neuronal humano. Aquí, establecimos un biosensor redox mitocondrial basado en células madre pluripotentes humanas (hPSC) mediante la integración dirigida mediada por CRISPR/Cas9 de la sonda H2O2 codificada genéticamente mito-HyPer7 en el locus de puerto seguro AAVS1, asegurando una expresión estable en las etapas pluripotente, neurogénica y neuronal. Utilizando esta plataforma, analizamos 76 sustancias químicas industriales epidemiológicamente relevantes e identificamos tóxicos inductores de especies reactivas de oxígeno (ROS-IT) con perfiles selectivos de etapa de linaje en todos los linajes neuronales. Las células progenitoras neuronales (NPC) exhibieron el espectro de sensibilidad más amplio, lo que revela que la neurogénesis es una ventana crítica del desarrollo. Entre los compuestos analizados, el bisfenol G (BPG), una alternativa emergente en la producción de plástico, mostró una toxicidad entre etapas que superó a la del bisfenol A (BPA). En los organoides corticales tridimensionales, BPG perjudicó la proliferación de células gliales radiales (CGR), desencadenó una transición neurogénica precoz e indujo la apoptosis, lo que culminó en una arquitectura cortical alterada. Mecánicamente, BPG activó de manera aberrante la transcripción mediada por el receptor de hormona tiroidea (TR), y el deterioro del desarrollo resultante fue parcialmente mejorado por el antagonista del receptor NH-3. En conjunto, este estudio presenta un marco integrador que une una plataforma genéticamente estable para la detección redox mitocondrial de alto rendimiento con validación patológica y mecanicista basada en organoides, proporcionando un paradigma integral para identificar y caracterizar tóxicos ambientales que amenazan el neurodesarrollo humano.",
             "translated": true
           },
           "en": {
-            "title": "Communicating thoughts via machines: towards developing a general-purpose language brain-computer interface.",
-            "summary": "The human brain encodes spoken and abstract language features at distinct hierarchies and timescales. Remarkable recent progress has occurred in the restoration of communication, by decoding articulatory and phonological representations in individuals with motor disorders, but efforts toward decoding conceptual representations of…",
-            "full_abstract": "The human brain encodes spoken and abstract language features at distinct hierarchies and timescales. Remarkable recent progress has occurred in the restoration of communication, by decoding articulatory and phonological representations in individuals with motor disorders, but efforts toward decoding conceptual representations of language have been more gradual. We critically evaluate the state of the art of the field in restoring human language using intracranial brain-computer interfaces (iBCIs), along with the latest in hardware and deep learning algorithms. Additionally, we outline prospects for future iBCIs that may leverage broader representations within the extended language network to support semantic decoding for communication. Constraining this enterprise, we assess gaps in conceptual understanding of iBCIs for aphasia, hardware designs, current concerns over regulatory protocols, and ethical considerations. By delineating aspects of a generalizable language decoder which could expand the clinical population beyond dysarthria to include populations experiencing aphasia and apraxia, we outline a neurobiologically plausible framework for how future interventions can mature from basic speech reproduction to semantically rich, naturalistic communication.",
+            "title": "Screening Environmental Toxicants for Neurodevelopmental Disorders Using a hPSC-Based Mitochondrial Redox Biosensor.",
+            "summary": "Environmental chemical exposure during prenatal development significantly elevates the risk of neurodevelopmental disorders (NDDs), with mitochondrial oxidative stress representing a central convergent mechanism. However, existing screening platforms lack the genetic stability and developmental stage specificity required for systematic…",
+            "full_abstract": "Environmental chemical exposure during prenatal development significantly elevates the risk of neurodevelopmental disorders (NDDs), with mitochondrial oxidative stress representing a central convergent mechanism. However, existing screening platforms lack the genetic stability and developmental stage specificity required for systematic identification of neurotoxic hazards across human neural lineage progression. Here, we established a human pluripotent stem cell (hPSC)-based mitochondrial redox biosensor by CRISPR/Cas9-mediated targeted integration of the genetically encoded H2O2 probe mito-HyPer7 into the AAVS1 safe-harbor locus, ensuring stable expression across pluripotent, neurogenic, and neuronal stages. Using this platform, we screened 76 epidemiologically relevant industrial chemicals and identified reactive oxygen species-inducing toxicants (ROS-ITs) with lineage-stage-selective profiles across neural lineages. Neural progenitor cells (NPCs) exhibited the broadest sensitivity spectrum, revealing neurogenesis as a critical developmental window. Among the screened compounds, bisphenol G (BPG)─an emerging alternative in plastic production─displayed cross-stage toxicity surpassing that of bisphenol A (BPA). In three-dimensional cortical organoids, BPG impaired radial glial cell (RGC) proliferation, triggered precocious neurogenic transition, and induced apoptosis, culminating in disrupted cortical architecture. Mechanistically, BPG aberrantly activated thyroid hormone receptor (TR)-mediated transcription, and the resulting developmental impairment was partially ameliorated by the receptor antagonist NH-3. Collectively, this study presents an integrative framework that unites a genetically stable platform for high-throughput mitochondrial redox screening with organoid-based pathological and mechanistic validation, providing a comprehensive paradigm for identifying and characterizing environmental toxicants that threaten human neurodevelopment.",
             "translated": false
           }
         }
       },
       {
-        "id": "thesis-d8f008afa46d",
+        "id": "thesis-7da6b1de844c",
         "category": "thesis",
         "category_label": "Tesis",
-        "title": "Myoelectric Signal Processing for Prosthesis Control",
-        "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Prótesis Mioeléctricas. Institución: Georg-August-University Göttingen.",
-        "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Prótesis Mioeléctricas. Institución: Georg-August-University Göttingen.",
-        "authors": "David Hofmann",
-        "institution": "Georg-August-University Göttingen",
-        "source": "Georg-August-University Göttingen",
-        "identifier": "DOI:10.53846/goediss-4905",
-        "published": "2022-02-20",
-        "url": "https://doi.org/10.53846/goediss-4905",
+        "title": "Optical parametric processes in biophotonics and microwave photonics applications",
+        "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: The University of Hong Kong.",
+        "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: The University of Hong Kong.",
+        "authors": "Ka-yi Cheung",
+        "institution": "The University of Hong Kong",
+        "source": "The University of Hong Kong",
+        "identifier": "DOI:10.5353/th_b4520783",
+        "published": "2012-04-25",
+        "url": "https://doi.org/10.5353/th_b4520783",
         "access": "unknown",
         "open_access": false,
         "has_abstract": false,
         "tags": [
-          "Implantes & IC",
-          "Bioseñales & IA"
+          "Biofotónica"
         ],
         "original_lang": "en",
         "i18n": {
           "es": {
-            "title": "Procesamiento de señales mioeléctricas para el control de prótesis",
-            "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Prótesis Mioeléctricas. Institución: Georg-August-University Göttingen.",
-            "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Prótesis Mioeléctricas. Institución: Georg-August-University Göttingen.",
+            "title": "Procesos ópticos paramétricos en aplicaciones de biofotónica y fotónica de microondas.",
+            "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: The University of Hong Kong.",
+            "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: The University of Hong Kong.",
             "translated": true
           },
           "en": {
-            "title": "Myoelectric Signal Processing for Prosthesis Control",
-            "summary": "Crossref does not include an abstract for this dissertation. Search topic: Myoelectric Prostheses. Institution: Georg-August-University Göttingen.",
-            "full_abstract": "Crossref does not include an abstract for this dissertation. Search topic: Myoelectric Prostheses. Institution: Georg-August-University Göttingen.",
+            "title": "Optical parametric processes in biophotonics and microwave photonics applications",
+            "summary": "Crossref does not include an abstract for this dissertation. Search topic: Biophotonics. Institution: The University of Hong Kong.",
+            "full_abstract": "Crossref does not include an abstract for this dissertation. Search topic: Biophotonics. Institution: The University of Hong Kong.",
             "translated": false
           }
         }
       },
       {
-        "id": "thesis-be4e27b481cc",
+        "id": "thesis-82dcd73bd075",
         "category": "thesis",
         "category_label": "Tesis",
-        "title": "Development of a Myoelectric-Controlled Prosthesis for Transradial Amputees",
-        "summary": "En este trabajo se presenta el desarrollo y puesta en operación de una prótesis robótica para pacientes amputados con desarticulado de muñeca. Esta prótesis consiste en un prototipo de impresión 3D que tiene dos grados de libertad que permiten realizar tareas de sujeción de tipo pinza, así como la orientación de objetos mediante los…",
-        "full_abstract": "En este trabajo se presenta el desarrollo y puesta en operación de una prótesis robótica para pacientes amputados con desarticulado de muñeca. Esta prótesis consiste en un prototipo de impresión 3D que tiene dos grados de libertad que permiten realizar tareas de sujeción de tipo pinza, así como la orientación de objetos mediante los movimientos de pronación y supinación. Para el control de la prótesis se utilizan dos clasificadores de manera independiente: un clasificador bayesiano implementado en la plataforma Arduino y una red neuronal artificial implementada en el software MATLAB®; ambos realizan la clasificación de los movimientos mediante la adquisición, procesamiento y extracción de índices característicos de la señal de electromiografía. El clasificador bayesiano y la red neuronal artificial obtuvieron, respectivamente, una eficiencia de 97% y 100%, lo que muestra que los índices característicos seleccionados son adecuados para realizar la clasificación de señales de electromiografía propuesta. Se logró la creación de una prótesis mioeléctrica completamente funcional que, al ser elaborada con tecnología de impresión 3D, representa una alternativa de bajo costo a aquellas ofrecidas actualmente en el mercado.",
-        "authors": "M. E. Rodríguez-García",
-        "institution": "Revista Mexicana de Ingeniería Biomédica",
-        "source": "Revista Mexicana de Ingeniería Biomédica",
-        "identifier": "DOI:10.17488/rmib.38.3.8",
-        "published": "2017-09-14",
-        "url": "https://doi.org/10.17488/rmib.38.3.8",
+        "title": "Resonant optical waveguide biosensor characterization",
+        "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: West Virginia University Libraries.",
+        "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: West Virginia University Libraries.",
+        "authors": "Shantanu Pathak",
+        "institution": "West Virginia University Libraries",
+        "source": "West Virginia University Libraries",
+        "identifier": "DOI:10.33915/etd.2058",
+        "published": "2019-10-02",
+        "url": "https://doi.org/10.33915/etd.2058",
         "access": "unknown",
         "open_access": false,
-        "has_abstract": true,
+        "has_abstract": false,
         "tags": [
-          "Implantes & IC"
+          "Biosensores"
         ],
-        "original_lang": "es",
+        "original_lang": "en",
         "i18n": {
           "es": {
-            "title": "Development of a Myoelectric-Controlled Prosthesis for Transradial Amputees",
-            "summary": "En este trabajo se presenta el desarrollo y puesta en operación de una prótesis robótica para pacientes amputados con desarticulado de muñeca. Esta prótesis consiste en un prototipo de impresión 3D que tiene dos grados de libertad que permiten realizar tareas de sujeción de tipo pinza, así como la orientación de objetos mediante los…",
-            "full_abstract": "En este trabajo se presenta el desarrollo y puesta en operación de una prótesis robótica para pacientes amputados con desarticulado de muñeca. Esta prótesis consiste en un prototipo de impresión 3D que tiene dos grados de libertad que permiten realizar tareas de sujeción de tipo pinza, así como la orientación de objetos mediante los movimientos de pronación y supinación. Para el control de la prótesis se utilizan dos clasificadores de manera independiente: un clasificador bayesiano implementado en la plataforma Arduino y una red neuronal artificial implementada en el software MATLAB®; ambos realizan la clasificación de los movimientos mediante la adquisición, procesamiento y extracción de índices característicos de la señal de electromiografía. El clasificador bayesiano y la red neuronal artificial obtuvieron, respectivamente, una eficiencia de 97% y 100%, lo que muestra que los índices característicos seleccionados son adecuados para realizar la clasificación de señales de electromiografía propuesta. Se logró la creación de una prótesis mioeléctrica completamente funcional que, al ser elaborada con tecnología de impresión 3D, representa una alternativa de bajo costo a aquellas ofrecidas actualmente en el mercado.",
-            "translated": false
+            "title": "Caracterización del biosensor de guía de ondas ópticas resonantes.",
+            "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: West Virginia University Libraries.",
+            "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: West Virginia University Libraries.",
+            "translated": true
           },
           "en": {
-            "title": "Development of a Myoelectric-Controlled Prosthesis for Transradial Amputees",
-            "summary": "This work presents the development and implementation of a robotic prosthesis for amputee patients with disarticulated wrists. This prosthesis consists of a 3D printing prototype that has two degrees of freedom that allow clamp-type holding tasks to be performed, as well as the orientation of objects through pronation and supination…",
-            "full_abstract": "This work presents the development and implementation of a robotic prosthesis for amputee patients with disarticulated wrists. This prosthesis consists of a 3D printing prototype that has two degrees of freedom that allow clamp-type holding tasks to be performed, as well as the orientation of objects through pronation and supination movements. To control the prosthesis, two classifiers are used independently: a Bayesian classifier implemented on the Arduino platform and an artificial neural network implemented in the MATLAB® software; both perform movement classification by acquiring, processing and extracting characteristic indices from the electromyography signal. The Bayesian classifier and the artificial neural network obtained, respectively, an efficiency of 97% and 100%, which shows that the selected characteristic indices are suitable for performing the proposed classification of electromyography signals. The creation of a fully functional myoelectric prosthesis was achieved which, when made with 3D printing technology, represents a low-cost alternative to those currently offered on the market.",
-            "translated": true
+            "title": "Resonant optical waveguide biosensor characterization",
+            "summary": "Crossref does not include an abstract for this dissertation. Search topic: Biophotonics. Institution: West Virginia University Libraries.",
+            "full_abstract": "Crossref does not include an abstract for this dissertation. Search topic: Biophotonics. Institution: West Virginia University Libraries.",
+            "translated": false
           }
         }
       },
       {
-        "id": "starter-implantable-power-telemetry",
-        "track": "Implantes & Telemetría",
-        "track_en": "Implants & Telemetry",
-        "level": "Avanzado",
-        "title": "Wireless Power Transfer Techniques for Implantable Medical Devices: A Review",
-        "source": "Sensors · Revisión de acceso abierto",
-        "source_en": "Sensors · Open Access Review",
-        "authors": "Khan, S. R., Pavuluri, S. K., Cummins, G., & Desmulliez, M. P. Y.",
+        "id": "starter-ai-biomedical-signals",
+        "track": "IA en Bioseñales & Salud",
+        "track_en": "AI in Biosignals & Health",
+        "level": "Intermedio",
+        "title": "Opportunities and challenges of deep learning methods for electrocardiogram data: A systematic review",
+        "source": "Computers in Biology and Medicine · Revisión sistemática",
+        "source_en": "Computers in Biology and Medicine · Systematic Review",
+        "authors": "Hong, S., Zhou, Y., Shang, J., Xiao, C., & Sun, J.",
         "year": 2020,
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7349694/",
-        "summary": "Analiza cómo alimentar y comunicar implantes médicos sin cables (acoplamiento inductivo, ultrasonido, RF) respetando límites de calentamiento tisular (SAR) y eficiencia energética en marcapasos, implantes cocleares y estimuladores neurales.",
+        "url": "https://doi.org/10.1016/j.compbiomed.2020.103801",
+        "summary": "Revisión sistemática de métodos de aprendizaje profundo (CNN, RNN y modelos híbridos) aplicados al electrocardiograma: detección de arritmias, predicción de eventos y retos abiertos como el desbalance de clases, la generalización entre pacientes y la interpretabilidad clínica.",
         "original_lang": "en",
         "i18n": {
           "es": {
-            "title": "Técnicas de transferencia inalámbrica de energía para dispositivos médicos implantables: una revisión",
-            "summary": "Analiza cómo alimentar y comunicar implantes médicos sin cables (acoplamiento inductivo, ultrasonido, RF) respetando límites de calentamiento tisular (SAR) y eficiencia energética en marcapasos, implantes cocleares y estimuladores neurales.",
-            "full_abstract": "Analiza cómo alimentar y comunicar implantes médicos sin cables (acoplamiento inductivo, ultrasonido, RF) respetando límites de calentamiento tisular (SAR) y eficiencia energética en marcapasos, implantes cocleares y estimuladores neurales.",
+            "title": "Oportunidades y retos del aprendizaje profundo aplicado a datos de electrocardiograma: revisión sistemática",
+            "summary": "Revisión sistemática de métodos de aprendizaje profundo (CNN, RNN y modelos híbridos) aplicados al electrocardiograma: detección de arritmias, predicción de eventos y retos abiertos como el desbalance de clases, la generalización entre pacientes y la interpretabilidad clínica.",
+            "full_abstract": "Revisión sistemática de métodos de aprendizaje profundo (CNN, RNN y modelos híbridos) aplicados al electrocardiograma: detección de arritmias, predicción de eventos y retos abiertos como el desbalance de clases, la generalización entre pacientes y la interpretabilidad clínica.",
             "translated": true
           },
           "en": {
-            "title": "Wireless Power Transfer Techniques for Implantable Medical Devices: A Review",
-            "summary": "Examines how to power and communicate with wireless medical implants (inductive coupling, ultrasound, RF) within tissue-heating (SAR) safety limits across pacemakers, cochlear implants, and neural stimulators.",
-            "full_abstract": "Examines how to power and communicate with wireless medical implants (inductive coupling, ultrasound, RF) within tissue-heating (SAR) safety limits across pacemakers, cochlear implants, and neural stimulators.",
+            "title": "Opportunities and challenges of deep learning methods for electrocardiogram data: A systematic review",
+            "summary": "Systematic review of deep learning models (CNNs, RNNs, and hybrids) for ECG analysis: arrhythmia detection, event prediction, and key challenges including class imbalance, cross-patient generalization, and clinical interpretability.",
+            "full_abstract": "Systematic review of deep learning models (CNNs, RNNs, and hybrids) for ECG analysis: arrhythmia detection, event prediction, and key challenges including class imbalance, cross-patient generalization, and clinical interpretability.",
             "translated": false
           }
         },
         "tags": [
-          "Implantes",
-          "Energía Inalámbrica",
-          "Telemetría"
+          "IA Biomédica",
+          "Deep Learning",
+          "Series Temporales"
         ],
-        "reading_minutes": 20,
-        "identifier": "DOI:10.3390/s20123487",
-        "access": "open",
+        "reading_minutes": 16,
+        "identifier": "DOI:10.1016/j.compbiomed.2020.103801",
+        "access": "subscription",
         "category": "starter",
-        "category_label": "Ruta Into BioTech · Avanzado",
-        "full_abstract": "Analiza cómo alimentar y comunicar implantes médicos sin cables (acoplamiento inductivo, ultrasonido, RF) respetando límites de calentamiento tisular (SAR) y eficiencia energética en marcapasos, implantes cocleares y estimuladores neurales.",
+        "category_label": "Ruta Into BioTech · Intermedio",
+        "full_abstract": "Revisión sistemática de métodos de aprendizaje profundo (CNN, RNN y modelos híbridos) aplicados al electrocardiograma: detección de arritmias, predicción de eventos y retos abiertos como el desbalance de clases, la generalización entre pacientes y la interpretabilidad clínica.",
         "published": "2020",
-        "open_access": true
+        "open_access": false
       }
     ]
   }

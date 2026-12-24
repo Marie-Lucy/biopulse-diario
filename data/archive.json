@@ -7,10 +7,10 @@
       "es",
       "en"
     ],
-    "last_updated_utc": "2026-12-23T17:59:36+00:00",
-    "total_editions": 6,
-    "total_items": 62,
-    "latest_date": "2026-12-23"
+    "last_updated_utc": "2026-12-24T17:51:04+00:00",
+    "total_editions": 7,
+    "total_items": 73,
+    "latest_date": "2026-12-24"
   },
   "curriculum": [
     {
@@ -449,6 +449,401 @@
     }
   ],
   "editions": [
+    {
+      "date": "2026-12-24",
+      "generated_at_utc": "2026-12-24T17:51:04+00:00",
+      "focus_topic": "BCI / Neurotech",
+      "counts": {
+        "total": 11,
+        "news": 3,
+        "paper": 5,
+        "thesis": 2,
+        "starter": 1
+      },
+      "items": [
+        {
+          "id": "news-728e5923a256",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "This Prosthetic Armband Senses Muscles With Light",
+          "summary": "Prosthetic arms and hands often stop working when wearers start to sweat. A New Zealand team of engineers and assistive technologists argues that a small change—using light-based sensors on the skin instead of electrical sensors that pick up nerve activity—could fix the problem. For decades, electrical muscle sensors…",
+          "full_abstract": "Prosthetic arms and hands often stop working when wearers start to sweat. A New Zealand team of engineers and assistive technologists argues that a small change—using light-based sensors on the skin instead of electrical sensors that pick up nerve activity—could fix the problem. For decades, electrical muscle sensors have been the default way for a device to infer the user’s desired hand, wrist, and finger motions. By placing electrodes on a prosthetic-wearer’s arm near key muscle groups, the sensors can read tiny electrical signals from the muscles. However, despite decades of refinement, electrical sensor-controlled prosthetics still face fundamental limitations, including sweat weakening the connection and the prosthetic causing discomfort and requiring frequent readjustment. For more than a decade, scientists have experimented with infrared and visible- light sensors to detect a prosthetic user’s muscle activity and use that activity to guide the prosthetic device. Last month, researchers at the University of Waikato in Hamilton, New Zealand presented new research on a light-sensor-based prosthetic. “We’ve got these papers and data out there now that say those who require…",
+          "authors": "Jason Hahr",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-09-17",
+          "url": "https://spectrum.ieee.org/prosthetic-arm-electrodes-for-light",
+          "image": "https://spectrum.ieee.org/media-library/a-harness-equipped-with-various-colored-optical-and-infrared-sensing-units.jpg?id=67778078&width=980",
+          "access": "free",
+          "open_access": false,
+          "tags": [
+            "Wearables",
+            "Implantes & IC"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "Este brazalete protésico detecta los músculos con luz",
+              "summary": "Los brazos y manos protésicos a menudo dejan de funcionar cuando los usuarios empiezan a sudar. Un equipo de ingenieros y tecnólogos de asistencia de Nueva Zelanda sostiene que un pequeño cambio (usar sensores de luz en la piel en lugar de sensores eléctricos que detectan la actividad nerviosa) podría solucionar el problema. Durante…",
+              "full_abstract": "Los brazos y manos protésicos a menudo dejan de funcionar cuando los usuarios empiezan a sudar. Un equipo de ingenieros y tecnólogos de asistencia de Nueva Zelanda sostiene que un pequeño cambio (usar sensores de luz en la piel en lugar de sensores eléctricos que detectan la actividad nerviosa) podría solucionar el problema. Durante décadas, los sensores musculares eléctricos han sido la forma predeterminada para que un dispositivo infiera los movimientos deseados de la mano, la muñeca y los dedos del usuario. Al colocar electrodos en el brazo del usuario de prótesis cerca de grupos de músculos clave, los sensores pueden leer pequeñas señales eléctricas de los músculos. Sin embargo, a pesar de décadas de perfeccionamiento, las prótesis controladas por sensores eléctricos todavía enfrentan limitaciones fundamentales, incluido el sudor que debilita la conexión y la prótesis que causa molestias y requiere reajustes frecuentes. Durante más de una década, los científicos han experimentado con sensores de luz visible e infrarroja para detectar la actividad muscular del usuario de una prótesis y utilizar esa actividad para guiar el dispositivo protésico. El mes pasado, investigadores de la Universidad de Waikato en Hamilton, Nueva Zelanda, presentaron una nueva investigación sobre una prótesis basada en un sensor de luz. “Tenemos estos documentos y datos disponibles ahora que dicen que aquellos que requieren...",
+              "translated": true
+            },
+            "en": {
+              "title": "This Prosthetic Armband Senses Muscles With Light",
+              "summary": "Prosthetic arms and hands often stop working when wearers start to sweat. A New Zealand team of engineers and assistive technologists argues that a small change—using light-based sensors on the skin instead of electrical sensors that pick up nerve activity—could fix the problem. For decades, electrical muscle sensors have been the…",
+              "full_abstract": "Prosthetic arms and hands often stop working when wearers start to sweat. A New Zealand team of engineers and assistive technologists argues that a small change—using light-based sensors on the skin instead of electrical sensors that pick up nerve activity—could fix the problem. For decades, electrical muscle sensors have been the default way for a device to infer the user’s desired hand, wrist, and finger motions. By placing electrodes on a prosthetic-wearer’s arm near key muscle groups, the sensors can read tiny electrical signals from the muscles. However, despite decades of refinement, electrical sensor-controlled prosthetics still face fundamental limitations, including sweat weakening the connection and the prosthetic causing discomfort and requiring frequent readjustment. For more than a decade, scientists have experimented with infrared and visible- light sensors to detect a prosthetic user’s muscle activity and use that activity to guide the prosthetic device. Last month, researchers at the University of Waikato in Hamilton, New Zealand presented new research on a light-sensor-based prosthetic. “We’ve got these papers and data out there now that say those who require…",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "news-d76497334b22",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "Google DeepMind Maps 9 Billion Possible DNA Variants",
+          "summary": "DNA is often explained as a codebook or set of instructions for producing proteins, and ultimately, life. Some stretches of DNA, called genes, code for proteins, but the vast majority of DNA is considered “noncoding.” Some of it has no known function, while other segments are critical to regulating gene activity…",
+          "full_abstract": "DNA is often explained as a codebook or set of instructions for producing proteins, and ultimately, life. Some stretches of DNA, called genes, code for proteins, but the vast majority of DNA is considered “noncoding.” Some of it has no known function, while other segments are critical to regulating gene activity. These regulatory elements can interact in complicated ways, and their effects can vary across different cells and tissues. Some also influence genes located far away in the genome. Understanding how changes in DNA affect this regulation “is fundamental to understanding most disease,” says Carl de Boer , a genomicist at the University of British Columbia. That’s why researchers are working to understand what every imaginable small variation in human DNA across the entire genome might mean for gene regulation. A recent AI tool built for that purpose from Google DeepMind, AlphaGenome , was originally announced in 2025 . In January, a paper published in Nature provided more details, and the model was released for public noncommercial use. The AI model can compare an original DNA sequence with an altered one and predict how the change might affect gene expression and other…",
+          "authors": "Greg Uyeno",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-09-08",
+          "url": "https://spectrum.ieee.org/alphagenome-atlas",
+          "image": "https://spectrum.ieee.org/media-library/a-glowing-blue-digital-dna-helix-with-data-patterns.jpg?id=67719885&width=980",
+          "access": "free",
+          "open_access": false,
+          "tags": [
+            "Ingeniería Biomédica"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "Google DeepMind mapea 9 mil millones de posibles variantes de ADN",
+              "summary": "El ADN a menudo se explica como un libro de códigos o un conjunto de instrucciones para producir proteínas y, en última instancia, vida. Algunos tramos de ADN, llamados genes, codifican proteínas, pero la gran mayoría del ADN se considera \"no codificante\". Algunos de ellos no tienen ninguna función conocida, mientras que otros segmentos…",
+              "full_abstract": "El ADN a menudo se explica como un libro de códigos o un conjunto de instrucciones para producir proteínas y, en última instancia, vida. Algunos tramos de ADN, llamados genes, codifican proteínas, pero la gran mayoría del ADN se considera \"no codificante\". Algunos de ellos no tienen ninguna función conocida, mientras que otros segmentos son fundamentales para regular la actividad genética. Estos elementos reguladores pueden interactuar de formas complicadas y sus efectos pueden variar entre diferentes células y tejidos. Algunos también influyen en genes ubicados lejos en el genoma. Comprender cómo los cambios en el ADN afectan esta regulación “es fundamental para comprender la mayoría de las enfermedades”, afirma Carl de Boer, genómico de la Universidad de Columbia Británica. Es por eso que los investigadores están trabajando para comprender qué podría significar para la regulación genética cada pequeña variación imaginable en el ADN humano en todo el genoma. En 2025 se anunció originalmente una herramienta de inteligencia artificial reciente creada para ese propósito por Google DeepMind, AlphaGenome. En enero, un artículo publicado en Nature proporcionó más detalles y el modelo se lanzó para uso público no comercial. El modelo de IA puede comparar una secuencia de ADN original con una alterada y predecir cómo el cambio podría afectar la expresión genética y otros...",
+              "translated": true
+            },
+            "en": {
+              "title": "Google DeepMind Maps 9 Billion Possible DNA Variants",
+              "summary": "DNA is often explained as a codebook or set of instructions for producing proteins, and ultimately, life. Some stretches of DNA, called genes, code for proteins, but the vast majority of DNA is considered “noncoding.” Some of it has no known function, while other segments are critical to regulating gene activity. These regulatory…",
+              "full_abstract": "DNA is often explained as a codebook or set of instructions for producing proteins, and ultimately, life. Some stretches of DNA, called genes, code for proteins, but the vast majority of DNA is considered “noncoding.” Some of it has no known function, while other segments are critical to regulating gene activity. These regulatory elements can interact in complicated ways, and their effects can vary across different cells and tissues. Some also influence genes located far away in the genome. Understanding how changes in DNA affect this regulation “is fundamental to understanding most disease,” says Carl de Boer , a genomicist at the University of British Columbia. That’s why researchers are working to understand what every imaginable small variation in human DNA across the entire genome might mean for gene regulation. A recent AI tool built for that purpose from Google DeepMind, AlphaGenome , was originally announced in 2025 . In January, a paper published in Nature provided more details, and the model was released for public noncommercial use. The AI model can compare an original DNA sequence with an altered one and predict how the change might affect gene expression and other…",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "news-b9c6e8f22b86",
+          "category": "news",
+          "category_label": "Noticia BioTech",
+          "title": "The First Battery Was Inspired By a Dead Frog",
+          "summary": "In a display case on the lower level of the Faraday Museum at the Royal Institution in London, there’s an unassuming stack of gray metal discs and blotting paper. It’s not at all obvious that this humble object is the starting point of today’s multibillion-dollar global battery industry. The object’s invention in 1799…",
+          "full_abstract": "In a display case on the lower level of the Faraday Museum at the Royal Institution in London, there’s an unassuming stack of gray metal discs and blotting paper. It’s not at all obvious that this humble object is the starting point of today’s multibillion-dollar global battery industry. The object’s invention in 1799 grew out of a disagreement that Alessandro Volta —the Italian physicist for whom the unit of measurement for electrical potential is named—had with his friend Luigi Galvani over a dead frog. The Debate Over Animal Electricity Galvani was a well-respected Italian physician. In the 1770s, he began investigating the use of electricity to stimulate the muscles of dissected frogs. Armed with an electrostatic generator and an early type of capacitor called a Leyden jar, he was able to create a charge, store it, and then zap his animal specimens at will. He was intrigued when the frog legs twitched as if they were still alive. He spent the last three decades of the 18th century studying the phenomenon, and in 1791, he published De viribus electricitatis in motu musculari commentarius ( Commentary on the Effect of Electricity on Muscular Motion ). Luigi Galvani spent decades…",
+          "authors": "Allison Marsh",
+          "source": "IEEE Spectrum · Biomedical",
+          "published": "2026-08-31",
+          "url": "https://spectrum.ieee.org/voltaic-pile-first-battery",
+          "image": "https://spectrum.ieee.org/media-library/a-collage-of-historic-images-showing-two-men-in-18th-century-garb-with-background-illustrations-of-a-device-with-two-columns-and.jpg?id=67685016&width=980",
+          "access": "free",
+          "open_access": false,
+          "tags": [
+            "Implantes & IC"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "La primera batería se inspiró en una rana muerta",
+              "summary": "En una vitrina en el nivel inferior del Museo Faraday de la Royal Institution de Londres, hay una sencilla pila de discos de metal gris y papel secante. No es del todo obvio que este humilde objeto sea el punto de partida de la multimillonaria industria mundial de baterías de hoy. La invención del objeto en 1799 surgió de un desacuerdo…",
+              "full_abstract": "En una vitrina en el nivel inferior del Museo Faraday de la Royal Institution de Londres, hay una sencilla pila de discos de metal gris y papel secante. No es del todo obvio que este humilde objeto sea el punto de partida de la multimillonaria industria mundial de baterías de hoy. La invención del objeto en 1799 surgió de un desacuerdo que Alessandro Volta, el físico italiano que da nombre a la unidad de medida del potencial eléctrico, tuvo con su amigo Luigi Galvani por una rana muerta. El debate sobre la electricidad animal Galvani era un médico italiano muy respetado. En la década de 1770, comenzó a investigar el uso de la electricidad para estimular los músculos de ranas disecadas. Armado con un generador electrostático y uno de los primeros tipos de condensador llamado frasco de Leyden, pudo crear una carga, almacenarla y luego atacar a sus especímenes animales a voluntad. Quedó intrigado cuando las ancas de rana se movieron como si todavía estuvieran vivas. Pasó las últimas tres décadas del siglo XVIII estudiando el fenómeno y, en 1791, publicó De viribus electricitatis in motu musculari commentarius (Comentario sobre el efecto de la electricidad en el movimiento muscular). Luigi Galvani pasó décadas…",
+              "translated": true
+            },
+            "en": {
+              "title": "The First Battery Was Inspired By a Dead Frog",
+              "summary": "In a display case on the lower level of the Faraday Museum at the Royal Institution in London, there’s an unassuming stack of gray metal discs and blotting paper. It’s not at all obvious that this humble object is the starting point of today’s multibillion-dollar global battery industry. The object’s invention in 1799 grew out of a…",
+              "full_abstract": "In a display case on the lower level of the Faraday Museum at the Royal Institution in London, there’s an unassuming stack of gray metal discs and blotting paper. It’s not at all obvious that this humble object is the starting point of today’s multibillion-dollar global battery industry. The object’s invention in 1799 grew out of a disagreement that Alessandro Volta —the Italian physicist for whom the unit of measurement for electrical potential is named—had with his friend Luigi Galvani over a dead frog. The Debate Over Animal Electricity Galvani was a well-respected Italian physician. In the 1770s, he began investigating the use of electricity to stimulate the muscles of dissected frogs. Armed with an electrostatic generator and an early type of capacitor called a Leyden jar, he was able to create a charge, store it, and then zap his animal specimens at will. He was intrigued when the frog legs twitched as if they were still alive. He spent the last three decades of the 18th century studying the phenomenon, and in 1791, he published De viribus electricitatis in motu musculari commentarius ( Commentary on the Effect of Electricity on Muscular Motion ). Luigi Galvani spent decades…",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "arxiv-89de04c46801",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "Expert Learning and Aggregation for ECG Classification: Accurate Without Pre-training",
+          "summary": "Deep learning has substantially advanced automated electrocardiogram (ECG) analysis, with recent approaches increasingly leveraging large-scale pretraining. However, large-scale pretraining often requires substantial training data and computational resources. In this work, we propose ELA-ECG, a two-stage framework that combines expert learning and…",
+          "full_abstract": "Deep learning has substantially advanced automated electrocardiogram (ECG) analysis, with recent approaches increasingly leveraging large-scale pretraining. However, large-scale pretraining often requires substantial training data and computational resources. In this work, we propose ELA-ECG, a two-stage framework that combines expert learning and aggregation for ECG classification without relying on large-scale pretraining. In the first stage, we develop tailored training strategies for xresnet1d-based ECG models to obtain strong ECG-specific experts. In the second stage, we develop an expert aggregation network that integrates multiple experts using dense and sparse aggregation strategies. Extensive experiments on the PTB-XL and EchoNext benchmarks, comprising 21,799 and 82,543 ECG recordings, respectively, demonstrate the effectiveness of ELA-ECG. The dense variant, with 9.6 million active parameters, achieves state-of-the-art performance among 14 recent methods on six of the seven evaluated multi-label classification tasks, while the sparse variant ranks among the top three methods with approximately 1 million active parameters. These results demonstrate the potential of expert learning and aggregation as an alternative to large-scale pretraining for effective ECG classification.",
+          "authors": "Ya Zhou, Mengyu Duan, Xiangjie Li, Zhaohong Sun et al. (6)",
+          "source": "arXiv · cs.LG",
+          "identifier": "arXiv:2612.39629v1",
+          "published": "2026-12-23",
+          "url": "http://arxiv.org/abs/2612.39629v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.39629v1",
+          "access": "open",
+          "open_access": true,
+          "tags": [
+            "Bioseñales & IA"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "Aprendizaje experto y agregación para la clasificación de ECG: preciso sin formación previa",
+              "summary": "El aprendizaje profundo ha avanzado sustancialmente en el análisis automatizado de electrocardiogramas (ECG), y los enfoques recientes aprovechan cada vez más el preentrenamiento a gran escala. Sin embargo, el preentrenamiento a gran escala a menudo requiere datos de entrenamiento y recursos computacionales sustanciales. En este trabajo…",
+              "full_abstract": "El aprendizaje profundo ha avanzado sustancialmente en el análisis automatizado de electrocardiogramas (ECG), y los enfoques recientes aprovechan cada vez más el preentrenamiento a gran escala. Sin embargo, el preentrenamiento a gran escala a menudo requiere datos de entrenamiento y recursos computacionales sustanciales. En este trabajo, proponemos ELA-ECG, un marco de dos etapas que combina el aprendizaje experto y la agregación para la clasificación de ECG sin depender de un entrenamiento previo a gran escala. En la primera etapa, desarrollamos estrategias de capacitación personalizadas para modelos de ECG basados ​​en xresnet1d para obtener expertos sólidos específicos en ECG. En la segunda etapa, desarrollamos una red de agregación de expertos que integra a múltiples expertos utilizando estrategias de agregación densas y dispersas. Amplios experimentos en los puntos de referencia PTB-XL y EchoNext, que comprenden 21.799 y 82.543 registros de ECG, respectivamente, demuestran la eficacia de ELA-ECG. La variante densa, con 9,6 millones de parámetros activos, logra un rendimiento de vanguardia entre 14 métodos recientes en seis de las siete tareas de clasificación de etiquetas múltiples evaluadas, mientras que la variante dispersa se ubica entre los tres métodos principales con aproximadamente 1 millón de parámetros activos. Estos resultados demuestran el potencial del aprendizaje y la agregación de expertos como una alternativa al entrenamiento previo a gran escala para una clasificación eficaz del ECG.",
+              "translated": true
+            },
+            "en": {
+              "title": "Expert Learning and Aggregation for ECG Classification: Accurate Without Pre-training",
+              "summary": "Deep learning has substantially advanced automated electrocardiogram (ECG) analysis, with recent approaches increasingly leveraging large-scale pretraining. However, large-scale pretraining often requires substantial training data and computational resources. In this work, we propose ELA-ECG, a two-stage framework that combines expert…",
+              "full_abstract": "Deep learning has substantially advanced automated electrocardiogram (ECG) analysis, with recent approaches increasingly leveraging large-scale pretraining. However, large-scale pretraining often requires substantial training data and computational resources. In this work, we propose ELA-ECG, a two-stage framework that combines expert learning and aggregation for ECG classification without relying on large-scale pretraining. In the first stage, we develop tailored training strategies for xresnet1d-based ECG models to obtain strong ECG-specific experts. In the second stage, we develop an expert aggregation network that integrates multiple experts using dense and sparse aggregation strategies. Extensive experiments on the PTB-XL and EchoNext benchmarks, comprising 21,799 and 82,543 ECG recordings, respectively, demonstrate the effectiveness of ELA-ECG. The dense variant, with 9.6 million active parameters, achieves state-of-the-art performance among 14 recent methods on six of the seven evaluated multi-label classification tasks, while the sparse variant ranks among the top three methods with approximately 1 million active parameters. These results demonstrate the potential of expert learning and aggregation as an alternative to large-scale pretraining for effective ECG classification.",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "arxiv-7b2535a5b409",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "Integrating Heterogeneous Wearable Datasets for Fall Detection: An Empirical Evaluation with Federated Mobile Crowd Learning",
+          "summary": "Adults over 60 have the highest death rates from falls, and prompt caregiver alerts can shorten the time a person remains unattended. Training detectors on pooled acceleration recordings raises privacy concerns, because the recordings reveal how people move through the day. This study examines fall detection as a case of Federated Mobile Crowd Learning…",
+          "full_abstract": "Adults over 60 have the highest death rates from falls, and prompt caregiver alerts can shorten the time a person remains unattended. Training detectors on pooled acceleration recordings raises privacy concerns, because the recordings reveal how people move through the day. This study examines fall detection as a case of Federated Mobile Crowd Learning (FMCL), in which phones and wearables keep their recordings and share only model updates. We compared federated averaging, FedProx and SCAFFOLD with centralised training and four user-specific detectors on four open datasets, using leave-subjects-out evaluation and thresholds fixed on separate validation subjects. After 60 rounds, federated averaging came within 0.007 of centralised training in area under the ROC curve (AUROC), yet its false-positive burden at the fixed threshold remained higher on some datasets, and after 15 rounds it was up to twenty times higher. FedProx and SCAFFOLD did not remove this gap consistently, and adding clients from other datasets helped at one dataset and hurt at two. A supervised model trained on each user's own falls matched or exceeded the federated model on the three FallAllD sets and trailed it on the other three. The falls were scripted and analysed retrospectively, so the results do not establish performance during continuous monitoring.",
+          "authors": "Pijush Kanti Dutta Pramanik, Zhongming Zhao",
+          "source": "arXiv · cs.LG",
+          "identifier": "arXiv:2612.39575v1",
+          "published": "2026-12-23",
+          "url": "http://arxiv.org/abs/2612.39575v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.39575v1",
+          "access": "open",
+          "open_access": true,
+          "tags": [
+            "Wearables"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "Integración de conjuntos de datos portátiles heterogéneos para la detección de caídas: una evaluación empírica con aprendizaje colectivo móvil federado",
+              "summary": "Los adultos mayores de 60 años tienen las tasas de mortalidad más altas por caídas, y las alertas inmediatas de los cuidadores pueden acortar el tiempo que una persona permanece desatendida. Entrenar detectores en grabaciones de aceleración agrupadas plantea preocupaciones sobre la privacidad, porque las grabaciones revelan cómo se…",
+              "full_abstract": "Los adultos mayores de 60 años tienen las tasas de mortalidad más altas por caídas, y las alertas inmediatas de los cuidadores pueden acortar el tiempo que una persona permanece desatendida. Entrenar detectores en grabaciones de aceleración agrupadas plantea preocupaciones sobre la privacidad, porque las grabaciones revelan cómo se mueven las personas durante el día. Este estudio examina la detección de caídas como un caso de aprendizaje colectivo móvil federado (FMCL), en el que los teléfonos y dispositivos portátiles guardan sus grabaciones y comparten solo actualizaciones de modelos. Comparamos el promedio federado, FedProx y SCAFFOLD con capacitación centralizada y cuatro detectores específicos de usuario en cuatro conjuntos de datos abiertos, utilizando evaluación de exclusión de sujetos y umbrales fijados en sujetos de validación separados. Después de 60 rondas, el promedio federado estuvo a 0,007 del entrenamiento centralizado en el área bajo la curva ROC (AUROC), sin embargo, su carga de falsos positivos en el umbral fijo siguió siendo mayor en algunos conjuntos de datos, y después de 15 rondas fue hasta veinte veces mayor. FedProx y SCAFFOLD no eliminaron esta brecha de manera consistente, y agregar clientes de otros conjuntos de datos ayudó en un conjunto de datos y perjudicó a dos. Un modelo supervisado entrenado en las caídas de cada usuario igualó o superó al modelo federado en los tres conjuntos de FallAllD y lo siguió en los otros tres. Las caídas fueron escritas y analizadas retrospectivamente, por lo que los resultados no establecen el desempeño durante el monitoreo continuo.",
+              "translated": true
+            },
+            "en": {
+              "title": "Integrating Heterogeneous Wearable Datasets for Fall Detection: An Empirical Evaluation with Federated Mobile Crowd Learning",
+              "summary": "Adults over 60 have the highest death rates from falls, and prompt caregiver alerts can shorten the time a person remains unattended. Training detectors on pooled acceleration recordings raises privacy concerns, because the recordings reveal how people move through the day. This study examines fall detection as a case of Federated Mobile…",
+              "full_abstract": "Adults over 60 have the highest death rates from falls, and prompt caregiver alerts can shorten the time a person remains unattended. Training detectors on pooled acceleration recordings raises privacy concerns, because the recordings reveal how people move through the day. This study examines fall detection as a case of Federated Mobile Crowd Learning (FMCL), in which phones and wearables keep their recordings and share only model updates. We compared federated averaging, FedProx and SCAFFOLD with centralised training and four user-specific detectors on four open datasets, using leave-subjects-out evaluation and thresholds fixed on separate validation subjects. After 60 rounds, federated averaging came within 0.007 of centralised training in area under the ROC curve (AUROC), yet its false-positive burden at the fixed threshold remained higher on some datasets, and after 15 rounds it was up to twenty times higher. FedProx and SCAFFOLD did not remove this gap consistently, and adding clients from other datasets helped at one dataset and hurt at two. A supervised model trained on each user's own falls matched or exceeded the federated model on the three FallAllD sets and trailed it on the other three. The falls were scripted and analysed retrospectively, so the results do not establish performance during continuous monitoring.",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "arxiv-f8e26541972b",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "Effects of EEG preprocessing methods on modified diffusion entropy analysis and complexity synchronization",
+          "summary": "Electroencephalography (EEG)-derived complexity metrics offer insight into the brain's capacity for adaptive information processing; however, the influence of artifact removal on these estimates remains poorly understood. This study investigated how EEG preprocessing and artifact removal affect estimates of neural complexity and complexity synchronization…",
+          "full_abstract": "Electroencephalography (EEG)-derived complexity metrics offer insight into the brain's capacity for adaptive information processing; however, the influence of artifact removal on these estimates remains poorly understood. This study investigated how EEG preprocessing and artifact removal affect estimates of neural complexity and complexity synchronization (CS), as quantified by modified diffusion entropy analysis (MDEA), a method grounded in crucial event theory. Two EEG datasets were analyzed: one dominated by persistent artifacts from treadmill walking with exoskeleton assistance, and one dominated by transient artifacts from a seated high- and low-stress shooting task. MDEA was applied to the datasets after each of four preprocessing stages: robust re-referencing with high-pass filtering, artifact subspace reconstruction, canonical correlation analysis, and adaptive mixture independent component analysis (ICA) with ICA pruning. In both persistent and transient artifact datasets, mean and standard deviation of complexity estimates decreased from minimally to maximally processed data; however, temporal fluctuations in complexity were largely preserved across all preprocessing stages. The relationship between conditions remained intact throughout the pipeline for the persistent-artifact dataset (pre- vs. post-adaptation). The CS between EEG and electrocardiogram was consistently significant during low- and high-stress conditions but was consistently greater during low stress. These results indicate that although artifact removal systematically lowers the magnitude of complexity estimates, the temporal structure underlying neural complexity is largely robust to artifact contamination, suggesting that fewer preprocessing steps may suffice for some applications and offer practical benefits for computationally efficient, real-time neural monitoring.",
+          "authors": "Sabrina Sullivan, Cortney J. Bradford, Scott Kerick",
+          "source": "arXiv · q-bio.QM",
+          "identifier": "arXiv:2612.39562v1",
+          "published": "2026-12-23",
+          "url": "http://arxiv.org/abs/2612.39562v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.39562v1",
+          "access": "open",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "Efectos de los métodos de preprocesamiento de EEG en el análisis de entropía de difusión modificada y la sincronización de complejidad",
+              "summary": "Las métricas de complejidad derivadas de la electroencefalografía (EEG) ofrecen información sobre la capacidad del cerebro para el procesamiento adaptativo de la información; sin embargo, la influencia de la eliminación de artefactos en estas estimaciones sigue siendo poco conocida. Este estudio investigó cómo el preprocesamiento del EEG…",
+              "full_abstract": "Las métricas de complejidad derivadas de la electroencefalografía (EEG) ofrecen información sobre la capacidad del cerebro para el procesamiento adaptativo de la información; sin embargo, la influencia de la eliminación de artefactos en estas estimaciones sigue siendo poco conocida. Este estudio investigó cómo el preprocesamiento del EEG y la eliminación de artefactos afectan las estimaciones de la complejidad neuronal y la sincronización de la complejidad (CS), cuantificadas mediante el análisis de entropía de difusión modificada (MDEA), un método basado en la teoría de eventos cruciales. Se analizaron dos conjuntos de datos de EEG: uno dominado por artefactos persistentes de caminar en cinta rodante con ayuda de exoesqueleto, y otro dominado por artefactos transitorios de una tarea de tiro sentado de alto y bajo estrés. MDEA se aplicó a los conjuntos de datos después de cada una de las cuatro etapas de preprocesamiento: re-referenciación robusta con filtrado de paso alto, reconstrucción del subespacio de artefactos, análisis de correlación canónica y análisis de componentes independientes de mezcla adaptativa (ICA) con poda de ICA. Tanto en los conjuntos de datos de artefactos persistentes como en los transitorios, la desviación estándar y media de las estimaciones de complejidad disminuyeron de datos mínimamente procesados ​​a máximos; sin embargo, las fluctuaciones temporales en la complejidad se conservaron en gran medida en todas las etapas de preprocesamiento. La relación entre las condiciones se mantuvo intacta durante todo el proceso para el conjunto de datos de artefactos persistentes (antes y después de la adaptación). La CS entre el EEG y el electrocardiograma fue consistentemente significativa durante condiciones de estrés bajo y alto, pero fue consistentemente mayor durante condiciones de estrés bajo. Estos resultados indican que, aunque la eliminación de artefactos reduce sistemáticamente la magnitud de las estimaciones de complejidad, la estructura temporal subyacente a la complejidad neuronal es en gran medida resistente a la contaminación de artefactos, lo que sugiere que menos pasos de preprocesamiento pueden ser suficientes para algunas aplicaciones y ofrecer beneficios prácticos para un monitoreo neuronal computacionalmente eficiente en tiempo real.",
+              "translated": true
+            },
+            "en": {
+              "title": "Effects of EEG preprocessing methods on modified diffusion entropy analysis and complexity synchronization",
+              "summary": "Electroencephalography (EEG)-derived complexity metrics offer insight into the brain's capacity for adaptive information processing; however, the influence of artifact removal on these estimates remains poorly understood. This study investigated how EEG preprocessing and artifact removal affect estimates of neural complexity and…",
+              "full_abstract": "Electroencephalography (EEG)-derived complexity metrics offer insight into the brain's capacity for adaptive information processing; however, the influence of artifact removal on these estimates remains poorly understood. This study investigated how EEG preprocessing and artifact removal affect estimates of neural complexity and complexity synchronization (CS), as quantified by modified diffusion entropy analysis (MDEA), a method grounded in crucial event theory. Two EEG datasets were analyzed: one dominated by persistent artifacts from treadmill walking with exoskeleton assistance, and one dominated by transient artifacts from a seated high- and low-stress shooting task. MDEA was applied to the datasets after each of four preprocessing stages: robust re-referencing with high-pass filtering, artifact subspace reconstruction, canonical correlation analysis, and adaptive mixture independent component analysis (ICA) with ICA pruning. In both persistent and transient artifact datasets, mean and standard deviation of complexity estimates decreased from minimally to maximally processed data; however, temporal fluctuations in complexity were largely preserved across all preprocessing stages. The relationship between conditions remained intact throughout the pipeline for the persistent-artifact dataset (pre- vs. post-adaptation). The CS between EEG and electrocardiogram was consistently significant during low- and high-stress conditions but was consistently greater during low stress. These results indicate that although artifact removal systematically lowers the magnitude of complexity estimates, the temporal structure underlying neural complexity is largely robust to artifact contamination, suggesting that fewer preprocessing steps may suffice for some applications and offer practical benefits for computationally efficient, real-time neural monitoring.",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "epmc-e4c4db92a213",
+          "category": "paper",
+          "category_label": "Paper Open Access",
+          "title": "Correction for Li et al., Design of an ultrabright biosensor for dynamic imaging of kinase activity in cells.",
+          "summary": "Artículo científico de acceso abierto indexado en Europe PMC sobre bioelectrónica e ingeniería biomédica.",
+          "full_abstract": "Artículo científico de acceso abierto indexado en Europe PMC sobre bioelectrónica e ingeniería biomédica.",
+          "authors": "Equipo de investigación",
+          "source": "Proceedings of the National Academy of Sciences of the United States of America",
+          "identifier": "DOI:10.1073/pnas.2641190123",
+          "published": "2026-12-14",
+          "cited_by": 0,
+          "url": "https://europepmc.org/article/PMC/PMC13896696",
+          "access": "open",
+          "open_access": true,
+          "tags": [
+            "Biosensores"
+          ],
+          "original_lang": "es",
+          "i18n": {
+            "es": {
+              "title": "Correction for Li et al., Design of an ultrabright biosensor for dynamic imaging of kinase activity in cells.",
+              "summary": "Artículo científico de acceso abierto indexado en Europe PMC sobre bioelectrónica e ingeniería biomédica.",
+              "full_abstract": "Artículo científico de acceso abierto indexado en Europe PMC sobre bioelectrónica e ingeniería biomédica.",
+              "translated": false
+            },
+            "en": {
+              "title": "Correction for Li et al., Design of an ultrabright biosensor for dynamic imaging of kinase activity in cells.",
+              "summary": "Open access scientific article indexed in Europe PMC on bioelectronics and biomedical engineering.",
+              "full_abstract": "Open access scientific article indexed in Europe PMC on bioelectronics and biomedical engineering.",
+              "translated": true
+            }
+          }
+        },
+        {
+          "id": "epmc-aed8548fa2ce",
+          "category": "paper",
+          "category_label": "Paper Open Access",
+          "title": "Screening Environmental Toxicants for Neurodevelopmental Disorders Using a hPSC-Based Mitochondrial Redox Biosensor.",
+          "summary": "Environmental chemical exposure during prenatal development significantly elevates the risk of neurodevelopmental disorders (NDDs), with mitochondrial oxidative stress representing a central convergent mechanism. However, existing screening platforms lack the genetic stability and developmental stage specificity required for systematic identification of…",
+          "full_abstract": "Environmental chemical exposure during prenatal development significantly elevates the risk of neurodevelopmental disorders (NDDs), with mitochondrial oxidative stress representing a central convergent mechanism. However, existing screening platforms lack the genetic stability and developmental stage specificity required for systematic identification of neurotoxic hazards across human neural lineage progression. Here, we established a human pluripotent stem cell (hPSC)-based mitochondrial redox biosensor by CRISPR/Cas9-mediated targeted integration of the genetically encoded H2O2 probe mito-HyPer7 into the AAVS1 safe-harbor locus, ensuring stable expression across pluripotent, neurogenic, and neuronal stages. Using this platform, we screened 76 epidemiologically relevant industrial chemicals and identified reactive oxygen species-inducing toxicants (ROS-ITs) with lineage-stage-selective profiles across neural lineages. Neural progenitor cells (NPCs) exhibited the broadest sensitivity spectrum, revealing neurogenesis as a critical developmental window. Among the screened compounds, bisphenol G (BPG)─an emerging alternative in plastic production─displayed cross-stage toxicity surpassing that of bisphenol A (BPA). In three-dimensional cortical organoids, BPG impaired radial glial cell (RGC) proliferation, triggered precocious neurogenic transition, and induced apoptosis, culminating in disrupted cortical architecture. Mechanistically, BPG aberrantly activated thyroid hormone receptor (TR)-mediated transcription, and the resulting developmental impairment was partially ameliorated by the receptor antagonist NH-3. Collectively, this study presents an integrative framework that unites a genetically stable platform for high-throughput mitochondrial redox screening with organoid-based pathological and mechanistic validation, providing a comprehensive paradigm for identifying and characterizing environmental toxicants that threaten human neurodevelopment.",
+          "authors": "Han Q, Sun Y, Jiang Z, Wang D, Qu G, Jiang G, Hu B, Zhang XE.",
+          "source": "Environmental science & technology",
+          "identifier": "DOI:10.1021/acs.est.6c08598",
+          "published": "2026-12-01",
+          "cited_by": 0,
+          "url": "https://europepmc.org/article/PMC/PMC13832629",
+          "access": "open",
+          "open_access": true,
+          "tags": [
+            "Biosensores"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "Detección de tóxicos ambientales para trastornos del desarrollo neurológico mediante un biosensor redox mitocondrial basado en hPSC.",
+              "summary": "La exposición a sustancias químicas ambientales durante el desarrollo prenatal eleva significativamente el riesgo de trastornos del desarrollo neurológico (NDD), y el estrés oxidativo mitocondrial representa un mecanismo convergente central. Sin embargo, las plataformas de detección existentes carecen de la estabilidad genética y la…",
+              "full_abstract": "La exposición a sustancias químicas ambientales durante el desarrollo prenatal eleva significativamente el riesgo de trastornos del desarrollo neurológico (NDD), y el estrés oxidativo mitocondrial representa un mecanismo convergente central. Sin embargo, las plataformas de detección existentes carecen de la estabilidad genética y la especificidad de la etapa de desarrollo necesarias para la identificación sistemática de peligros neurotóxicos a lo largo de la progresión del linaje neuronal humano. Aquí, establecimos un biosensor redox mitocondrial basado en células madre pluripotentes humanas (hPSC) mediante la integración dirigida mediada por CRISPR/Cas9 de la sonda H2O2 codificada genéticamente mito-HyPer7 en el locus de puerto seguro AAVS1, asegurando una expresión estable en las etapas pluripotente, neurogénica y neuronal. Utilizando esta plataforma, analizamos 76 sustancias químicas industriales epidemiológicamente relevantes e identificamos tóxicos inductores de especies reactivas de oxígeno (ROS-IT) con perfiles selectivos de etapa de linaje en todos los linajes neuronales. Las células progenitoras neuronales (NPC) exhibieron el espectro de sensibilidad más amplio, lo que revela que la neurogénesis es una ventana crítica del desarrollo. Entre los compuestos analizados, el bisfenol G (BPG), una alternativa emergente en la producción de plástico, mostró una toxicidad entre etapas que superó a la del bisfenol A (BPA). En los organoides corticales tridimensionales, BPG perjudicó la proliferación de células gliales radiales (CGR), desencadenó una transición neurogénica precoz e indujo la apoptosis, lo que culminó en una arquitectura cortical alterada. Mecánicamente, BPG activó de manera aberrante la transcripción mediada por el receptor de hormona tiroidea (TR), y el deterioro del desarrollo resultante fue parcialmente mejorado por el antagonista del receptor NH-3. En conjunto, este estudio presenta un marco integrador que une una plataforma genéticamente estable para la detección redox mitocondrial de alto rendimiento con validación patológica y mecanicista basada en organoides, proporcionando un paradigma integral para identificar y caracterizar tóxicos ambientales que amenazan el neurodesarrollo humano.",
+              "translated": true
+            },
+            "en": {
+              "title": "Screening Environmental Toxicants for Neurodevelopmental Disorders Using a hPSC-Based Mitochondrial Redox Biosensor.",
+              "summary": "Environmental chemical exposure during prenatal development significantly elevates the risk of neurodevelopmental disorders (NDDs), with mitochondrial oxidative stress representing a central convergent mechanism. However, existing screening platforms lack the genetic stability and developmental stage specificity required for systematic…",
+              "full_abstract": "Environmental chemical exposure during prenatal development significantly elevates the risk of neurodevelopmental disorders (NDDs), with mitochondrial oxidative stress representing a central convergent mechanism. However, existing screening platforms lack the genetic stability and developmental stage specificity required for systematic identification of neurotoxic hazards across human neural lineage progression. Here, we established a human pluripotent stem cell (hPSC)-based mitochondrial redox biosensor by CRISPR/Cas9-mediated targeted integration of the genetically encoded H2O2 probe mito-HyPer7 into the AAVS1 safe-harbor locus, ensuring stable expression across pluripotent, neurogenic, and neuronal stages. Using this platform, we screened 76 epidemiologically relevant industrial chemicals and identified reactive oxygen species-inducing toxicants (ROS-ITs) with lineage-stage-selective profiles across neural lineages. Neural progenitor cells (NPCs) exhibited the broadest sensitivity spectrum, revealing neurogenesis as a critical developmental window. Among the screened compounds, bisphenol G (BPG)─an emerging alternative in plastic production─displayed cross-stage toxicity surpassing that of bisphenol A (BPA). In three-dimensional cortical organoids, BPG impaired radial glial cell (RGC) proliferation, triggered precocious neurogenic transition, and induced apoptosis, culminating in disrupted cortical architecture. Mechanistically, BPG aberrantly activated thyroid hormone receptor (TR)-mediated transcription, and the resulting developmental impairment was partially ameliorated by the receptor antagonist NH-3. Collectively, this study presents an integrative framework that unites a genetically stable platform for high-throughput mitochondrial redox screening with organoid-based pathological and mechanistic validation, providing a comprehensive paradigm for identifying and characterizing environmental toxicants that threaten human neurodevelopment.",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "thesis-7da6b1de844c",
+          "category": "thesis",
+          "category_label": "Tesis",
+          "title": "Optical parametric processes in biophotonics and microwave photonics applications",
+          "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: The University of Hong Kong.",
+          "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: The University of Hong Kong.",
+          "authors": "Ka-yi Cheung",
+          "institution": "The University of Hong Kong",
+          "source": "The University of Hong Kong",
+          "identifier": "DOI:10.5353/th_b4520783",
+          "published": "2012-04-25",
+          "url": "https://doi.org/10.5353/th_b4520783",
+          "access": "unknown",
+          "open_access": false,
+          "has_abstract": false,
+          "tags": [
+            "Biofotónica"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "Procesos ópticos paramétricos en aplicaciones de biofotónica y fotónica de microondas.",
+              "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: The University of Hong Kong.",
+              "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: The University of Hong Kong.",
+              "translated": true
+            },
+            "en": {
+              "title": "Optical parametric processes in biophotonics and microwave photonics applications",
+              "summary": "Crossref does not include an abstract for this dissertation. Search topic: Biophotonics. Institution: The University of Hong Kong.",
+              "full_abstract": "Crossref does not include an abstract for this dissertation. Search topic: Biophotonics. Institution: The University of Hong Kong.",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "thesis-82dcd73bd075",
+          "category": "thesis",
+          "category_label": "Tesis",
+          "title": "Resonant optical waveguide biosensor characterization",
+          "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: West Virginia University Libraries.",
+          "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: West Virginia University Libraries.",
+          "authors": "Shantanu Pathak",
+          "institution": "West Virginia University Libraries",
+          "source": "West Virginia University Libraries",
+          "identifier": "DOI:10.33915/etd.2058",
+          "published": "2019-10-02",
+          "url": "https://doi.org/10.33915/etd.2058",
+          "access": "unknown",
+          "open_access": false,
+          "has_abstract": false,
+          "tags": [
+            "Biosensores"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "Caracterización del biosensor de guía de ondas ópticas resonantes.",
+              "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: West Virginia University Libraries.",
+              "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Biofotónica. Institución: West Virginia University Libraries.",
+              "translated": true
+            },
+            "en": {
+              "title": "Resonant optical waveguide biosensor characterization",
+              "summary": "Crossref does not include an abstract for this dissertation. Search topic: Biophotonics. Institution: West Virginia University Libraries.",
+              "full_abstract": "Crossref does not include an abstract for this dissertation. Search topic: Biophotonics. Institution: West Virginia University Libraries.",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "starter-ai-biomedical-signals",
+          "track": "IA en Bioseñales & Salud",
+          "track_en": "AI in Biosignals & Health",
+          "level": "Intermedio",
+          "title": "Opportunities and challenges of deep learning methods for electrocardiogram data: A systematic review",
+          "source": "Computers in Biology and Medicine · Revisión sistemática",
+          "source_en": "Computers in Biology and Medicine · Systematic Review",
+          "authors": "Hong, S., Zhou, Y., Shang, J., Xiao, C., & Sun, J.",
+          "year": 2020,
+          "url": "https://doi.org/10.1016/j.compbiomed.2020.103801",
+          "summary": "Revisión sistemática de métodos de aprendizaje profundo (CNN, RNN y modelos híbridos) aplicados al electrocardiograma: detección de arritmias, predicción de eventos y retos abiertos como el desbalance de clases, la generalización entre pacientes y la interpretabilidad clínica.",
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "Oportunidades y retos del aprendizaje profundo aplicado a datos de electrocardiograma: revisión sistemática",
+              "summary": "Revisión sistemática de métodos de aprendizaje profundo (CNN, RNN y modelos híbridos) aplicados al electrocardiograma: detección de arritmias, predicción de eventos y retos abiertos como el desbalance de clases, la generalización entre pacientes y la interpretabilidad clínica.",
+              "full_abstract": "Revisión sistemática de métodos de aprendizaje profundo (CNN, RNN y modelos híbridos) aplicados al electrocardiograma: detección de arritmias, predicción de eventos y retos abiertos como el desbalance de clases, la generalización entre pacientes y la interpretabilidad clínica.",
+              "translated": true
+            },
+            "en": {
+              "title": "Opportunities and challenges of deep learning methods for electrocardiogram data: A systematic review",
+              "summary": "Systematic review of deep learning models (CNNs, RNNs, and hybrids) for ECG analysis: arrhythmia detection, event prediction, and key challenges including class imbalance, cross-patient generalization, and clinical interpretability.",
+              "full_abstract": "Systematic review of deep learning models (CNNs, RNNs, and hybrids) for ECG analysis: arrhythmia detection, event prediction, and key challenges including class imbalance, cross-patient generalization, and clinical interpretability.",
+              "translated": false
+            }
+          },
+          "tags": [
+            "IA Biomédica",
+            "Deep Learning",
+            "Series Temporales"
+          ],
+          "reading_minutes": 16,
+          "identifier": "DOI:10.1016/j.compbiomed.2020.103801",
+          "access": "subscription",
+          "category": "starter",
+          "category_label": "Ruta Into BioTech · Intermedio",
+          "full_abstract": "Revisión sistemática de métodos de aprendizaje profundo (CNN, RNN y modelos híbridos) aplicados al electrocardiograma: detección de arritmias, predicción de eventos y retos abiertos como el desbalance de clases, la generalización entre pacientes y la interpretabilidad clínica.",
+          "published": "2020",
+          "open_access": false
+        }
+      ]
+    },
     {
       "date": "2026-12-23",
       "generated_at_utc": "2026-12-23T17:59:36+00:00",
