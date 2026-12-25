@@ -270,7 +270,7 @@ button, input {
 }
 
 /* ==========================================================================
-   2. Hero Section (Pure #000 + Bottom-Anchored Crisp WebP Botanical Layer)
+   2. Hero Section (Pure #000 + 4-Layer Botanical Diorama in liquid-glass.css)
    ========================================================================== */
 .hero {
   position: relative;
@@ -284,50 +284,6 @@ button, input {
   isolation: isolate;
 }
 
-/* Crisp 1024x576 WebP anchored at bottom, capped max-width so zero upscaling/pixelation */
-.hero__artwork-wrap {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: min(1080px, 100%);
-  height: min(560px, 68vh);
-  z-index: -2;
-  pointer-events: none;
-  overflow: hidden;
-  will-change: transform;
-}
-
-.hero__artwork {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
-  display: block;
-  opacity: 0.88;
-}
-
-/* Soft 4-edge blend into pure black background so edges never show hard seams */
-.hero__artwork-mask {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to right, hsl(var(--background)) 0%, transparent 14%, transparent 86%, hsl(var(--background)) 100%),
-    linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--background) / 0.55) 26%, transparent 56%, hsl(var(--background)) 100%);
-}
-
-/* Subtle bottom gradient fade to pure #000 (Mindloop h-64 fade) */
-.hero__fade-bottom {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 220px;
-  z-index: -1;
-  background: linear-gradient(to top, hsl(var(--background)) 0%, hsl(var(--background) / 0.72) 38%, transparent 100%);
-  pointer-events: none;
-}
-
 .hero__inner {
   position: relative;
   z-index: 10;
@@ -336,7 +292,7 @@ button, input {
   margin: 0 auto;
 }
 
-/* Proof / live status row (like Mindloop avatar row) */
+/* Proof / live status row */
 .hero__proof {
   display: inline-flex;
   align-items: center;
@@ -404,7 +360,7 @@ button, input {
   color: hsl(var(--hero-subtitle) / 0.72);
 }
 
-/* Mindloop-style rounded-full .liquid-glass search/explore capsule */
+/* Rounded-full .liquid-glass search/explore capsule */
 .hero__capsule {
   margin: 34px auto 0;
   max-width: 520px;
@@ -457,39 +413,6 @@ button, input {
 
 .btn-solid-pill:active {
   transform: scale(0.98);
-}
-
-.hero__sub-cta {
-  margin-top: 16px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: hsl(var(--background) / 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  font-size: 0.8125rem;
-  color: hsl(var(--muted-foreground));
-}
-
-.hero__sub-link {
-  background: none;
-  border: none;
-  padding: 0;
-  color: hsl(var(--foreground) / 0.85);
-  font-size: 0.8125rem;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: hsl(var(--border));
-  transition: color var(--ease), text-decoration-color var(--ease);
-}
-
-.hero__sub-link:hover {
-  color: hsl(var(--foreground));
-  text-decoration-color: hsl(var(--foreground));
 }
 
 /* ==========================================================================
@@ -581,25 +504,6 @@ button, input {
   transform: scale(1.18);
 }
 
-/* Monochrome Controls Bar */
-.controls-panel {
-  border-top: 1px solid hsl(var(--border) / 0.45);
-  border-bottom: 1px solid hsl(var(--border) / 0.45);
-  padding: 16px 0;
-  margin-bottom: 36px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.controls-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
 .scroll-strip {
   display: flex;
   align-items: center;
@@ -613,71 +517,6 @@ button, input {
 
 .scroll-strip::-webkit-scrollbar {
   display: none;
-}
-
-.date-pill {
-  white-space: nowrap;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid hsl(var(--border) / 0.7);
-  background: transparent;
-  color: hsl(var(--muted-foreground));
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: border-color var(--ease), color var(--ease), background var(--ease);
-}
-
-.date-pill:hover {
-  border-color: hsl(var(--foreground) / 0.5);
-  color: hsl(var(--foreground));
-}
-
-.date-pill.is-active {
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-  border-color: transparent;
-  font-weight: 600;
-}
-
-.inline-search {
-  position: relative;
-  width: 260px;
-  max-width: 100%;
-  flex-shrink: 0;
-}
-
-.inline-search input {
-  width: 100%;
-  height: 34px;
-  padding: 0 28px 0 12px;
-  border-radius: 999px;
-  border: 1px solid hsl(var(--input));
-  background: hsl(var(--card));
-  color: hsl(var(--foreground));
-  font-size: 0.8125rem;
-}
-
-.inline-search input::placeholder {
-  color: hsl(var(--muted-foreground));
-}
-
-.inline-search input:focus {
-  outline: none;
-  border-color: hsl(var(--foreground) / 0.45);
-}
-
-.inline-search kbd {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  color: hsl(var(--muted-foreground));
-  pointer-events: none;
 }
 
 .cat-tab {

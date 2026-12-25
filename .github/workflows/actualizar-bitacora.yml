@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "$GIT_USER_NAME"
           git config user.email "$GIT_USER_EMAIL"
-          git add data/archive.json data/latest.json
+          git add data/archive.json data/index.json data/latest.json data/months/ feed.xml
           if git diff --cached --quiet; then
             echo "No hubo cambios nuevos en esta ejecución."
             exit 0

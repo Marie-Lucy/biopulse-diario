@@ -1,0 +1,20 @@
+{
+  "name": "BioPulse Diario",
+  "short_name": "BioPulse",
+  "description": "Bitácora diaria bilingüe (ES/EN) de bioelectrónica, ingeniería biomédica, preprints, tesis y ruta abierta en BioTech.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#030504",
+  "theme_color": "#030504",
+  "orientation": "portrait-primary",
+  "categories": ["education", "news", "science"],
+  "icons": [
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

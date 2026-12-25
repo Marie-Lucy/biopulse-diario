@@ -3,356 +3,10 @@
 
   const STORAGE_SAVED = 'biopulse_saved_items_v1';
   const STORAGE_DONE = 'biopulse_curriculum_done_v1';
+  const STORAGE_READ = 'biopulse_read_items_v1';
   const STORAGE_LANG = 'biopulse_lang_v1';
 
-  const UI = {
-    es: {
-      docTitle: 'BioPulse — Ciencia Bioelectrónica Cada Mañana',
-      nav: { all: 'Edición', news: 'Noticias', paper: 'Papers', thesis: 'Tesis', curriculum: 'Ruta BioTech' },
-      tabs: { all: 'Todo', news: 'Noticias', paper: 'Papers', thesis: 'Tesis', curriculum: 'Ruta BioTech' },
-      savedLabel: 'Mi lista',
-      heroTitle: 'Ciencia <em>bioelectrónica</em><br />cada mañana.',
-      heroSubtitle:
-        'Noticias clínicas, preprints de arXiv, tesis universitarias y una ruta abierta para entrar en BioTech — actualizados automáticamente.',
-      searchPlaceholder: 'Buscar EEG, biosensor, tesis…',
-      searchBtn: 'Explorar',
-      explorerKicker: 'Archivo Diario',
-      explorerTitle: 'La lectura que <em>importa</em> hoy.',
-      syncLine: (ed, items) => `${ed} ${ed === 1 ? 'edición' : 'ediciones'} · ${items} documentos abiertos · 11:23 UTC`,
-      pulseLabel: (ed) => `Últimos 14 días · ${ed} ${ed === 1 ? 'edición' : 'ediciones'}`,
-      pulseTitleHas: (iso) => `Ver edición ${iso}`,
-      pulseTitleNo: (iso) => `Sin edición (${iso})`,
-      latestSuffix: 'Última',
-      fullArchive: (n) => `Archivo completo (${n})`,
-      topicsLabel: 'Temas',
-      topicsAll: 'Todos',
-      topicsMore: (n) => `+${n} temas`,
-      topicsLess: 'Menos',
-      searchingChip: (q) => `Buscando: “${q}”`,
-      editionHeading: (longDate) => `Edición del ${longDate}`,
-      archiveHeading: (n) => `Archivo completo (${n} ediciones)`,
-      focusMeta: (topic, count) => `Foco: ${topic} · ${count} ${count === 1 ? 'recurso' : 'recursos'}`,
-      countMeta: (count) => `${count} ${count === 1 ? 'recurso' : 'recursos'}`,
-      emptyFilterTitle: 'Sin resultados para este filtro',
-      emptyFilterDesc: 'Prueba limpiar la búsqueda o cambiar de tema o fecha.',
-      resetFilters: 'Restablecer filtros',
-      coverSuffix: 'Portada',
-      featuredThesis: 'Tesis Destacada',
-      readMore: 'Leer más',
-      readSummary: 'Leer resumen',
-      exploreThesis: 'Explorar tesis',
-      startReading: 'Empezar lectura',
-      viewPath: (n) => `Ver ruta (${n})`,
-      save: '☆ Guardar',
-      saved: '★ Guardado',
-      inMyList: '★ En mi lista',
-      sourceLink: 'Fuente ↗',
-      articleLink: 'Artículo ↗',
-      openLink: 'Abrir ↗',
-      feedRemainingLabel: 'Papers, preprints, noticias y tesis de esta edición',
-      resultsLabel: 'Resultados',
-      docsCount: (n) => `${n} ${n === 1 ? 'documento' : 'documentos'}`,
-      papersListTitle: 'Papers & preprints',
-      curriculumLoading: 'Cargando Ruta Into BioTech…',
-      curriculumTitle: 'Ruta <em>Into BioTech</em> — Lecturas Esenciales',
-      curriculumDesc:
-        'Doce lecturas verificadas —revisiones, hardware abierto y guías regulatorias— para construir bases sólidas en bioelectrónica. Cada una indica si es de acceso abierto, de lectura gratuita o si puede requerir suscripción.',
-      yourProgress: 'Tu progreso',
-      allLevels: 'Todos los niveles',
-      levels: { Inicial: 'Inicial', Intermedio: 'Intermedio', Avanzado: 'Avanzado' },
-      markRead: 'Marcar leída',
-      markedRead: '✓ Leída',
-      markedDoneModal: '✓ Completada',
-      noLevelReadings: 'Sin lecturas en este nivel',
-      metaLabels: {
-        source: 'Fuente',
-        authors: 'Autores',
-        date: 'Fecha',
-        id: 'Identificador',
-        access: 'Acceso',
-        reading: 'Lectura',
-        level: 'Nivel',
-        citations: 'Citas',
-        unknownAuthor: 'No especificado',
-        openArchive: 'Archivo abierto',
-      },
-      access: {
-        open: 'Acceso abierto',
-        free: 'Lectura gratuita',
-        subscription: 'Puede requerir suscripción',
-        unknown: 'Acceso sin verificar',
-      },
-      kind: { news: 'Noticia', paper: 'Paper', thesis: 'Tesis', starter: 'Ruta' },
-      catLabels: {
-        news: 'Noticia BioTech',
-        arxiv: 'Preprint · arXiv',
-        epmc: 'Paper Open Access',
-        thesis: 'Tesis',
-        starter: (lvl) => `Ruta Into BioTech · ${lvl}`,
-      },
-      relatedTitle: 'Relacionado en el archivo',
-      primaryNewsCta: 'Leer artículo completo ↗',
-      primaryDocCta: 'Abrir documento original ↗',
-      copyApa: 'Copiar cita APA',
-      copyBibtex: 'BibTeX',
-      origToggleAllOff: 'Ver en idioma original',
-      origToggleAllOn: 'Viendo originales · Volver al español',
-      translatedNotice: (langName) => `Traducido automáticamente del ${langName}`,
-      showingOriginalNotice: (langName) => `Mostrando en idioma original (${langName})`,
-      btnViewOriginal: 'Ver en idioma original',
-      btnViewTranslated: 'Ver traducción al español',
-      cardOrigBadge: (code) => `Orig. ${code.toUpperCase()}`,
-      nonLatinNote: 'Texto en el idioma original del repositorio.',
-      manifestoKicker: 'Filosofía',
-      manifestoP1:
-        'Construimos un espacio donde la curiosidad se encuentra con la claridad — donde quienes exploran la bioelectrónica encuentran ciencia abierta, tesis reales y contexto cada mañana.',
-      manifestoK1: 'curiosidad,claridad,bioelectrónica',
-      manifestoP2:
-        'Un archivo vivo donde papers, hardware abierto y guías fundamentales convergen con menos ruido, menos fricción y más profundidad.',
-      manifestoK2: 'profundidad',
-      ctaTitle: 'Empieza tu <em>recorrido</em>',
-      ctaSubtitle:
-        'Doce lecturas esenciales sobre bioelectrónica, bioseñales, hardware abierto y regulación médica para dar tus primeros pasos en BioTech.',
-      ctaPrimary: 'Abrir Ruta Into BioTech',
-      ctaSecondary: 'Ver archivo completo',
-      footerCopy: '© 2026 BioPulse Diario · Actualización diaria 11:23 UTC',
-      drawerTitle: 'Mi Lista de Lectura',
-      drawerEmptyTitle: 'Tu lista está vacía',
-      drawerEmptyDesc:
-        'Guarda noticias, preprints o tesis con <strong>☆ Guardar</strong> para revisarlos luego o exportarlos a Markdown.',
-      drawerRemove: 'Quitar',
-      drawerOpenLink: 'Abrir enlace ↗',
-      exportMd: 'Copiar Markdown',
-      clearList: 'Vaciar',
-      toasts: {
-        langSwitched: 'Idioma cambiado a Español',
-        origOn: 'Mostrando textos en su idioma original',
-        origOff: 'Mostrando textos traducidos al español',
-        savedAdd: 'Guardado en tu lista',
-        savedRemove: 'Eliminado de tu lista',
-        done: 'Lectura marcada como completada',
-        apa: 'Cita APA copiada',
-        bibtex: 'BibTeX copiado',
-        copyErr: 'No se pudo copiar automáticamente',
-        mdEmpty: 'No hay elementos guardados para exportar',
-        mdOk: 'Lista copiada en Markdown',
-        cleared: 'Lista vaciada',
-        filtering: (t) => `Filtrando por ${t}`,
-      },
-      loadErrTitle: 'No se pudo cargar la edición diaria',
-      loadErrDesc: 'Ábrelo desde GitHub Pages o con un servidor local (<code>python3 -m http.server</code>).',
-    },
-    en: {
-      docTitle: 'BioPulse — Bioelectronic Science Every Morning',
-      nav: { all: 'Edition', news: 'News', paper: 'Papers', thesis: 'Theses', curriculum: 'BioTech Path' },
-      tabs: { all: 'All', news: 'News', paper: 'Papers', thesis: 'Theses', curriculum: 'BioTech Path' },
-      savedLabel: 'My List',
-      heroTitle: '<em>Bioelectronic</em> science<br />every morning.',
-      heroSubtitle:
-        'Clinical news, arXiv preprints, university dissertations, and an open path into BioTech — updated automatically.',
-      searchPlaceholder: 'Search EEG, biosensor, thesis…',
-      searchBtn: 'Explore',
-      explorerKicker: 'Daily Archive',
-      explorerTitle: 'The reading that <em>matters</em> today.',
-      syncLine: (ed, items) => `${ed} ${ed === 1 ? 'edition' : 'editions'} · ${items} open documents · 11:23 UTC`,
-      pulseLabel: (ed) => `Last 14 days · ${ed} ${ed === 1 ? 'edition' : 'editions'}`,
-      pulseTitleHas: (iso) => `Open ${iso} edition`,
-      pulseTitleNo: (iso) => `No edition (${iso})`,
-      latestSuffix: 'Latest',
-      fullArchive: (n) => `Full archive (${n})`,
-      topicsLabel: 'Topics',
-      topicsAll: 'All',
-      topicsMore: (n) => `+${n} topics`,
-      topicsLess: 'Less',
-      searchingChip: (q) => `Searching: “${q}”`,
-      editionHeading: (longDate) => `Edition for ${longDate}`,
-      archiveHeading: (n) => `Full archive (${n} editions)`,
-      focusMeta: (topic, count) => `Focus: ${topic} · ${count} ${count === 1 ? 'resource' : 'resources'}`,
-      countMeta: (count) => `${count} ${count === 1 ? 'resource' : 'resources'}`,
-      emptyFilterTitle: 'No results for this filter',
-      emptyFilterDesc: 'Try clearing the search query or switching topic or date.',
-      resetFilters: 'Reset filters',
-      coverSuffix: 'Cover',
-      featuredThesis: 'Featured Dissertation',
-      readMore: 'Read more',
-      readSummary: 'Read abstract',
-      exploreThesis: 'Explore thesis',
-      startReading: 'Start reading',
-      viewPath: (n) => `View path (${n})`,
-      save: '☆ Save',
-      saved: '★ Saved',
-      inMyList: '★ In my list',
-      sourceLink: 'Source ↗',
-      articleLink: 'Article ↗',
-      openLink: 'Open ↗',
-      feedRemainingLabel: 'Papers, preprints, news, and theses in this edition',
-      resultsLabel: 'Results',
-      docsCount: (n) => `${n} ${n === 1 ? 'document' : 'documents'}`,
-      papersListTitle: 'Papers & preprints',
-      curriculumLoading: 'Loading Into BioTech Path…',
-      curriculumTitle: '<em>Into BioTech</em> Path — Essential Readings',
-      curriculumDesc:
-        'Twelve vetted readings — reviews, open hardware, and regulatory guides — to build strong foundations in bioelectronics. Each shows whether it is open access, free to read, or may require a subscription.',
-      yourProgress: 'Your progress',
-      allLevels: 'All levels',
-      levels: { Inicial: 'Beginner', Intermedio: 'Intermediate', Avanzado: 'Advanced' },
-      markRead: 'Mark as read',
-      markedRead: '✓ Read',
-      markedDoneModal: '✓ Completed',
-      noLevelReadings: 'No readings at this level',
-      metaLabels: {
-        source: 'Source',
-        authors: 'Authors',
-        date: 'Date',
-        id: 'Identifier',
-        access: 'Access',
-        reading: 'Reading time',
-        level: 'Level',
-        citations: 'Citations',
-        unknownAuthor: 'Not specified',
-        openArchive: 'Open archive',
-      },
-      access: {
-        open: 'Open access',
-        free: 'Free to read',
-        subscription: 'May require subscription',
-        unknown: 'Access unverified',
-      },
-      kind: { news: 'News', paper: 'Paper', thesis: 'Thesis', starter: 'Path' },
-      catLabels: {
-        news: 'BioTech News',
-        arxiv: 'Preprint · arXiv',
-        epmc: 'Open Access Paper',
-        thesis: 'Dissertation',
-        starter: (lvl) => `Into BioTech Path · ${lvl}`,
-      },
-      relatedTitle: 'Related in the archive',
-      primaryNewsCta: 'Read full article ↗',
-      primaryDocCta: 'Open original document ↗',
-      copyApa: 'Copy APA citation',
-      copyBibtex: 'BibTeX',
-      origToggleAllOff: 'View in original language',
-      origToggleAllOn: 'Viewing originals · Back to English',
-      translatedNotice: (langName) => `Auto-translated from ${langName}`,
-      showingOriginalNotice: (langName) => `Showing original language (${langName})`,
-      btnViewOriginal: 'View in original language',
-      btnViewTranslated: 'View English translation',
-      cardOrigBadge: (code) => `Orig. ${code.toUpperCase()}`,
-      nonLatinNote: 'Text shown in the repository’s original language.',
-      manifestoKicker: 'Philosophy',
-      manifestoP1:
-        'We’re building a space where curiosity meets clarity — where people exploring bioelectronics find open science, real dissertations, and context every morning.',
-      manifestoK1: 'curiosity,clarity,bioelectronics',
-      manifestoP2:
-        'A living archive where papers, open hardware, and foundational guides converge — with less noise, less friction, and more depth.',
-      manifestoK2: 'depth',
-      ctaTitle: 'Start your <em>journey</em>',
-      ctaSubtitle:
-        'Twelve essential readings on bioelectronics, biosignals, open hardware, and medical regulation to take your first steps into BioTech.',
-      ctaPrimary: 'Open Into BioTech Path',
-      ctaSecondary: 'Browse full archive',
-      footerCopy: '© 2026 BioPulse Daily · Daily update 11:23 UTC',
-      drawerTitle: 'My Reading List',
-      drawerEmptyTitle: 'Your list is empty',
-      drawerEmptyDesc:
-        'Save news, preprints, or theses with <strong>☆ Save</strong> to revisit them later or export to Markdown.',
-      drawerRemove: 'Remove',
-      drawerOpenLink: 'Open link ↗',
-      exportMd: 'Copy Markdown',
-      clearList: 'Clear',
-      toasts: {
-        langSwitched: 'Switched language to English',
-        origOn: 'Showing entries in their original language',
-        origOff: 'Showing English translations',
-        savedAdd: 'Saved to your list',
-        savedRemove: 'Removed from your list',
-        done: 'Reading marked as completed',
-        apa: 'APA citation copied',
-        bibtex: 'BibTeX copied',
-        copyErr: 'Could not copy automatically',
-        mdEmpty: 'No saved items to export',
-        mdOk: 'List copied as Markdown',
-        cleared: 'List cleared',
-        filtering: (t) => `Filtering by ${t}`,
-      },
-      loadErrTitle: 'Could not load the daily edition',
-      loadErrDesc: 'Open it on GitHub Pages or via a local server (<code>python3 -m http.server</code>).',
-    },
-  };
-
-  const TOPIC_EN = {
-    'BCI / Neurotech': 'BCI / Neurotech',
-    Biosensores: 'Biosensors',
-    Wearables: 'Wearables',
-    'Implantes & IC': 'Implants & ICs',
-    'Bioseñales & IA': 'Biosignals & AI',
-    Microfluídica: 'Microfluidics',
-    Bioelectrónica: 'Bioelectronics',
-    'Ingeniería Biomédica': 'Biomedical Engineering',
-    'Investigación Biomédica': 'Biomedical Research',
-    'Preprint BioTech': 'BioTech Preprint',
-    'Biosensores Wearables': 'Wearable Biosensors',
-    'Interfaces Neurales': 'Neural Interfaces',
-    'Sensores Electroquímicos': 'Electrochemical Sensors',
-    'Microfluídica Biomédica': 'Biomedical Microfluidics',
-    'Electrónica Flexible': 'Flexible Electronics',
-    'Implantes Biomédicos': 'Biomedical Implants',
-    'Prótesis Mioeléctricas': 'Myoelectric Prostheses',
-    Biofotónica: 'Biophotonics',
-    Neuromodulación: 'Neuromodulation',
-    'Electrónica Orgánica': 'Organic Electronics',
-    Bioseñales: 'Biosignals',
-    Electroquímica: 'Electrochemistry',
-    Neurotecnología: 'Neurotechnology',
-    Electrofisiología: 'Electrophysiology',
-    Instrumentación: 'Instrumentation',
-    'Seguridad Eléctrica': 'Electrical Safety',
-    Diagnóstico: 'Diagnostics',
-    Regulación: 'Regulation',
-    'Carrera BioTech': 'BioTech Career',
-    'Proyectos Prácticos': 'Hands-On Projects',
-    'Parches Inteligentes': 'Smart Patches',
-    Implantes: 'Implants',
-    'Energía Inalámbrica': 'Wireless Power',
-    Telemetría: 'Telemetry',
-    'IA Biomédica': 'Biomedical AI',
-    'Series Temporales': 'Time Series',
-    'Medicina Bioelectrónica': 'Bioelectronic Medicine',
-    'Nervio Vago': 'Vagus Nerve',
-  };
-
-  const LANG_NAMES = {
-    es: {
-      en: 'inglés',
-      es: 'español',
-      el: 'griego',
-      de: 'alemán',
-      fr: 'francés',
-      pt: 'portugués',
-      it: 'italiano',
-      zh: 'chino',
-      ja: 'japonés',
-      ko: 'coreano',
-      ru: 'ruso',
-      nl: 'neerlandés',
-      pl: 'polaco',
-    },
-    en: {
-      en: 'English',
-      es: 'Spanish',
-      el: 'Greek',
-      de: 'German',
-      fr: 'French',
-      pt: 'Portuguese',
-      it: 'Italian',
-      zh: 'Chinese',
-      ja: 'Japanese',
-      ko: 'Korean',
-      ru: 'Russian',
-      nl: 'Dutch',
-      pl: 'Polish',
-    },
-  };
+  const { UI, TOPIC_EN, LANG_NAMES } = window.BioPulseI18n;
 
   function initialLang() {
     try {
@@ -368,17 +22,24 @@
     lang: initialLang(),
     showOriginalAll: false,
     originalIds: new Set(),
-    archive: null,
-    archiveLoaded: false,
-    archivePromise: null,
+    meta: null,
+    indexEditions: [], // [{ date, month, focus_topic, counts }]
+    editionsByDate: new Map(), // date -> full edition object
+    loadedMonths: new Set(),
+    monthPromises: new Map(),
+    curriculum: [],
+    curriculumLoaded: false,
+    curriculumPromise: null,
     selectedDate: null,
     category: 'all',
     topic: null,
     query: '',
     curriculumLevel: 'all',
     savedIds: new Set(),
+    readIds: new Set(),
     completedCurriculum: new Set(),
     itemsById: new Map(),
+    visibleOrder: [], // ordered item IDs in current view for modal Prev/Next
     topicsExpanded: false,
     revealedIds: new Set(),
     activeModalId: null,
@@ -403,6 +64,7 @@
     btnClosingCurriculum: document.getElementById('btn-closing-curriculum'),
     btnClosingArchive: document.getElementById('btn-closing-archive'),
     footerCopy: document.getElementById('footer-copy'),
+    footerRss: document.getElementById('footer-rss'),
     drawerTitle: document.getElementById('drawer-title'),
     appRoot: document.getElementById('app-root'),
     dateSelect: document.getElementById('date-select'),
@@ -419,6 +81,10 @@
     modalMedia: document.getElementById('modal-media'),
     modalTitle: document.getElementById('modal-title'),
     modalDetails: document.getElementById('modal-details'),
+    modalNav: document.getElementById('modal-nav'),
+    btnModalPrev: document.getElementById('btn-modal-prev'),
+    btnModalNext: document.getElementById('btn-modal-next'),
+    modalPos: document.getElementById('modal-pos'),
     btnCloseModal: document.getElementById('btn-close-modal'),
     drawer: document.getElementById('saved-drawer'),
     savedListBody: document.getElementById('saved-list-body'),
@@ -472,9 +138,7 @@
   }
 
   function sourceFor(item) {
-    if (state.lang === 'en') {
-      return item.source_en || item.institution || item.source || '';
-    }
+    if (state.lang === 'en') return item.source_en || item.institution || item.source || '';
     return item.institution || item.source || '';
   }
 
@@ -494,7 +158,7 @@
     const hasDistinctTranslation = Boolean(
       tr &&
       tr.title &&
-      (tr.translated || origLang !== lang) &&
+      (tr.translated !== false || origLang !== lang) &&
       (tr.title !== item.title || (tr.full_abstract || tr.summary) !== (item.full_abstract || item.summary))
     );
     const showingOriginal = hasDistinctTranslation && isShowingOriginal(item.id);
@@ -507,7 +171,6 @@
         origLang,
         showingOriginal: false,
         canToggleOriginal: hasDistinctTranslation,
-        isTranslatedView: hasDistinctTranslation,
       };
     }
     return {
@@ -517,8 +180,31 @@
       origLang,
       showingOriginal: hasDistinctTranslation,
       canToggleOriginal: hasDistinctTranslation,
-      isTranslatedView: false,
     };
+  }
+
+  /* ---------- Deep-Linking (?edition=YYYY-MM-DD&item=id&lang=es|en) ---------- */
+  function syncUrlParams(itemId = null) {
+    try {
+      const url = new URL(window.location.href);
+      if (state.selectedDate && state.selectedDate !== '__ALL__') {
+        url.searchParams.set('edition', state.selectedDate);
+      } else {
+        url.searchParams.delete('edition');
+      }
+      if (itemId) url.searchParams.set('item', itemId);
+      else url.searchParams.delete('item');
+      window.history.replaceState(null, '', url.toString());
+    } catch (_) {}
+  }
+
+  function buildDeepLink(item) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', state.lang);
+    const edDate = item.edition_date || (state.selectedDate !== '__ALL__' ? state.selectedDate : state.meta?.latest_date);
+    if (edDate) url.searchParams.set('edition', edDate);
+    url.searchParams.set('item', item.id);
+    return url.toString();
   }
 
   /* ---------- Static UI Chrome Localization ---------- */
@@ -572,9 +258,12 @@
     if (els.btnClosingCurriculum) els.btnClosingCurriculum.textContent = L.ctaPrimary;
     if (els.btnClosingArchive) els.btnClosingArchive.textContent = L.ctaSecondary;
     if (els.footerCopy) els.footerCopy.textContent = L.footerCopy;
+    if (els.footerRss) els.footerRss.textContent = L.rssLabel;
     if (els.drawerTitle) els.drawerTitle.textContent = L.drawerTitle;
     if (els.btnExportMd) els.btnExportMd.textContent = L.exportMd;
     if (els.btnClearSaved) els.btnClearSaved.textContent = L.clearList;
+    if (els.btnModalPrev) els.btnModalPrev.textContent = L.modalPrev;
+    if (els.btnModalNext) els.btnModalNext.textContent = L.modalNext;
   }
 
   function setLanguage(lang) {
@@ -590,7 +279,7 @@
     showToast(t().toasts.langSwitched);
   }
 
-  /* ---------- Entry Details & Helpers ---------- */
+  /* ---------- Entry Helpers & Details ---------- */
   function tagLinks(item) {
     return (item.tags || [])
       .map((tag) => `<button type="button" class="tag-link" data-topic-filter="${esc(tag)}" aria-label="${esc(topicLabel(tag))}">${esc(topicLabel(tag))}</button>`)
@@ -601,8 +290,9 @@
     return `data-card-id="${esc(item.id)}"`;
   }
 
-  function cardClasses(base) {
-    return `${base} liquid-glass liquid-glass--hover reveal`;
+  function cardClasses(base, item) {
+    const readCls = item && state.readIds.has(item.id) ? ' is-read-card' : '';
+    return `${base} liquid-glass liquid-glass--hover reveal${readCls}`;
   }
 
   function titleButton(item, displayTitle) {
@@ -614,6 +304,11 @@
       `<button type="button" class="text-action expand-toggle" data-open-id="${esc(item.id)}">` +
       `${esc(label)} <span class="expand-toggle__icon" aria-hidden="true">→</span></button>`
     );
+  }
+
+  function readChip(item) {
+    if (!state.readIds.has(item.id)) return '';
+    return `<span class="read-chip">${esc(t().readBadge)}</span>`;
   }
 
   function relatedItems(item, limit = 3) {
@@ -733,6 +428,7 @@
         <div class="details__actions">
           <a class="btn-modal-solid" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${esc(primaryLabel)}</a>
           ${item.pdf_url ? `<a class="btn-modal-outline" href="${esc(safeUrl(item.pdf_url))}" target="_blank" rel="noopener noreferrer">PDF</a>` : ''}
+          <button type="button" class="btn-modal-outline" data-copy-link="${esc(item.id)}">${esc(L.copyLink)}</button>
           <button type="button" class="btn-modal-outline" data-copy-cite="apa" data-cite-id="${esc(item.id)}">${esc(L.copyApa)}</button>
           <button type="button" class="btn-modal-outline" data-copy-cite="bibtex" data-cite-id="${esc(item.id)}">${esc(L.copyBibtex)}</button>
           <button type="button" class="btn-modal-outline" data-save-id="${esc(item.id)}">${esc(isSaved ? L.inMyList : L.save)}</button>
@@ -780,6 +476,8 @@
       if (Array.isArray(saved)) state.savedIds = new Set(saved);
       const done = JSON.parse(localStorage.getItem(STORAGE_DONE) || '[]');
       if (Array.isArray(done)) state.completedCurriculum = new Set(done);
+      const read = JSON.parse(localStorage.getItem(STORAGE_READ) || '[]');
+      if (Array.isArray(read)) state.readIds = new Set(read.slice(-250));
     } catch (_) {}
   }
 
@@ -790,6 +488,14 @@
 
   function persistCompleted() {
     try { localStorage.setItem(STORAGE_DONE, JSON.stringify([...state.completedCurriculum])); } catch (_) {}
+  }
+
+  function markAsRead(id) {
+    if (!id || state.readIds.has(id)) return;
+    state.readIds.add(id);
+    try { localStorage.setItem(STORAGE_READ, JSON.stringify([...state.readIds].slice(-250))); } catch (_) {}
+    const card = els.appRoot.querySelector(`[data-card-id="${CSS.escape(id)}"]`);
+    if (card) card.classList.add('is-read-card');
   }
 
   function updateSavedCounter() {
@@ -873,76 +579,19 @@
     }
   }
 
-  /* ---------- Two-Stage Fast Data Boot (latest.json -> archive.json) ---------- */
-  async function fetchLatestFast() {
-    if (window.__BIOPULSE_DATA__) return { full: true, data: window.__BIOPULSE_DATA__ };
-    try {
-      const resp = await fetch('./data/latest.json');
-      if (resp.ok) {
-        const latest = await resp.json();
-        if (latest && latest.edition) {
-          return {
-            full: false,
-            data: {
-              meta: latest.meta || {},
-              editions: [latest.edition],
-              curriculum: latest.curriculum || [],
-            },
-          };
-        }
-      }
-    } catch (_) {}
-    const resp = await fetch('./data/archive.json');
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    return { full: true, data: await resp.json() };
-  }
-
-  function loadFullArchiveBackground() {
-    if (state.archiveLoaded) return Promise.resolve(state.archive);
-    if (state.archivePromise) return state.archivePromise;
-
-    state.archivePromise = fetch('./data/archive.json')
-      .then((resp) => {
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        return resp.json();
-      })
-      .then((fullData) => {
-        state.archive = fullData;
-        state.archiveLoaded = true;
-        indexAllItems(fullData);
-        if (!state.selectedDate) {
-          state.selectedDate = fullData.editions?.[0]?.date || '__ALL__';
-        }
-        renderPulse();
-        renderDateSelect();
-        const currCount = document.getElementById('count-curriculum');
-        if (currCount) currCount.textContent = String((fullData.curriculum || []).length);
-
-        const needsFullRerender =
-          state.category === 'curriculum' ||
-          state.selectedDate === '__ALL__' ||
-          Boolean(state.query.trim()) ||
-          (state.selectedDate && state.selectedDate !== fullData.editions?.[0]?.date);
-        if (needsFullRerender) {
-          render();
-        } else {
-          refreshModalIfOpen();
-        }
-        return fullData;
-      })
-      .catch(() => state.archive);
-
-    return state.archivePromise;
-  }
-
-  function indexAllItems(archive) {
-    state.itemsById.clear();
-    for (const ed of archive.editions || []) {
-      for (const item of ed.items || []) {
-        state.itemsById.set(item.id, { ...item, edition_date: ed.date });
-      }
+  /* ---------- Sharded Fast Data Engine (latest.json + index.json + months/YYYY-MM.json) ---------- */
+  function registerEdition(ed) {
+    if (!ed || !ed.date) return;
+    state.editionsByDate.set(ed.date, ed);
+    for (const item of ed.items || []) {
+      state.itemsById.set(item.id, { ...item, edition_date: ed.date });
     }
-    for (const c of archive.curriculum || []) {
+  }
+
+  function registerCurriculum(list) {
+    state.curriculum = list || [];
+    state.curriculumLoaded = true;
+    for (const c of state.curriculum) {
       if (!state.itemsById.has(c.id)) {
         state.itemsById.set(c.id, {
           ...c,
@@ -957,13 +606,59 @@
     }
   }
 
+  async function ensureCurriculumLoaded() {
+    if (state.curriculumLoaded) return state.curriculum;
+    if (state.curriculumPromise) return state.curriculumPromise;
+    state.curriculumPromise = fetch('./data/starter_curriculum.json')
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) => {
+        registerCurriculum(list);
+        const cc = document.getElementById('count-curriculum');
+        if (cc) cc.textContent = String(state.curriculum.length);
+        return state.curriculum;
+      })
+      .catch(() => []);
+    return state.curriculumPromise;
+  }
+
+  async function ensureMonthLoaded(monthKey) {
+    if (!monthKey || state.loadedMonths.has(monthKey)) return;
+    if (state.monthPromises.has(monthKey)) return state.monthPromises.get(monthKey);
+    const p = fetch(`./data/months/${encodeURIComponent(monthKey)}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((payload) => {
+        if (payload && Array.isArray(payload.editions)) {
+          payload.editions.forEach(registerEdition);
+          state.loadedMonths.add(monthKey);
+        }
+      })
+      .catch(() => {})
+      .finally(() => state.monthPromises.delete(monthKey));
+    state.monthPromises.set(monthKey, p);
+    return p;
+  }
+
+  async function ensureEditionLoaded(dateStr) {
+    if (!dateStr) return;
+    if (dateStr === '__ALL__') {
+      const months = [...new Set(state.indexEditions.map((e) => e.month).filter(Boolean))];
+      await Promise.all(months.map(ensureMonthLoaded));
+      return;
+    }
+    if (state.editionsByDate.has(dateStr)) return;
+    const entry = state.indexEditions.find((e) => e.date === dateStr);
+    const monthKey = entry?.month || dateStr.slice(0, 7);
+    await ensureMonthLoaded(monthKey);
+  }
+
   function getActiveItemsPool() {
-    const editions = state.archive?.editions || [];
     if (state.selectedDate === '__ALL__') {
       const seen = new Set();
       const merged = [];
-      for (const ed of editions) {
-        for (const item of ed.items || []) {
+      const sortedDates = [...state.editionsByDate.keys()].sort().reverse();
+      for (const d of sortedDates) {
+        const ed = state.editionsByDate.get(d);
+        for (const item of ed?.items || []) {
           const key = item.url || item.id;
           if (!seen.has(key)) {
             seen.add(key);
@@ -973,7 +668,7 @@
       }
       return merged;
     }
-    const ed = editions.find((e) => e.date === state.selectedDate) || editions[0];
+    const ed = state.editionsByDate.get(state.selectedDate) || state.editionsByDate.values().next().value;
     return ed ? (ed.items || []).map((item) => ({ ...item, edition_date: ed.date })) : [];
   }
 
@@ -1012,13 +707,15 @@
   /* ---------- Render UI ---------- */
   function renderPulse() {
     const L = t();
-    const editions = state.archive?.editions || [];
-    const editionSet = new Set(editions.map((e) => e.date));
-    const latestStr = state.archive?.meta?.latest_date || editions[0]?.date;
+    const dates = state.indexEditions.length
+      ? state.indexEditions.map((e) => e.date)
+      : [...state.editionsByDate.keys()].sort().reverse();
+    const editionSet = new Set(dates);
+    const latestStr = state.meta?.latest_date || dates[0];
     if (!latestStr) return;
 
-    const totalEd = state.archive?.meta?.total_editions || editions.length;
-    const totalItems = state.archive?.meta?.total_items || 0;
+    const totalEd = state.meta?.total_editions || dates.length;
+    const totalItems = state.meta?.total_items || 0;
     els.syncStatus.textContent = L.syncLine(totalEd, totalItems);
     els.pulseLabel.textContent = L.pulseLabel(totalEd);
 
@@ -1043,10 +740,12 @@
 
   function renderDateSelect() {
     const L = t();
-    const editions = state.archive?.editions || [];
-    const latestDate = editions[0]?.date;
-    const totalEd = state.archive?.meta?.total_editions || editions.length;
-    const options = editions.map((ed) => {
+    const entries = state.indexEditions.length
+      ? state.indexEditions
+      : [...state.editionsByDate.values()].sort((a, b) => b.date.localeCompare(a.date));
+    const latestDate = entries[0]?.date;
+    const totalEd = state.meta?.total_editions || entries.length;
+    const options = entries.map((ed) => {
       const label = ed.date === latestDate ? `${formatDateShort(ed.date)} · ${L.latestSuffix}` : formatDateShort(ed.date);
       return `<option value="${esc(ed.date)}" ${state.selectedDate === ed.date ? 'selected' : ''}>${esc(label)}</option>`;
     });
@@ -1060,8 +759,8 @@
     document.getElementById('count-news').textContent = String(pool.filter((i) => i.category === 'news').length);
     document.getElementById('count-paper').textContent = String(pool.filter((i) => i.category === 'paper').length);
     document.getElementById('count-thesis').textContent = String(pool.filter((i) => i.category === 'thesis').length);
-    const currLen = (state.archive?.curriculum || []).length;
-    document.getElementById('count-curriculum').textContent = String(currLen || 12);
+    const currLen = state.curriculum.length || state.meta?.curriculum_count || 12;
+    document.getElementById('count-curriculum').textContent = String(currLen);
 
     if (state.category === 'curriculum') {
       els.topicStrip.innerHTML = queryChip();
@@ -1125,12 +824,13 @@
     const tagsHtml = tagLinks(item);
     const dateLabel = item.published || item.edition_date || '';
     const extraId = item.identifier ? ` · ${item.identifier}` : '';
+    const readMin = item.reading_minutes ? ` · ${item.reading_minutes} min` : '';
 
     return `
-      <article class="${cardClasses('entry-card')}" ${cardId(item)}>
+      <article class="${cardClasses('entry-card', item)}" ${cardId(item)}>
         <div class="card-kicker">
-          <span class="cat-badge">${esc(categoryLabelFor(item))}${cardOrigTag(resolved)}</span>
-          <span class="card-date">${esc(dateLabel)}</span>
+          <span class="cat-badge">${esc(categoryLabelFor(item))}${cardOrigTag(resolved)}${readChip(item)}</span>
+          <span class="card-date">${esc(dateLabel)}${esc(readMin)}</span>
         </div>
         <h4 class="entry-card__title">${titleButton(item, resolved.title)}</h4>
         <div class="card-source">${esc(sourceFor(item))}${esc(extraId)}</div>
@@ -1152,10 +852,11 @@
     const resolved = resolveItemText(item);
     const dateLabel = item.published || item.edition_date || '';
     const extraId = item.identifier ? ` · ${item.identifier}` : '';
+    const readCls = state.readIds.has(item.id) ? ' is-read-card' : '';
     return `
-      <article class="entry-row reveal" ${cardId(item)}>
+      <article class="entry-row reveal${readCls}" ${cardId(item)}>
         <div class="entry-row__head">
-          <span class="cat-badge">${esc(categoryLabelFor(item))}${cardOrigTag(resolved)}</span>
+          <span class="cat-badge">${esc(categoryLabelFor(item))}${cardOrigTag(resolved)}${readChip(item)}</span>
           <span class="card-date">${esc(dateLabel)}</span>
         </div>
         <h4 class="entry-row__title">${titleButton(item, resolved.title)}</h4>
@@ -1176,13 +877,14 @@
     const L = t();
     const filtered = filterItems(pool);
     const isSingleEdition = state.selectedDate !== '__ALL__';
-    const currentEdition = (state.archive?.editions || []).find((e) => e.date === state.selectedDate);
+    const currentEdition = state.editionsByDate.get(state.selectedDate);
     const isUnfilteredFullEdition =
       isSingleEdition && state.category === 'all' && !state.topic && !state.query.trim();
 
+    const totalEdCount = state.meta?.total_editions || state.indexEditions.length || state.editionsByDate.size;
     const headingText = isSingleEdition
       ? L.editionHeading(formatDateLong(state.selectedDate))
-      : L.archiveHeading((state.archive?.editions || []).length);
+      : L.archiveHeading(totalEdCount);
 
     const focusMeta = currentEdition && isSingleEdition
       ? L.focusMeta(topicLabel(currentEdition.focus_topic), filtered.length)
@@ -1194,6 +896,7 @@
       : '';
 
     if (filtered.length === 0) {
+      state.visibleOrder = [];
       els.appRoot.innerHTML = `
         <div class="edition-bar-meta">
           <h3>${esc(headingText)}</h3>
@@ -1230,6 +933,7 @@
     `;
 
     let remaining = filtered;
+    const order = [];
 
     if (isUnfilteredFullEdition) {
       const lead =
@@ -1243,6 +947,10 @@
       const usedIds = new Set([lead?.id, thesisPick?.id, starterPick?.id].filter(Boolean));
       remaining = filtered.filter((i) => !usedIds.has(i.id));
 
+      if (lead) order.push(lead.id);
+      if (thesisPick) order.push(thesisPick.id);
+      if (starterPick) order.push(starterPick.id);
+
       const leadText = resolveItemText(lead);
       const thesisText = thesisPick ? resolveItemText(thesisPick) : null;
       const starterText = starterPick ? resolveItemText(starterPick) : null;
@@ -1254,11 +962,11 @@
 
       html += `
         <section class="featured-grid" aria-label="${esc(headingText)}">
-          <article class="${cardClasses('lead-card')}" ${cardId(lead)}>
+          <article class="${cardClasses('lead-card', lead)}" ${cardId(lead)}>
             ${mediaBlock}
             <div class="lead-card__body">
               <div class="card-kicker">
-                <span class="cat-badge cat-badge--emphasis">${esc(categoryLabelFor(lead))} · ${esc(L.coverSuffix)}${cardOrigTag(leadText)}</span>
+                <span class="cat-badge cat-badge--emphasis">${esc(categoryLabelFor(lead))} · ${esc(L.coverSuffix)}${cardOrigTag(leadText)}${readChip(lead)}</span>
                 <span class="card-date">${esc(lead.published || lead.edition_date)}</span>
               </div>
               <h3 class="lead-card__title">${titleButton(lead, leadText.title)}</h3>
@@ -1277,9 +985,9 @@
 
           <div class="featured-side">
             ${thesisPick ? `
-              <article class="${cardClasses('spotlight-card')}" ${cardId(thesisPick)}>
+              <article class="${cardClasses('spotlight-card', thesisPick)}" ${cardId(thesisPick)}>
                 <div class="card-kicker">
-                  <span class="cat-badge cat-badge--emphasis">${esc(L.featuredThesis)}${cardOrigTag(thesisText)}</span>
+                  <span class="cat-badge cat-badge--emphasis">${esc(L.featuredThesis)}${cardOrigTag(thesisText)}${readChip(thesisPick)}</span>
                   <span class="card-date">${esc(thesisPick.published || '')}</span>
                 </div>
                 <h3 class="spotlight-card__title">${titleButton(thesisPick, thesisText.title)}</h3>
@@ -1293,9 +1001,9 @@
             ` : ''}
 
             ${starterPick ? `
-              <article class="${cardClasses('spotlight-card')}" ${cardId(starterPick)}>
+              <article class="${cardClasses('spotlight-card', starterPick)}" ${cardId(starterPick)}>
                 <div class="card-kicker">
-                  <span class="cat-badge">${esc(categoryLabelFor(starterPick))}</span>
+                  <span class="cat-badge">${esc(categoryLabelFor(starterPick))}${readChip(starterPick)}</span>
                   <span class="card-date">${esc(starterPick.reading_minutes || 15)} min</span>
                 </div>
                 <h3 class="spotlight-card__title">${titleButton(starterPick, starterText.title)}</h3>
@@ -1322,6 +1030,9 @@
       `;
       const papers = remaining.filter((i) => i.category === 'paper');
       const others = remaining.filter((i) => i.category !== 'paper');
+      others.forEach((i) => order.push(i.id));
+      papers.forEach((i) => order.push(i.id));
+
       if (others.length) {
         html += `<section class="cards-grid" aria-label="${esc(label)}">${others.map(renderEntryCard).join('')}</section>`;
       }
@@ -1335,18 +1046,21 @@
       }
     }
 
+    state.visibleOrder = order;
     els.appRoot.innerHTML = html;
   }
 
   function renderCurriculumView() {
     const L = t();
-    const curriculum = state.archive?.curriculum || [];
-    if (!curriculum.length && !state.archiveLoaded) {
+    if (!state.curriculumLoaded) {
       els.appRoot.innerHTML = `<div class="empty-state"><h4>${esc(L.curriculumLoading)}</h4></div>`;
-      loadFullArchiveBackground();
+      ensureCurriculumLoaded().then(() => {
+        if (state.category === 'curriculum') render();
+      });
       return;
     }
 
+    const curriculum = state.curriculum;
     const q = state.query.trim().toLowerCase();
     const doneCount = curriculum.filter((c) => state.completedCurriculum.has(c.id)).length;
     const pct = curriculum.length ? Math.round((doneCount / curriculum.length) * 100) : 0;
@@ -1361,6 +1075,8 @@
       }
       return true;
     });
+
+    state.visibleOrder = filtered.map((c) => c.id);
 
     const levels = ['all', 'Inicial', 'Intermedio', 'Avanzado'];
     const levelPills = levels
@@ -1378,9 +1094,9 @@
         const resolved = resolveItemText(item);
         const lvlLabel = L.levels[c.level] || c.level;
         return `
-          <article class="${cardClasses(`entry-card curriculum-card${isDone ? ' is-completed' : ''}`)}" ${cardId(item)}>
+          <article class="${cardClasses(`entry-card curriculum-card${isDone ? ' is-completed' : ''}`, item)}" ${cardId(item)}>
             <div class="card-kicker">
-              <span class="cat-badge">${esc(trackFor(c))} · ${esc(lvlLabel)}</span>
+              <span class="cat-badge">${esc(trackFor(c))} · ${esc(lvlLabel)}${readChip(item)}</span>
               <span class="card-date">#${String(idx + 1).padStart(2, '0')} · ${esc(c.reading_minutes || 15)} min</span>
             </div>
             <h4 class="entry-card__title">${titleButton(item, resolved.title)}</h4>
@@ -1426,12 +1142,38 @@
     `;
   }
 
-  /* ---------- Unified Pop-Up Reader Modal ---------- */
+  /* ---------- Unified Pop-Up Reader Modal + Prev/Next Navigation ---------- */
+  function updateModalNav(id) {
+    if (!els.modalNav) return;
+    const idx = state.visibleOrder.indexOf(id);
+    if (idx === -1 || state.visibleOrder.length <= 1) {
+      els.modalNav.hidden = true;
+      return;
+    }
+    els.modalNav.hidden = false;
+    if (els.btnModalPrev) els.btnModalPrev.disabled = idx <= 0;
+    if (els.btnModalNext) els.btnModalNext.disabled = idx >= state.visibleOrder.length - 1;
+    if (els.modalPos) els.modalPos.textContent = t().modalPos(idx + 1, state.visibleOrder.length);
+  }
+
+  function stepModal(delta) {
+    if (!state.activeModalId || !els.modal.classList.contains('is-open')) return;
+    const idx = state.visibleOrder.indexOf(state.activeModalId);
+    if (idx === -1) return;
+    const nextIdx = idx + delta;
+    if (nextIdx >= 0 && nextIdx < state.visibleOrder.length) {
+      openReaderModal(state.visibleOrder[nextIdx]);
+    }
+  }
+
   function openReaderModal(id) {
     const item = state.itemsById.get(id);
     if (!item) return;
 
     state.activeModalId = id;
+    markAsRead(id);
+    syncUrlParams(id);
+
     const resolved = resolveItemText(item);
     const dateLabel = item.published || item.edition_date || '';
     els.modalBadges.innerHTML =
@@ -1460,6 +1202,7 @@
 
     els.modalTitle.textContent = resolved.title;
     els.modalDetails.innerHTML = renderDetails(item);
+    updateModalNav(id);
     els.modal.scrollTop = 0;
 
     document.body.classList.add('has-overlay');
@@ -1487,6 +1230,7 @@
       `</div>`;
     els.modalTitle.textContent = resolved.title;
     els.modalDetails.innerHTML = renderDetails(item);
+    updateModalNav(state.activeModalId);
   }
 
   /* ---------- Motion: fast staggered card reveal ---------- */
@@ -1594,6 +1338,7 @@
 
   function closeOverlays() {
     state.activeModalId = null;
+    syncUrlParams(null);
     document.body.classList.remove('has-overlay');
     els.backdrop.classList.remove('is-open');
     els.modal.classList.remove('is-open');
@@ -1623,7 +1368,7 @@
   }
 
   function render() {
-    if (!state.archive) return;
+    if (!state.editionsByDate.size) return;
     renderPulse();
     renderDateSelect();
     const pool = getActiveItemsPool();
@@ -1652,6 +1397,8 @@
     els.btnCloseModal.addEventListener('click', closeOverlays);
     els.btnCloseDrawer.addEventListener('click', closeOverlays);
     els.backdrop.addEventListener('click', closeOverlays);
+    if (els.btnModalPrev) els.btnModalPrev.addEventListener('click', () => stepModal(-1));
+    if (els.btnModalNext) els.btnModalNext.addEventListener('click', () => stepModal(1));
 
     if (els.heroSearchForm) {
       els.heroSearchForm.addEventListener('submit', async (e) => {
@@ -1664,7 +1411,7 @@
             state.category = 'all';
             syncNavAndTabs();
           }
-          if (!state.archiveLoaded) await loadFullArchiveBackground();
+          await ensureEditionLoaded('__ALL__');
         }
         render();
         const target = document.getElementById('edicion');
@@ -1674,7 +1421,7 @@
 
     if (els.btnClosingArchive) {
       els.btnClosingArchive.addEventListener('click', async () => {
-        if (!state.archiveLoaded) await loadFullArchiveBackground();
+        await ensureEditionLoaded('__ALL__');
         state.selectedDate = '__ALL__';
         jumpToCategory('all');
       });
@@ -1694,7 +1441,8 @@
         state.category = 'all';
         syncNavAndTabs();
       }
-      if (!state.archiveLoaded) await loadFullArchiveBackground();
+      await ensureEditionLoaded(state.selectedDate);
+      syncUrlParams(null);
       render();
     });
 
@@ -1707,7 +1455,8 @@
         state.category = 'all';
         syncNavAndTabs();
       }
-      if (!state.archiveLoaded) await loadFullArchiveBackground();
+      await ensureEditionLoaded(state.selectedDate);
+      syncUrlParams(null);
       render();
     });
 
@@ -1739,10 +1488,17 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      const modalOpen = els.modal.classList.contains('is-open');
       if (e.key === 'Escape') {
-        if (els.modal.classList.contains('is-open') || els.drawer.classList.contains('is-open')) {
+        if (modalOpen || els.drawer.classList.contains('is-open')) {
           closeOverlays();
         }
+      } else if (modalOpen && e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepModal(-1);
+      } else if (modalOpen && e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepModal(1);
       } else if (
         e.key === '/' &&
         !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') &&
@@ -1790,6 +1546,13 @@
         else state.originalIds.add(id);
         refreshModalIfOpen();
         render();
+        return;
+      }
+
+      const copyLinkEl = e.target.closest('[data-copy-link]');
+      if (copyLinkEl) {
+        const item = state.itemsById.get(copyLinkEl.dataset.copyLink);
+        if (item) copyText(buildDeepLink(item), t().toasts.linkCopied);
         return;
       }
 
@@ -1926,20 +1689,68 @@
     bindEvents();
     updateScrollEffects();
 
+    const params = new URLSearchParams(window.location.search);
+    const wantedEdition = params.get('edition');
+    const wantedItem = params.get('item');
+
     try {
-      const result = await fetchLatestFast();
-      state.archive = result.data;
-      state.archiveLoaded = result.full;
-      indexAllItems(result.data);
-      state.selectedDate = result.data.editions?.[0]?.date || '__ALL__';
+      // Stage 1: instant tiny fetch (latest.json + index.json in parallel, ~40 KB total!)
+      const [latestRes, indexRes] = await Promise.all([
+        fetch('./data/latest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        fetch('./data/index.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      ]);
+
+      if (indexRes && Array.isArray(indexRes.editions)) {
+        state.indexEditions = indexRes.editions;
+        state.meta = indexRes.meta || latestRes?.meta || {};
+      }
+      if (latestRes && latestRes.edition) {
+        state.meta = state.meta || latestRes.meta || {};
+        registerEdition(latestRes.edition);
+        state.selectedDate = latestRes.edition.date;
+      } else {
+        // Fallback to archive.json if sharded files unavailable
+        const arch = await fetch('./data/archive.json').then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        });
+        state.meta = arch.meta || {};
+        (arch.editions || []).forEach(registerEdition);
+        registerCurriculum(arch.curriculum || []);
+        state.indexEditions = (arch.editions || []).map((e) => ({
+          date: e.date,
+          month: e.date.slice(0, 7),
+          focus_topic: e.focus_topic,
+          counts: e.counts,
+        }));
+        state.selectedDate = arch.editions?.[0]?.date || '__ALL__';
+      }
+
+      // Handle deep-linked edition before first render if different from latest
+      if (wantedEdition && wantedEdition !== state.selectedDate) {
+        await ensureEditionLoaded(wantedEdition);
+        if (state.editionsByDate.has(wantedEdition)) {
+          state.selectedDate = wantedEdition;
+        }
+      }
+
       render();
 
-      if (!result.full) {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(() => loadFullArchiveBackground(), { timeout: 600 });
-        } else {
-          setTimeout(() => loadFullArchiveBackground(), 120);
+      // Open deep-linked article if present in URL (?item=...)
+      if (wantedItem) {
+        if (!state.itemsById.has(wantedItem)) {
+          await ensureCurriculumLoaded();
         }
+        if (state.itemsById.has(wantedItem)) {
+          openReaderModal(wantedItem);
+        }
+      }
+
+      // Quietly pre-warm curriculum metadata in idle time (~17 KB) without downloading old months
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(() => ensureCurriculumLoaded(), { timeout: 1200 });
+      } else {
+        setTimeout(() => ensureCurriculumLoaded(), 300);
       }
     } catch (err) {
       const L = t();

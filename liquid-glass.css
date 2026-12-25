@@ -122,24 +122,6 @@ body.has-overlay {
   overflow: hidden;
 }
 
-/* The hero art now fades into the mesh through a mask instead of black
-   overlays, so there is no seam where the hero ends. */
-.hero__artwork-wrap {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 26%, #000 56%, #000 72%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 26%, #000 56%, #000 72%, transparent 100%);
-  mask-composite: intersect;
-}
-
-.hero__artwork-mask,
-.hero__fade-bottom {
-  display: none;
-}
-
 /* Firefly glow behind the headline: slow "breathing". */
 .hero__glow {
   position: absolute;
@@ -464,15 +446,6 @@ body.has-overlay {
   transition: transform var(--glass-duration) var(--glass-ease);
 }
 
-.is-expanded .expand-toggle__icon {
-  transform: rotate(90deg);
-}
-
-/* While expanded, the details block carries Save/Source; avoid duplicates. */
-.is-expanded .card-footer .card-actions {
-  display: none;
-}
-
 /* Access level next to curriculum sources. */
 .access-label {
   white-space: nowrap;
@@ -488,37 +461,6 @@ body.has-overlay {
 /* Lead image that fails to load collapses instead of leaving an empty box. */
 .lead-card__media.is-broken {
   display: none;
-}
-
-/* ─────────────────────────────────────────────────────────
-   Expanded entry (inline reader)
-   ───────────────────────────────────────────────────────── */
-.cards-grid > .is-expanded {
-  grid-column: 1 / -1;
-}
-
-.entry-details {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 420ms var(--motion-ease);
-}
-
-.is-expanded .entry-details {
-  grid-template-rows: 1fr;
-}
-
-.entry-details__inner {
-  overflow: hidden;
-  min-height: 0;
-}
-
-.is-expanded .entry-details__inner {
-  animation: details-in 480ms var(--motion-ease) both;
-}
-
-@keyframes details-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
 }
 
 .details {
@@ -1571,5 +1513,65 @@ body.has-overlay {
   .translation-card__btn {
     width: 100%;
   }
+}
+
+/* ─────────────────────────────────────────────────────────
+   Pop-up Modal Prev/Next Navigation, Read State & Footer RSS
+   ───────────────────────────────────────────────────────── */
+.reader-modal__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.reader-modal__nav[hidden] {
+  display: none;
+}
+
+.reader-modal__nav .mini-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.modal-pos {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.read-chip {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: hsl(140 34% 72%);
+  margin-left: 6px;
+  opacity: 0.9;
+}
+
+.is-read-card .entry-card__title,
+.is-read-card .spotlight-card__title,
+.is-read-card .entry-row__title {
+  opacity: 0.78;
+}
+
+.footer-rss {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--glass-radius-full);
+  border: 1px solid var(--glass-border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: hsl(var(--foreground) / 0.85);
+  transition: background var(--ease), border-color var(--ease);
+}
+
+.footer-rss:hover {
+  background: var(--glass-tint-top-hover);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: hsl(var(--foreground));
 }
 
