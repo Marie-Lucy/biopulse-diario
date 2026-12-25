@@ -4,6 +4,8 @@
   const STORAGE_SAVED = 'biopulse_saved_items_v1';
   const STORAGE_DONE = 'biopulse_curriculum_done_v1';
   const STORAGE_READ = 'biopulse_read_items_v1';
+  const STORAGE_NOTES = 'biopulse_notes_v1';
+  const STORAGE_TYPO = 'biopulse_reader_typo_v1';
   const STORAGE_LANG = 'biopulse_lang_v1';
 
   const { UI, TOPIC_EN, LANG_NAMES } = window.BioPulseI18n;
@@ -37,6 +39,8 @@
     curriculumLevel: 'all',
     savedIds: new Set(),
     readIds: new Set(),
+    notes: {},
+    editorialTypo: false,
     completedCurriculum: new Set(),
     itemsById: new Map(),
     visibleOrder: [], // ordered item IDs in current view for modal Prev/Next
@@ -73,10 +77,13 @@
     syncStatus: document.getElementById('sync-status'),
     categoryTabs: document.getElementById('category-tabs'),
     topicStrip: document.getElementById('topic-strip'),
+    signalStrip: document.getElementById('signal-strip'),
     savedCount: document.getElementById('saved-count'),
     btnOpenSaved: document.getElementById('btn-open-saved'),
     backdrop: document.getElementById('backdrop'),
     modal: document.getElementById('reader-modal'),
+    modalProgressBar: document.getElementById('modal-progress-bar'),
+    btnModalTypo: document.getElementById('btn-modal-typo'),
     modalBadges: document.getElementById('modal-badges'),
     modalMedia: document.getElementById('modal-media'),
     modalTitle: document.getElementById('modal-title'),
@@ -264,6 +271,7 @@
     if (els.btnClearSaved) els.btnClearSaved.textContent = L.clearList;
     if (els.btnModalPrev) els.btnModalPrev.textContent = L.modalPrev;
     if (els.btnModalNext) els.btnModalNext.textContent = L.modalNext;
+    applyReaderTypo();
   }
 
   function setLanguage(lang) {
@@ -425,6 +433,13 @@
               }).join('')}
             </ul>
           </div>` : ''}
+        <div class="reader-note">
+          <div class="reader-note__head">
+            <label class="reader-note__label" for="reader-note-input">${esc(L.noteLabel)}</label>
+            <span id="reader-note-status" class="reader-note__status">${esc(L.noteSaved)}</span>
+          </div>
+          <input id="reader-note-input" class="reader-note__input" type="text" maxlength="220" autocomplete="off" data-note-id="${esc(item.id)}" value="${esc(state.notes[item.id] || '')}" placeholder="${esc(L.notePlaceholder)}" />
+        </div>
         <div class="details__actions">
           <a class="btn-modal-solid" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${esc(primaryLabel)}</a>
           ${item.pdf_url ? `<a class="btn-modal-outline" href="${esc(safeUrl(item.pdf_url))}" target="_blank" rel="noopener noreferrer">PDF</a>` : ''}
@@ -478,6 +493,9 @@
       if (Array.isArray(done)) state.completedCurriculum = new Set(done);
       const read = JSON.parse(localStorage.getItem(STORAGE_READ) || '[]');
       if (Array.isArray(read)) state.readIds = new Set(read.slice(-250));
+      const notes = JSON.parse(localStorage.getItem(STORAGE_NOTES) || '{}');
+      if (notes && typeof notes === 'object' && !Array.isArray(notes)) state.notes = notes;
+      state.editorialTypo = localStorage.getItem(STORAGE_TYPO) === 'editorial';
     } catch (_) {}
   }
 
@@ -488,6 +506,78 @@
 
   function persistCompleted() {
     try { localStorage.setItem(STORAGE_DONE, JSON.stringify([...state.completedCurriculum])); } catch (_) {}
+  }
+
+  function saveNote(id, value) {
+    if (!id) return;
+    const cleaned = String(value || '').trim();
+    if (cleaned) state.notes[id] = cleaned;
+    else delete state.notes[id];
+    try { localStorage.setItem(STORAGE_NOTES, JSON.stringify(state.notes)); } catch (_) {}
+  }
+
+  function applyReaderTypo() {
+    const L = t();
+    if (els.modal) els.modal.classList.toggle('is-editorial', state.editorialTypo);
+    if (els.btnModalTypo) {
+      els.btnModalTypo.classList.toggle('is-active', state.editorialTypo);
+      els.btnModalTypo.setAttribute('aria-pressed', String(state.editorialTypo));
+      els.btnModalTypo.title = state.editorialTypo ? L.typoTitleEditorial : L.typoTitleSans;
+    }
+  }
+
+  function updateModalProgress() {
+    if (!els.modal || !els.modalProgressBar) return;
+    const maxScroll = els.modal.scrollHeight - els.modal.clientHeight;
+    const pct = maxScroll > 4 ? Math.max(0, Math.min(1, els.modal.scrollTop / maxScroll)) : 0;
+    els.modalProgressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
+  }
+
+  function renderSignalStrip(items) {
+    if (!els.signalStrip) return;
+    if (!items || !items.length) {
+      els.signalStrip.hidden = true;
+      return;
+    }
+    const L = t();
+    const total = items.length;
+    const openCount = items.filter((i) => i.open_access || i.access === 'open' || i.access === 'free').length;
+    const openPct = Math.round((openCount / total) * 100);
+
+    const tagCounts = new Map();
+    for (const it of items) {
+      for (const tg of it.tags || []) {
+        tagCounts.set(tg, (tagCounts.get(tg) || 0) + 1);
+      }
+    }
+    const topEntry = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])[0];
+    const domTopic = topEntry ? topicLabel(topEntry[0]) : topicLabel('Bioelectrónica');
+    const domCount = topEntry ? topEntry[1] : total;
+
+    const totalMinutes = items.reduce(
+      (sum, it) => sum + (Number(it.reading_minutes) || (it.category === 'news' ? 4 : it.category === 'thesis' ? 10 : 7)),
+      0
+    );
+
+    els.signalStrip.setAttribute('aria-label', L.signalAria);
+    els.signalStrip.hidden = false;
+    els.signalStrip.innerHTML = `
+      <div class="signal-cell">
+        <span class="signal-cell__label"><span class="signal-cell__dot" aria-hidden="true"></span>${esc(L.signalOpenLabel)}</span>
+        <strong class="signal-cell__value">${openPct}%</strong>
+        <span class="signal-cell__sub">${esc(L.signalOpenSub(openCount, total))}</span>
+      </div>
+      <div class="signal-cell">
+        <span class="signal-cell__label">${esc(L.signalTopicLabel)}</span>
+        <strong class="signal-cell__value">${esc(domTopic)}</strong>
+        <span class="signal-cell__sub">${esc(L.signalTopicSub(domCount))}</span>
+      </div>
+      <div class="signal-cell">
+        <span class="signal-cell__label">${esc(L.signalTimeLabel)}</span>
+        <strong class="signal-cell__value">~${totalMinutes} min</strong>
+        <span class="signal-cell__sub">${esc(L.signalTimeSub(total))}</span>
+      </div>
+    `;
   }
 
   function markAsRead(id) {
@@ -876,6 +966,7 @@
   function renderEditionView(pool) {
     const L = t();
     const filtered = filterItems(pool);
+    renderSignalStrip(filtered);
     const isSingleEdition = state.selectedDate !== '__ALL__';
     const currentEdition = state.editionsByDate.get(state.selectedDate);
     const isUnfilteredFullEdition =
@@ -1053,6 +1144,7 @@
   function renderCurriculumView() {
     const L = t();
     if (!state.curriculumLoaded) {
+      renderSignalStrip([]);
       els.appRoot.innerHTML = `<div class="empty-state"><h4>${esc(L.curriculumLoading)}</h4></div>`;
       ensureCurriculumLoaded().then(() => {
         if (state.category === 'curriculum') render();
@@ -1076,6 +1168,7 @@
       return true;
     });
 
+    renderSignalStrip(filtered);
     state.visibleOrder = filtered.map((c) => c.id);
 
     const levels = ['all', 'Inicial', 'Intermedio', 'Avanzado'];
@@ -1203,7 +1296,9 @@
     els.modalTitle.textContent = resolved.title;
     els.modalDetails.innerHTML = renderDetails(item);
     updateModalNav(id);
+    applyReaderTypo();
     els.modal.scrollTop = 0;
+    if (els.modalProgressBar) els.modalProgressBar.style.transform = 'scaleX(0)';
 
     document.body.classList.add('has-overlay');
     els.backdrop.classList.add('is-open');
@@ -1211,6 +1306,7 @@
     els.modal.setAttribute('aria-hidden', 'false');
     els.drawer.classList.remove('is-open');
     els.drawer.setAttribute('aria-hidden', 'true');
+    requestAnimationFrame(updateModalProgress);
 
     if (window.LiquidGlass?.refresh) {
       window.LiquidGlass.refresh(els.modal);
@@ -1231,6 +1327,7 @@
     els.modalTitle.textContent = resolved.title;
     els.modalDetails.innerHTML = renderDetails(item);
     updateModalNav(state.activeModalId);
+    requestAnimationFrame(updateModalProgress);
   }
 
   /* ---------- Motion: fast staggered card reveal ---------- */
@@ -1311,6 +1408,7 @@
     els.savedListBody.innerHTML = saved
       .map((item) => {
         const resolved = resolveItemText(item);
+        const note = (state.notes[item.id] || '').trim();
         return `
           <div class="saved-item">
             <div class="card-kicker">
@@ -1319,6 +1417,7 @@
             </div>
             <h4 class="saved-item__title"><button type="button" class="title-btn" data-open-id="${esc(item.id)}">${esc(resolved.title)}</button></h4>
             <div class="card-source">${esc(sourceFor(item))}</div>
+            ${note ? `<p class="saved-item__note">${esc(note)}</p>` : ''}
             <a class="text-action" href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${esc(L.drawerOpenLink)}</a>
           </div>
         `;
@@ -1399,6 +1498,31 @@
     els.backdrop.addEventListener('click', closeOverlays);
     if (els.btnModalPrev) els.btnModalPrev.addEventListener('click', () => stepModal(-1));
     if (els.btnModalNext) els.btnModalNext.addEventListener('click', () => stepModal(1));
+    if (els.modal) els.modal.addEventListener('scroll', updateModalProgress, { passive: true });
+    if (els.btnModalTypo) {
+      els.btnModalTypo.addEventListener('click', () => {
+        state.editorialTypo = !state.editorialTypo;
+        try { localStorage.setItem(STORAGE_TYPO, state.editorialTypo ? 'editorial' : 'sans'); } catch (_) {}
+        applyReaderTypo();
+        requestAnimationFrame(updateModalProgress);
+        showToast(state.editorialTypo ? t().typoToastEditorial : t().typoToastSans);
+      });
+    }
+    let noteStatusTimer = null;
+    if (els.modalDetails) {
+      els.modalDetails.addEventListener('input', (e) => {
+        const input = e.target.closest('[data-note-id]');
+        if (!input) return;
+        saveNote(input.dataset.noteId, input.value);
+        const statusEl = document.getElementById('reader-note-status');
+        if (statusEl) {
+          statusEl.classList.add('is-visible');
+          clearTimeout(noteStatusTimer);
+          noteStatusTimer = setTimeout(() => statusEl.classList.remove('is-visible'), 1500);
+        }
+        if (els.drawer.classList.contains('is-open')) renderSavedDrawer();
+      });
+    }
 
     if (els.heroSearchForm) {
       els.heroSearchForm.addEventListener('submit', async (e) => {
@@ -1489,19 +1613,20 @@
 
     document.addEventListener('keydown', (e) => {
       const modalOpen = els.modal.classList.contains('is-open');
+      const inField = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
       if (e.key === 'Escape') {
         if (modalOpen || els.drawer.classList.contains('is-open')) {
           closeOverlays();
         }
-      } else if (modalOpen && e.key === 'ArrowLeft') {
+      } else if (modalOpen && !inField && e.key === 'ArrowLeft') {
         e.preventDefault();
         stepModal(-1);
-      } else if (modalOpen && e.key === 'ArrowRight') {
+      } else if (modalOpen && !inField && e.key === 'ArrowRight') {
         e.preventDefault();
         stepModal(1);
       } else if (
         e.key === '/' &&
-        !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') &&
+        !inField &&
         !e.metaKey &&
         !e.ctrlKey &&
         els.heroSearchInput
@@ -1665,7 +1790,9 @@
         '',
         ...saved.map((i) => {
           const rt = resolveItemText(i);
-          return `- **[${rt.title}](${i.url})** — *${sourceFor(i) || categoryLabelFor(i)}* (${i.published || ''})`;
+          const note = (state.notes[i.id] || '').trim();
+          const line = `- **[${rt.title}](${i.url})** — *${sourceFor(i) || categoryLabelFor(i)}* (${i.published || ''})`;
+          return note ? `${line}\n  > ${L.noteExportPrefix}: ${note}` : line;
         }),
       ].join('\n');
       copyText(md, L.toasts.mdOk);

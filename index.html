@@ -165,6 +165,7 @@
       </div>
 
       <div id="topic-strip" class="topic-strip" aria-label="Filtrar por tema"></div>
+      <section id="signal-strip" class="signal-strip" aria-label="Señal del día" hidden></section>
 
       <div id="app-root">
         <div class="skeleton-grid" aria-busy="true" aria-label="Cargando edición del día">
@@ -245,11 +246,15 @@
   <!-- Fondo para modales -->
   <div id="backdrop" class="backdrop" aria-hidden="true"></div>
 
-  <!-- Modal lector de detalle (pop-up limpio con imagen, navegación y resumen completo) -->
+  <!-- Modal lector de detalle (pop-up limpio con imagen, progreso, Aa, notas y navegación) -->
   <article id="reader-modal" class="reader-modal liquid-glass liquid-glass--modal" data-glass role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-progress" aria-hidden="true"><span id="modal-progress-bar" class="modal-progress__bar"></span></div>
     <div class="reader-modal__header">
       <div id="modal-badges"></div>
-      <button id="btn-close-modal" class="close-btn" type="button" aria-label="Cerrar lectura">&times;</button>
+      <div class="reader-modal__header-actions">
+        <button id="btn-modal-typo" class="typo-btn" type="button" aria-pressed="false" title="Cambiar a lectura editorial (Serif)">Aa</button>
+        <button id="btn-close-modal" class="close-btn" type="button" aria-label="Cerrar lectura">&times;</button>
+      </div>
     </div>
     <div id="modal-media" class="reader-modal__media" hidden></div>
     <h2 id="modal-title" class="reader-modal__title"></h2>
