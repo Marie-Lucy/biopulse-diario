@@ -7,10 +7,10 @@
       "es",
       "en"
     ],
-    "last_updated_utc": "2026-12-24T17:51:04+00:00",
-    "total_editions": 7,
-    "total_items": 73,
-    "latest_date": "2026-12-24"
+    "last_updated_utc": "2026-12-25T17:52:01+00:00",
+    "total_editions": 8,
+    "total_items": 81,
+    "latest_date": "2026-12-25"
   },
   "curriculum": [
     {
@@ -449,6 +449,302 @@
     }
   ],
   "editions": [
+    {
+      "date": "2026-12-25",
+      "generated_at_utc": "2026-12-25T17:52:01+00:00",
+      "focus_topic": "Biosensores",
+      "counts": {
+        "total": 8,
+        "news": 0,
+        "paper": 5,
+        "thesis": 2,
+        "starter": 1
+      },
+      "items": [
+        {
+          "id": "arxiv-5c1e4e47e990",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "ReTBiLa: A Novel Resting-to-Task EEG Signals Prediction Framework with Bidirectional Decoupling and Latent Guiding for Early Detection of Subclinical Depression",
+          "summary": "Depression is a persistent, difficult-to-treat public health threat. Early detection of subclinical or subthreshold depression (SD) is critical to prevent progression to major depressive disorder. Compared with wrist-worn wearables, EEG has greater clinical value as it directly reflects brain function. Task-state EEG reveals task-related brain regions but…",
+          "full_abstract": "Depression is a persistent, difficult-to-treat public health threat. Early detection of subclinical or subthreshold depression (SD) is critical to prevent progression to major depressive disorder. Compared with wrist-worn wearables, EEG has greater clinical value as it directly reflects brain function. Task-state EEG reveals task-related brain regions but requires time-consuming tasks, making it impractical for rapid, large-scale screening. Resting-state EEG (rs-EEG) is easier and faster to acquire, especially for people with early symptoms lacking motivation for long tasks. Crucially, rs-EEG captures spontaneous neural activity and whole-brain dynamics, theoretically encompassing neural substrates of potential task states. However, extracting task-specific information from rs-EEG remains challenging due to (1) limited understanding of resting-task EEG relationships and (2) lack of effective guidance for feature extraction from rs-EEG-generated task-related signals. To address this, we propose ReTBiLa, a framework for mining task-related features from rs-EEG for early SD detection. Two modules: Bidirectional Decoupled Conditional Diffusion (BDCD) and Wavelet-Riemannian Feature Extraction (WRFE). BDCD disentangles and aligns resting- and task-state features via bidirectional diffusion, generating task-state-informed EEG from rs-EEG. WRFE uses wavelet convolution and Riemannian manifolds to capture dynamic temporal patterns and functional connectivity from generated signals. In five-fold cross-validation on four datasets, ReTBiLa achieves 52.29% accuracy in multiclass classification, outperforming state-of-the-art methods by 16.72%. Leave-one-subject-out and visual analyses confirm robust cross-subject capability and the value of task-state features for guiding depression-level prediction from rs-EEG. Results highlight ReTBiLa's potential for SD screening and prevention.",
+          "authors": "Shangen Han, Wanying Yang, Jinhong Ding, Cheng He et al. (7)",
+          "source": "arXiv · cs.AI",
+          "identifier": "arXiv:2612.40970v1",
+          "published": "2026-12-24",
+          "url": "http://arxiv.org/abs/2612.40970v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.40970v1",
+          "access": "open",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "ReTBiLa: un nuevo marco de predicción de señales de EEG de reposo a tarea con desacoplamiento bidireccional y guía latente para la detección temprana de la depresión subclínica",
+              "summary": "La depresión es una amenaza para la salud pública persistente y difícil de tratar. La detección temprana de la depresión subclínica o infraliminar (DS) es fundamental para evitar que evolucione hacia un trastorno depresivo mayor. En comparación con los dispositivos portátiles de muñeca, el EEG tiene un mayor valor clínico, ya que refleja…",
+              "full_abstract": "La depresión es una amenaza para la salud pública persistente y difícil de tratar. La detección temprana de la depresión subclínica o infraliminar (DS) es fundamental para evitar que evolucione hacia un trastorno depresivo mayor. En comparación con los dispositivos portátiles de muñeca, el EEG tiene un mayor valor clínico, ya que refleja directamente la función cerebral. El EEG en estado de tarea revela las regiones cerebrales relacionadas con la tarea, pero requiere tareas que consumen mucho tiempo, lo que lo hace poco práctico para un cribado rápido y a gran escala. El EEG en estado de reposo (rs-EEG) es más fácil Sin embargo, la extracción de información específica de una tarea a partir del EEG-re sigue siendo un reto debido a (1) la limitada comprensión de las relaciones entre el EEG en reposo y el EEG durante la realización de una tarea y (2) la falta de una orientación eficaz para la extracción de características a partir de las señales relacionadas con la tarea generadas por el EEG-re. Para abordar este problema, proponemos ReTBiLa, un marco para extraer características relacionadas con tareas a partir de rs-EEG con el fin de detectar precozmente la ES. Dos módulos: difusión condicional desacoplada bidireccional (BDCD) y extracción de características wavelet-riemanniana (WRFE). Los análisis de «leave-one-subject-out» y visuales confirman la sólida capacidad entre sujetos y el valor de las características del estado de la tarea para orientar la predicción del nivel de depresión a partir del rs-EEG. Los resultados ponen de manifiesto el potencial de ReTBiLa para la detección y la prevención de la DS.",
+              "translated": true
+            },
+            "en": {
+              "title": "ReTBiLa: A Novel Resting-to-Task EEG Signals Prediction Framework with Bidirectional Decoupling and Latent Guiding for Early Detection of Subclinical Depression",
+              "summary": "Depression is a persistent, difficult-to-treat public health threat. Early detection of subclinical or subthreshold depression (SD) is critical to prevent progression to major depressive disorder. Compared with wrist-worn wearables, EEG has greater clinical value as it directly reflects brain function. Task-state EEG reveals task-related…",
+              "full_abstract": "Depression is a persistent, difficult-to-treat public health threat. Early detection of subclinical or subthreshold depression (SD) is critical to prevent progression to major depressive disorder. Compared with wrist-worn wearables, EEG has greater clinical value as it directly reflects brain function. Task-state EEG reveals task-related brain regions but requires time-consuming tasks, making it impractical for rapid, large-scale screening. Resting-state EEG (rs-EEG) is easier and faster to acquire, especially for people with early symptoms lacking motivation for long tasks. Crucially, rs-EEG captures spontaneous neural activity and whole-brain dynamics, theoretically encompassing neural substrates of potential task states. However, extracting task-specific information from rs-EEG remains challenging due to (1) limited understanding of resting-task EEG relationships and (2) lack of effective guidance for feature extraction from rs-EEG-generated task-related signals. To address this, we propose ReTBiLa, a framework for mining task-related features from rs-EEG for early SD detection. Two modules: Bidirectional Decoupled Conditional Diffusion (BDCD) and Wavelet-Riemannian Feature Extraction (WRFE). BDCD disentangles and aligns resting- and task-state features via bidirectional diffusion, generating task-state-informed EEG from rs-EEG. WRFE uses wavelet convolution and Riemannian manifolds to capture dynamic temporal patterns and functional connectivity from generated signals. In five-fold cross-validation on four datasets, ReTBiLa achieves 52.29% accuracy in multiclass classification, outperforming state-of-the-art methods by 16.72%. Leave-one-subject-out and visual analyses confirm robust cross-subject capability and the value of task-state features for guiding depression-level prediction from rs-EEG. Results highlight ReTBiLa's potential for SD screening and prevention.",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "arxiv-5ac2c3b7f7b7",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "Rest, Identity, or Artefact? Auditing What EEG Workload Classifiers Learn on STEW",
+          "summary": "STEW is a popular dataset for EEG workload classification. Accuracy scores on STEW range from chance to over 0.99. We investigate what classifiers find in this dataset, using a pre-specified protocol. Shifting from random window splits to leave-one-subject-out decreases our rest vs. task accuracy by 6-17 points, to 0.75-0.78 (for shallow classifiers). A…",
+          "full_abstract": "STEW is a popular dataset for EEG workload classification. Accuracy scores on STEW range from chance to over 0.99. We investigate what classifiers find in this dataset, using a pre-specified protocol. Shifting from random window splits to leave-one-subject-out decreases our rest vs. task accuracy by 6-17 points, to 0.75-0.78 (for shallow classifiers). A single 2-s window can identify its subject out of 48 with up to 0.96 accuracy. Our three-level classification of workload, which achieves 0.71-0.80 on random splits, under leave-one-subject-out performs worse than a baseline that only knows if a window corresponds to rest or to a task. Artefact-prone features (delta and gamma) from lateral frontal and temporal electrodes retain 79-94 percent of the remaining above-chance accuracy, vs. 64-65 percent for cortical theta/alpha. Nested selection picks the same two channels (F8 and O2) for all held-out subjects. Drift within recordings is barely classifiable (up to 0.53). Normalising per subject using statistics from the test data takes advantage of STEW being perfectly 50/50 balanced. If the test data is 10 or 90 percent task, balanced accuracy decreases by 5-6 points; a 30-s rest calibration is unaffected. We encourage subject-wise evaluation, comparing to condition-aware baselines, controlling for artefacts, and normalising with calibration data.",
+          "authors": "Larry Zhang, Revanth Kambhampati, Sparsh Roy, Ameer Abdulla et al. (5)",
+          "source": "arXiv · eess.SP",
+          "identifier": "arXiv:2612.40910v1",
+          "published": "2026-12-24",
+          "url": "http://arxiv.org/abs/2612.40910v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.40910v1",
+          "access": "open",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "¿Descanso, identidad o artefacto? Auditoría de lo que aprenden los clasificadores de carga de trabajo EEG en STEW",
+              "summary": "STEW es un conjunto de datos muy utilizado para la clasificación de la carga de trabajo en EEG. Las puntuaciones de precisión en STEW oscilan entre el azar y más de 0,99. Investigamos qué encuentran los clasificadores en este conjunto de datos, utilizando un protocolo preestablecido. El cambio de las divisiones de ventanas aleatorias a…",
+              "full_abstract": "STEW es un conjunto de datos muy utilizado para la clasificación de la carga de trabajo en EEG. Las puntuaciones de precisión en STEW oscilan entre el azar y más de 0,99. Investigamos qué encuentran los clasificadores en este conjunto de datos, utilizando un protocolo preestablecido. El cambio de las divisiones de ventanas aleatorias a la validación cruzada dejando fuera un sujeto reduce nuestra precisión en reposo frente a tarea en 6-17 puntos, hasta 0,75-0,78 (para clasificadores poco profundos). Una sola ventana de 2 s puede identificar a su sujeto entre 48 con una precisión de hasta 0,96. Nuestra clasificación de la carga de trabajo en tres niveles, w La deriva dentro de las grabaciones apenas es clasificable (hasta 0,53). La normalización por sujeto utilizando las estadísticas de los datos de prueba aprovecha el hecho de que STEW está perfectamente equilibrado al 50 %. Si los datos de la prueba son un 10 % o un 90 % de tarea, la precisión equilibrada disminuye en 5-6 puntos; una calibración de reposo de 30 s no se ve afectada. Recomendamos realizar una evaluación por sujetos, comparando con valores de referencia que tengan en cuenta las condiciones, controlando los artefactos y normalizando con datos de calibración.",
+              "translated": true
+            },
+            "en": {
+              "title": "Rest, Identity, or Artefact? Auditing What EEG Workload Classifiers Learn on STEW",
+              "summary": "STEW is a popular dataset for EEG workload classification. Accuracy scores on STEW range from chance to over 0.99. We investigate what classifiers find in this dataset, using a pre-specified protocol. Shifting from random window splits to leave-one-subject-out decreases our rest vs. task accuracy by 6-17 points, to 0.75-0.78 (for shallow…",
+              "full_abstract": "STEW is a popular dataset for EEG workload classification. Accuracy scores on STEW range from chance to over 0.99. We investigate what classifiers find in this dataset, using a pre-specified protocol. Shifting from random window splits to leave-one-subject-out decreases our rest vs. task accuracy by 6-17 points, to 0.75-0.78 (for shallow classifiers). A single 2-s window can identify its subject out of 48 with up to 0.96 accuracy. Our three-level classification of workload, which achieves 0.71-0.80 on random splits, under leave-one-subject-out performs worse than a baseline that only knows if a window corresponds to rest or to a task. Artefact-prone features (delta and gamma) from lateral frontal and temporal electrodes retain 79-94 percent of the remaining above-chance accuracy, vs. 64-65 percent for cortical theta/alpha. Nested selection picks the same two channels (F8 and O2) for all held-out subjects. Drift within recordings is barely classifiable (up to 0.53). Normalising per subject using statistics from the test data takes advantage of STEW being perfectly 50/50 balanced. If the test data is 10 or 90 percent task, balanced accuracy decreases by 5-6 points; a 30-s rest calibration is unaffected. We encourage subject-wise evaluation, comparing to condition-aware baselines, controlling for artefacts, and normalising with calibration data.",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "arxiv-90f399c24ac6",
+          "category": "paper",
+          "category_label": "Preprint · arXiv",
+          "title": "High-density EEG during imagined and executed vocalization and writing of Chinese strokes and English letters",
+          "summary": "Non-invasive communication brain-computer interfaces require EEG datasets that link internally generated communication with overt symbolic actions. We present a high-density EEG dataset from 30 healthy, right-handed, native Chinese-speaking adults who performed imagined and executed vocalization and writing tasks involving four Chinese strokes and four…",
+          "full_abstract": "Non-invasive communication brain-computer interfaces require EEG datasets that link internally generated communication with overt symbolic actions. We present a high-density EEG dataset from 30 healthy, right-handed, native Chinese-speaking adults who performed imagined and executed vocalization and writing tasks involving four Chinese strokes and four English letters. EEG was recorded using a 128-channel SynAmps 2 RT system at 1,000 Hz during eight runs per participant. The factorial design crossed task mode, action type, script system and token identity, yielding 32 event-coded conditions and 15,360 task events. The dataset includes original Neuroscan recordings, BIDS-compatible BrainVision data, three EEGLAB preprocessing derivatives and subject-level machine-learning exports with hierarchical trial labels. Technical validation assessed event-code integrity, derivative completeness, label consistency and held-out decoding across nine task definitions. These data support investigations of communication-related EEG, cross-script symbolic processing, hierarchical decoding, preprocessing effects and subject-independent generalization.",
+          "authors": "Jinfeng Huang, Kangqiao Liu, Zhongjie Li, Yongdong Jin",
+          "source": "arXiv · cs.HC",
+          "identifier": "arXiv:2612.40432v1",
+          "published": "2026-12-24",
+          "url": "http://arxiv.org/abs/2612.40432v1",
+          "pdf_url": "http://arxiv.org/pdf/2612.40432v1",
+          "access": "open",
+          "open_access": true,
+          "tags": [
+            "BCI / Neurotech"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "EEG de alta densidad durante la vocalización imaginada y ejecutada y la escritura de trazos chinos y letras inglesas",
+              "summary": "Las interfaces cerebro-ordenador de comunicación no invasivas requieren conjuntos de datos de EEG que relacionen la comunicación generada internamente con acciones simbólicas manifiestas. Presentamos un conjunto de datos de EEG de alta densidad de 30 adultos sanos, diestros y hablantes nativos de chino que realizaron tareas de…",
+              "full_abstract": "Las interfaces cerebro-ordenador de comunicación no invasivas requieren conjuntos de datos de EEG que relacionen la comunicación generada internamente con acciones simbólicas manifiestas. Presentamos un conjunto de datos de EEG de alta densidad de 30 adultos sanos, diestros y hablantes nativos de chino que realizaron tareas de vocalización y escritura imaginadas y ejecutadas que incluían cuatro trazos chinos y cuatro letras inglesas. El EEG se registró utilizando un sistema SynAmps 2 RT de 128 canales a 1000 Hz durante ocho sesiones por participante. El La validación técnica evaluó la integridad del código de eventos, la integridad de los derivados, la coherencia de las etiquetas y la decodificación reservada en nueve definiciones de tareas. Estos datos respaldan las investigaciones sobre el EEG relacionado con la comunicación, el procesamiento simbólico entre sistemas de escritura, la decodificación jerárquica, los efectos del preprocesamiento y la generalización independiente del sujeto.",
+              "translated": true
+            },
+            "en": {
+              "title": "High-density EEG during imagined and executed vocalization and writing of Chinese strokes and English letters",
+              "summary": "Non-invasive communication brain-computer interfaces require EEG datasets that link internally generated communication with overt symbolic actions. We present a high-density EEG dataset from 30 healthy, right-handed, native Chinese-speaking adults who performed imagined and executed vocalization and writing tasks involving four Chinese…",
+              "full_abstract": "Non-invasive communication brain-computer interfaces require EEG datasets that link internally generated communication with overt symbolic actions. We present a high-density EEG dataset from 30 healthy, right-handed, native Chinese-speaking adults who performed imagined and executed vocalization and writing tasks involving four Chinese strokes and four English letters. EEG was recorded using a 128-channel SynAmps 2 RT system at 1,000 Hz during eight runs per participant. The factorial design crossed task mode, action type, script system and token identity, yielding 32 event-coded conditions and 15,360 task events. The dataset includes original Neuroscan recordings, BIDS-compatible BrainVision data, three EEGLAB preprocessing derivatives and subject-level machine-learning exports with hierarchical trial labels. Technical validation assessed event-code integrity, derivative completeness, label consistency and held-out decoding across nine task definitions. These data support investigations of communication-related EEG, cross-script symbolic processing, hierarchical decoding, preprocessing effects and subject-independent generalization.",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "epmc-e6157c057e1d",
+          "category": "paper",
+          "category_label": "Paper Open Access",
+          "title": "Machine learning guided development of a bismuth ferrite-graphene based SPR biosensor for high performance urine glucose sensing.",
+          "summary": "Effective diabetes management is essential to maintain optimal blood glucose levels and prevent long-term complications, making frequent monitoring a critical component of patient care. However, regular monitoring remains challenging due to the invasive and inconvenient nature of conventional glucose testing methods, highlighting the need for a…",
+          "full_abstract": "Effective diabetes management is essential to maintain optimal blood glucose levels and prevent long-term complications, making frequent monitoring a critical component of patient care. However, regular monitoring remains challenging due to the invasive and inconvenient nature of conventional glucose testing methods, highlighting the need for a non-invasive, easy-to-use method. In this study, an innovative, high-performance surface plasmon resonance (SPR) biosensing platform based on CaF 2 prism/ZnO/Cu/BiFeO 3 /graphene hybrid multilayer structure has been introduced for non-invasive, label-free measurement of glucose concentration in human urine samples. The optimal sensor parameters are obtained utilizing a brute force algorithm based optimization method for improved sensing performance. The sensor response is theoretically analyzed using the transfer matrix method (TMM) with angular interrogation at an operating wavelength of 633 nm and the numerical results are further corroborated through finite element method (FEM) and finite difference time domain (FDTD) based simulations. At the glucose concentration of 10 g/dL, the sensor demonstrates a high sensitivity of 441.33 deg/RIU, quality factor (QF) of 98.07 RIU - 1 and detection accuracy (DA) of 0.222 deg - 1 . Comprehensive evaluation of key performance metrics confirms that the proposed configuration has the ability to offer enhanced sensitivity and reliable performance for a precise and effective urine glucose level detection.",
+          "authors": "Mahmud R, Bhuiyan MT, Nafiou MAIK, Juwel MB, Utshob MAAI, Imam SA, Ishtiak KM.",
+          "source": "Discover nano",
+          "identifier": "DOI:10.1186/s11671-026-05006-6",
+          "published": "2026-12-01",
+          "cited_by": 0,
+          "url": "https://europepmc.org/article/PMC/PMC13820580",
+          "access": "open",
+          "open_access": true,
+          "tags": [
+            "Biosensores",
+            "Bioseñales & IA"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "Desarrollo guiado por aprendizaje automático de un biosensor SPR basado en ferrita de bismuto-grafeno para la detección de glucosa en orina de alto rendimiento.",
+              "summary": "El control eficaz de la diabetes es esencial para mantener unos niveles óptimos de glucosa en sangre y prevenir complicaciones a largo plazo, por lo que la monitorización frecuente es un componente fundamental de la atención al paciente. Sin embargo, la monitorización periódica sigue siendo un reto debido a la naturaleza invasiva e…",
+              "full_abstract": "El control eficaz de la diabetes es esencial para mantener unos niveles óptimos de glucosa en sangre y prevenir complicaciones a largo plazo, por lo que la monitorización frecuente es un componente fundamental de la atención al paciente. Sin embargo, la monitorización periódica sigue siendo un reto debido a la naturaleza invasiva e incómoda de los métodos convencionales de análisis de glucosa, lo que pone de manifiesto la necesidad de un método no invasivo y fácil de usar. En este estudio, se presenta una plataforma de biodetección innovadora y de alto rendimiento basada en la resonancia de plasmones superficiales (SPR). La respuesta del sensor se analiza teóricamente mediante el método de la matriz de transferencia (TMM) con interrogación angular a una longitud de onda de funcionamiento de 633 nm, y los resultados numéricos se corroboran además mediante simulaciones basadas en el método de los elementos finitos (FEM) y en el método de las diferencias finitas en el dominio del tiempo (FDTD). A una concentración de glucosa de 10 g/dL, el sensor presenta una alta sensibilidad de 441,33 grados/UIR, un factor de calidad (FQ) de 98,07 UIR - 1 y una precisión de detección (PD) de 0,222 grados - 1.",
+              "translated": true
+            },
+            "en": {
+              "title": "Machine learning guided development of a bismuth ferrite-graphene based SPR biosensor for high performance urine glucose sensing.",
+              "summary": "Effective diabetes management is essential to maintain optimal blood glucose levels and prevent long-term complications, making frequent monitoring a critical component of patient care. However, regular monitoring remains challenging due to the invasive and inconvenient nature of conventional glucose testing methods, highlighting the…",
+              "full_abstract": "Effective diabetes management is essential to maintain optimal blood glucose levels and prevent long-term complications, making frequent monitoring a critical component of patient care. However, regular monitoring remains challenging due to the invasive and inconvenient nature of conventional glucose testing methods, highlighting the need for a non-invasive, easy-to-use method. In this study, an innovative, high-performance surface plasmon resonance (SPR) biosensing platform based on CaF 2 prism/ZnO/Cu/BiFeO 3 /graphene hybrid multilayer structure has been introduced for non-invasive, label-free measurement of glucose concentration in human urine samples. The optimal sensor parameters are obtained utilizing a brute force algorithm based optimization method for improved sensing performance. The sensor response is theoretically analyzed using the transfer matrix method (TMM) with angular interrogation at an operating wavelength of 633 nm and the numerical results are further corroborated through finite element method (FEM) and finite difference time domain (FDTD) based simulations. At the glucose concentration of 10 g/dL, the sensor demonstrates a high sensitivity of 441.33 deg/RIU, quality factor (QF) of 98.07 RIU - 1 and detection accuracy (DA) of 0.222 deg - 1 . Comprehensive evaluation of key performance metrics confirms that the proposed configuration has the ability to offer enhanced sensitivity and reliable performance for a precise and effective urine glucose level detection.",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "epmc-3b26aa36c14d",
+          "category": "paper",
+          "category_label": "Paper Open Access",
+          "title": "Paper-based hydrogel biosensor integrated with carbon dots for portable detection of microRNA-21 using a fluorescent diffusion area as the readout.",
+          "summary": "The early detection of diabetic kidney disease (DKD) is limited by the lack of suitable biomarkers. Circulating microRNA-21 (miR-21), a key pathogenic regulator correlated with early injury, presents a promising solution for point-of-care testing. In this work, a paper-based hydrogel biosensor that relies on fluorescent areas as the readout has been…",
+          "full_abstract": "The early detection of diabetic kidney disease (DKD) is limited by the lack of suitable biomarkers. Circulating microRNA-21 (miR-21), a key pathogenic regulator correlated with early injury, presents a promising solution for point-of-care testing. In this work, a paper-based hydrogel biosensor that relies on fluorescent areas as the readout has been constructed for the convenient and ultrasensitive quantification of miR-21. The miR-21-responsive water-absorption hydrogel loaded with carbon dots (CDs) synthesized by sodium hyaluronate and the complementary capturing DNA (cDNA) of miR-21 is constructed for fluorescent area generation on filter paper. The miR-21 can be captured by the cDNA in a hydrogel, and the cDNA in the miR-21-cDNA duplex is cleaved by a duplex-specific nuclease. Then, the released miR-21 can be captured by other cDNA, thereby achieving signal amplification. The hydrogel was degraded via the cleavage of cDNA, and the CD-containing water was then released from the hydrogel fragments and spread uniformly on filter paper, thereby forming a distinct fluorescent region. The fluorescent area can be imaged by a smartphone and quantified via the pixel ratio of the fluorescent region to the whole paper area, which is then converted to the actual physical area. The developed biosensor demonstrates a linear response to miR-21 ranging from 1 pM to 10 nM with a detection limit of 131.25 fM. The portable sensing method exhibits portability, convenience, and high selectivity and has been applied to detect miR-21 in serum samples with satisfactory results, showing promising potential for early DKD screening.",
+          "authors": "Chen X, Lin W, Lin Q, Qiu B, Li Z, Ye C, Liu J.",
+          "source": "RSC advances",
+          "identifier": "DOI:10.1039/d6ra07875c",
+          "published": "2026-11-23",
+          "cited_by": 0,
+          "url": "https://europepmc.org/article/PMC/PMC13792060",
+          "access": "open",
+          "open_access": true,
+          "tags": [
+            "Biosensores"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "Biosensor de hidrogel en papel integrado con puntos de carbono para la detección portátil de microARN-21 utilizando una zona de difusión fluorescente como lectura.",
+              "summary": "La detección temprana de la nefropatía diabética (ND) se ve limitada por la falta de biomarcadores adecuados. El microARN-21 (miR-21) circulante, un regulador patogénico clave correlacionado con las lesiones tempranas, constituye una solución prometedora para las pruebas en el punto de atención. En este trabajo, se ha construido un…",
+              "full_abstract": "La detección temprana de la nefropatía diabética (ND) se ve limitada por la falta de biomarcadores adecuados. El microARN-21 (miR-21) circulante, un regulador patogénico clave correlacionado con las lesiones tempranas, constituye una solución prometedora para las pruebas en el punto de atención. En este trabajo, se ha construido un biosensor de hidrogel a base de papel que se basa en áreas fluorescentes como lectura para la cuantificación cómoda y ultrasensible del miR-21. La carga de hidrogel de absorción de agua sensible al miR-21 El hidrogel se degradó mediante la escisión del ADNc, y el agua que contenía CD se liberó a continuación de los fragmentos de hidrogel y se extendió uniformemente sobre papel de filtro, formando así una región fluorescente diferenciada. La zona fluorescente se puede fotografiar con un teléfono inteligente y cuantificar mediante la relación de píxeles de la zona fluorescente con respecto a toda la superficie del papel, que luego se convierte en la superficie física real. El biosensor desarrollado muestra una respuesta lineal al miR-21 en un rango de 1",
+              "translated": true
+            },
+            "en": {
+              "title": "Paper-based hydrogel biosensor integrated with carbon dots for portable detection of microRNA-21 using a fluorescent diffusion area as the readout.",
+              "summary": "The early detection of diabetic kidney disease (DKD) is limited by the lack of suitable biomarkers. Circulating microRNA-21 (miR-21), a key pathogenic regulator correlated with early injury, presents a promising solution for point-of-care testing. In this work, a paper-based hydrogel biosensor that relies on fluorescent areas as the…",
+              "full_abstract": "The early detection of diabetic kidney disease (DKD) is limited by the lack of suitable biomarkers. Circulating microRNA-21 (miR-21), a key pathogenic regulator correlated with early injury, presents a promising solution for point-of-care testing. In this work, a paper-based hydrogel biosensor that relies on fluorescent areas as the readout has been constructed for the convenient and ultrasensitive quantification of miR-21. The miR-21-responsive water-absorption hydrogel loaded with carbon dots (CDs) synthesized by sodium hyaluronate and the complementary capturing DNA (cDNA) of miR-21 is constructed for fluorescent area generation on filter paper. The miR-21 can be captured by the cDNA in a hydrogel, and the cDNA in the miR-21-cDNA duplex is cleaved by a duplex-specific nuclease. Then, the released miR-21 can be captured by other cDNA, thereby achieving signal amplification. The hydrogel was degraded via the cleavage of cDNA, and the CD-containing water was then released from the hydrogel fragments and spread uniformly on filter paper, thereby forming a distinct fluorescent region. The fluorescent area can be imaged by a smartphone and quantified via the pixel ratio of the fluorescent region to the whole paper area, which is then converted to the actual physical area. The developed biosensor demonstrates a linear response to miR-21 ranging from 1 pM to 10 nM with a detection limit of 131.25 fM. The portable sensing method exhibits portability, convenience, and high selectivity and has been applied to detect miR-21 in serum samples with satisfactory results, showing promising potential for early DKD screening.",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "thesis-9b41662c70d6",
+          "category": "thesis",
+          "category_label": "Tesis",
+          "title": "Sensing and stimulation of the vagus nerve for artificial cardiac control",
+          "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Neuromodulación. Institución: University of Twente.",
+          "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Neuromodulación. Institución: University of Twente.",
+          "authors": "Simone Ordelman",
+          "institution": "University of Twente",
+          "source": "University of Twente",
+          "identifier": "DOI:10.3990/1.9789036533096",
+          "published": "2011-11-29",
+          "url": "https://doi.org/10.3990/1.9789036533096",
+          "access": "unknown",
+          "open_access": false,
+          "has_abstract": false,
+          "tags": [
+            "Bioelectrónica"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "Detección y estimulación del nervio vago para el control cardíaco artificial",
+              "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Neuromodulación. Institución: University of Twente.",
+              "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Neuromodulación. Institución: University of Twente.",
+              "translated": true
+            },
+            "en": {
+              "title": "Sensing and stimulation of the vagus nerve for artificial cardiac control",
+              "summary": "Crossref does not include an abstract for this dissertation. Search topic: Neuromodulation. Institution: University of Twente.",
+              "full_abstract": "Crossref does not include an abstract for this dissertation. Search topic: Neuromodulation. Institution: University of Twente.",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "thesis-06b78415b580",
+          "category": "thesis",
+          "category_label": "Tesis",
+          "title": "Spatially and temporally targeted neuromodulation by transcranial electrical stimulation",
+          "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Neuromodulación. Institución: Szegedi Tudományegyetem.",
+          "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Neuromodulación. Institución: Szegedi Tudományegyetem.",
+          "authors": "Mihály Vöröslakos",
+          "institution": "Szegedi Tudományegyetem",
+          "source": "Szegedi Tudományegyetem",
+          "identifier": "DOI:10.14232/phd.10538",
+          "published": "2020-07-21",
+          "url": "https://doi.org/10.14232/phd.10538",
+          "access": "unknown",
+          "open_access": false,
+          "has_abstract": false,
+          "tags": [
+            "Bioelectrónica"
+          ],
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "Neuromodulación dirigida espacial y temporalmente mediante estimulación eléctrica transcraneal",
+              "summary": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Neuromodulación. Institución: Szegedi Tudományegyetem.",
+              "full_abstract": "Crossref no incluye resumen para esta tesis. Tema de búsqueda: Neuromodulación. Institución: Szegedi Tudományegyetem.",
+              "translated": true
+            },
+            "en": {
+              "title": "Spatially and temporally targeted neuromodulation by transcranial electrical stimulation",
+              "summary": "Crossref does not include an abstract for this dissertation. Search topic: Neuromodulation. Institution: Szegedi Tudományegyetem.",
+              "full_abstract": "Crossref does not include an abstract for this dissertation. Search topic: Neuromodulation. Institution: Szegedi Tudományegyetem.",
+              "translated": false
+            }
+          }
+        },
+        {
+          "id": "starter-electroceuticals",
+          "track": "Medicina Bioelectrónica",
+          "track_en": "Bioelectronic Medicine",
+          "level": "Inicial",
+          "title": "Bioelectronic medicine: updates, challenges and paths forward",
+          "source": "Bioelectronic Medicine · Revisión de acceso abierto",
+          "source_en": "Bioelectronic Medicine · Open Access Review",
+          "authors": "Pavlov, V. A., & Tracey, K. J.",
+          "year": 2019,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7098260/",
+          "summary": "Introduce el concepto de «electroceúticos»: modular circuitos nerviosos periféricos (como el nervio vago) mediante pulsos eléctricos precisos para tratar inflamación y enfermedades crónicas como alternativa o complemento a fármacos.",
+          "original_lang": "en",
+          "i18n": {
+            "es": {
+              "title": "Medicina bioelectrónica: avances, retos y caminos futuros",
+              "summary": "Introduce el concepto de «electroceúticos»: modular circuitos nerviosos periféricos (como el nervio vago) mediante pulsos eléctricos precisos para tratar inflamación y enfermedades crónicas como alternativa o complemento a fármacos.",
+              "full_abstract": "Introduce el concepto de «electroceúticos»: modular circuitos nerviosos periféricos (como el nervio vago) mediante pulsos eléctricos precisos para tratar inflamación y enfermedades crónicas como alternativa o complemento a fármacos.",
+              "translated": true
+            },
+            "en": {
+              "title": "Bioelectronic medicine: updates, challenges and paths forward",
+              "summary": "Introduces electroceuticals: modulating peripheral nerve circuits (such as the vagus nerve) with targeted electrical pulses to treat inflammation and chronic disease alongside or instead of pharmaceuticals.",
+              "full_abstract": "Introduces electroceuticals: modulating peripheral nerve circuits (such as the vagus nerve) with targeted electrical pulses to treat inflammation and chronic disease alongside or instead of pharmaceuticals.",
+              "translated": false
+            }
+          },
+          "tags": [
+            "Medicina Bioelectrónica",
+            "Neuromodulación",
+            "Nervio Vago"
+          ],
+          "reading_minutes": 13,
+          "identifier": "DOI:10.1186/s42234-019-0018-y",
+          "access": "open",
+          "category": "starter",
+          "category_label": "Ruta Into BioTech · Inicial",
+          "full_abstract": "Introduce el concepto de «electroceúticos»: modular circuitos nerviosos periféricos (como el nervio vago) mediante pulsos eléctricos precisos para tratar inflamación y enfermedades crónicas como alternativa o complemento a fármacos.",
+          "published": "2019",
+          "open_access": true
+        }
+      ]
+    },
     {
       "date": "2026-12-24",
       "generated_at_utc": "2026-12-24T17:51:04+00:00",
